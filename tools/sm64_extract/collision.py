@@ -41,7 +41,7 @@ def main(course):
     for f in sorted((ROOT / 'external/repos/render96ex/levels' / course).glob('areas/*/collision.inc.c')):
       maps = arrays(f.read_text()); assert maps, f
       for n, (name, text) in enumerate(maps):
-        verts, tris, water = read(text); area = f.parent.name + ('' if len(maps) == 1 else '_' + name)
+        verts, tris, water = read(text); area = f.parent.name + ('' if len(maps) == 1 or name.endswith(f'_area_{f.parent.name}_collision') else '_' + name)          # (the castle's basement: the room itself, and the wall at Dire, Dire Docks in both places)
         (out / f'area_{area}_collision.json').write_text(json.dumps({'vertices': verts, 'triangles': tris, 'water': water}))
         kinds = {}
         for t in tris: kinds.setdefault(t['surface'], []).append(t['v'])

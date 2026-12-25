@@ -10,7 +10,7 @@ for n, (ways, _) in S.items():
         p = S.get(to, ([], {}))[1].get(i); why = []
         if p is None: why = ['no arrival point']
         else:
-            c = json.loads((w.SM / f'{key[to][0]}/area_{key[to][1]}_collision.json').read_text()); V = np.array(c['vertices'], float)
+            c = json.loads((w.SM / f'{key[to][0]}/area_{w.level.of(*key[to])}_collision.json').read_text()); V = np.array(c['vertices'], float)
             if not w.floor_near(V, c, p[0], p[2], p[1]): why.append('no floor')
             why += [f'inside the way to {a}' for a, _, t, s in S[to][0] if abs(p[0] - t[0]) < s[0] * 500 + 60 and abs(p[2] - t[2]) < s[2] * 500 + 60 and t[1] - 160 < p[1] < t[1] + s[1] * 1000]
         bad += bool(why); print('BAD' if why else 'ok ', n, '->', to, i, [round(x) for x in p] if p else '', ', '.join(why))

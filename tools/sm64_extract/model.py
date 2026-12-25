@@ -61,7 +61,7 @@ class Course:
             elif op == 'gsDPSetTile' and a[4] == 'G_TX_RENDERTILE': st['cm'] = (a[9], a[6])
             elif op == 'gsDPSetTileSize': st['size'] = tuple((eval(x.replace('G_TEXTURE_IMAGE_FRAC', '2')) >> 2) + 1 for x in a[3:5])
             elif op == 'gsDPSetCombineMode': st['comb'] = a[0]
-            elif op == 'gsDPSetEnvColor': st['env'] = int(a[3], 0)
+            elif op == 'gsDPSetEnvColor': st['env'] = int(a[3], 0); st['envc'] = tuple(int(q, 0) for q in a[:3])
             elif op == 'gsSPSetGeometryMode' and 'TEXTURE_GEN' in a[0]: st['gen'] = True; st['lit'] = st['lit'] or 'G_LIGHTING' in a[0]
             elif op == 'gsSPClearGeometryMode' and 'TEXTURE_GEN' in a[0]: st['gen'] = False
             elif op == 'gsSPSetGeometryMode' and 'G_LIGHTING' in a[0]: st['lit'] = True
@@ -74,9 +74,10 @@ class Course:
         for i in idx:
             x, y, z, _, u, v, r, g, b, al = st['v'][int(i, 0)]
             if 'FADE' in st['comb'] and 'TRANSPARENT' in layer: al = st.get('env', 255)                      # (as see-through as the whole piece is told to be)
-            nor = [c - 256 if c > 127 else c for c in (r, g, b)] if st['lit'] else None
+            nor = [c - 256 if c > 127 else c for c in (r, g, b)] if st['lit'] and (r, g, b) != (255, 255, 255) else None          # (all white is a colour, no direction: pictures without light)
             if st.get('gen') and tex and nor: u, v = (nor[0] / 254 + .5) * 32 * st['size'][0] / st.get('uv', (1, 1))[0], (.5 - nor[1] / 254) * 32 * st['size'][1] / st.get('uv', (1, 1))[1]      # (a mirror: seen from the front)
-            row.append([x, y, z, u / 32 * st.get('uv', (1, 1))[0] / st['size'][0], v / 32 * st.get('uv', (1, 1))[1] / st['size'][1], *(st['col'] if st['lit'] else (r, g, b)), al, *(nor or (0, 0, 0))])
+            if st['comb'] == 'G_CC_FADEA' and tex: r, g, b = st.get('envc', (255, 255, 255))          # (the picture in the colour that is set, not the corners': flames, the glow of torches)
+            row.append([x, y, z, u / 32 * st.get('uv', (1, 1))[0] / st['size'][0], v / 32 * st.get('uv', (1, 1))[1] / st['size'][1], *(st['col'] if nor and st['comb'] != 'G_CC_FADEA' else (r, g, b)), al, *(nor or (0, 0, 0))])
         m['corners'] += row + (row[::-1] if st.get('two') else [])
 
 def area(c, course, n):

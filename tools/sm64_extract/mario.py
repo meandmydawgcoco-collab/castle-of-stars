@@ -16,5 +16,12 @@ for n in names:
     out = {}; c.draw(n, 'LAYER_OPAQUE', np.eye(4), out); m = [{'layer': l, 'texture': t, 'file': tx.get(t) if t else None, 'wrap': cm, 'over': fade == 'over', 'corners': q['corners']} for (l, t, cm, fade), q in out.items() if q['corners']]
     if not m: print('empty', n); continue
     D[n] = {'n': 1, 'who': ['bhvMario'], 'materials': m}
+# the metal set: the same shapes under the metal picture, which in the original the first of them switches on for all that follow
+i = g.index('mario_metal_geo_face_and_wings[]'); high = g[i:g.index('mario_metal_geo_medium_poly_left_hand[]')]; on = [x for x in c.dl['mario_metal_butt'] if x[0] != 'gsSPDisplayList' and x[0] != 'gsSPEndDisplayList']
+for n in sorted(set(re.findall(r'GEO_(?:ANIMATED_PART|DISPLAY_LIST)\(\s*LAYER_\w+,(?:[^,()]+,){0,3}\s*(\w+)\)', high)) - {'NULL'}):
+    body = c.dl[n] if n not in ('mario_metal_butt', 'mario_metal_left_thigh') else [x for x in c.dl[n] if x[0] == 'gsSPDisplayList']; body = [x for x in body if x[0] != 'gsSPLight']; c.dl[n + '_mtl'] = on + body if 'wings' not in n else c.dl[n]
+    out = {}; c.draw(n + '_mtl', 'LAYER_OPAQUE', np.eye(4), out); m = [{'layer': l, 'texture': t, 'file': tx.get(t) if t else None, 'wrap': cm, 'over': False, 'corners': q['corners']} for (l, t, cm, fade), q in out.items() if q['corners']]
+    if m: D[n + '_mtl'] = {'n': 2 if 'wings' in n else 1, 'who': ['bhvMario'], 'materials': m}
+    else: print('empty', n)
 (OUT / 'mario.json').write_text(json.dumps(D)); print(len(D), 'pieces'); print(*D)
 print({(q['texture'], q['file'] is None) for p in D.values() for q in p['materials']})

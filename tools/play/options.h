@@ -8,8 +8,11 @@
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
     X(HUD, "hud", "Health display", "Mario 64|Odyssey", 0, 0, 1) \
     X(SOUND, "sound", "Sound effects", "Mario 64|Odyssey|Both", 0, 0, 1) \
+    X(CAMERA, "camera", "Camera", "Mario 64 (Lakitu)|Free (right stick)", 0, 1, 1) \
     X(TALK, "talk", "Speech", "On screen|Skipped", 0, 0, 0) \
-    X(TITLE, "title", "Star name at the start", "Shown|Not shown", 0, 0, 0)
+    X(TITLE, "title", "Star name at the start", "Shown|Not shown", 0, 0, 0) \
+    X(SELECT, "select", "Star select", "Choose a star (Mario 64)|Straight to the next star", 0, 0, 1) \
+    X(CAPPY, "cappy", "Cappy's remarks", "None (Mario 64)|Shown (Odyssey)", 0, 0, 1)
 enum {
 #define X(id, key, label, choices, a, b, c) O_##id,
 OPTIONS

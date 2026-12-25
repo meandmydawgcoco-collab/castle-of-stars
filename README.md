@@ -17,8 +17,10 @@ You bring both games yourself. Nothing from either game is in this download.
 1. Download `Castle-of-Stars-Setup.exe` and put it in a folder of its own.
 2. Double-click it.
 3. Pick your Mario 64 ROM, then the folder that holds `SuperOdysseyRecomp.exe`.
-4. Press **Build** and wait. It took about 8 minutes on our test PC.
+4. Press **Build** and wait. It took about 13 minutes on our test PC.
 5. Start **Play Castle of Stars**.
+
+To update from an older beta, put the new setup into the same folder, start it and press **Build** again. Your save and your choices stay.
 
 Your own Odyssey and its saves stay as they are. The game gets a copy of its own.
 
@@ -26,13 +28,17 @@ Windows may warn you because the program is new and not signed. The source is he
 
 ## What is in this beta
 
-Everything up to the first Bowser fight:
+Everything up to the second Bowser fight:
 
 - The castle grounds and the first floor of the castle, with doors that count your stars
 - Bob-omb Battlefield, Whomp's Fortress, Jolly Roger Bay, Cool, Cool Mountain and the Princess's Secret Slide
 - Bowser in the Dark World and the fight with Bowser
+- The castle's basement, with Hazy Maze Cave, Lethal Lava Land, Shifting Sand Land and Dire, Dire Docks
+- The caps' own courses: Metal Cap and Vanish Cap
+- Bowser in the Fire Sea and the second fight with Bowser
 - Mario 64's own moves and rules: eight health, coins, lives, red coins, races, bosses
 - Mario 64's music and sound effects
+- Lava, water, waterfalls and quicksand that move as in Mario 64
 
 ## Controls
 
@@ -54,6 +60,9 @@ Long jump: run, crouch, then jump. Backflip: stand still, crouch, then jump. You
 Where both games have their own version of something, you can pick. So far:
 
 - Sky, trees and coins
+- The camera: Mario 64's or Odyssey's
+- The star select page before a course
+- Cappy's remarks
 - Mario's moves
 - How swimming looks
 - The health display
@@ -65,15 +74,14 @@ A window asks you before the first start. Open `Choices.exe` to change your mind
 
 ## What is still missing
 
-- Everything after the first Bowser: the basement, the upper floors and their courses. The courtyard too.
-- The screen where you pick a star. A course opens on the next star you don't have, and shows its name.
+- Everything after the second Bowser: the upper floors and their courses. The courtyard too.
 - The game over screen, and Mario falling out of a painting. He is simply back in the castle, with four new lives after the last one.
 - Mario 64's own star dance. You see Odyssey's.
-- A choice of shadows, camera and Mario's look, and pictures in the choices window.
+- A choice of shadows and Mario's look, and pictures in the choices window.
 
 Known problems:
 
-- Bob-omb Battlefield runs slowly on some PCs.
+- The very first start can stay black for about a minute.
 - Odyssey's Mario can show for a moment when you arrive in a level.
 - With Odyssey's moves, Jolly Roger Bay has hardly been tested.
 - The map (the - button) shows Odyssey's own Mushroom Kingdom.

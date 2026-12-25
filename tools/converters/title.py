@@ -3,7 +3,7 @@ import struct, sys
 from pathlib import Path
 import numpy as np, oead
 from PIL import Image
-sys.path.insert(0, str(Path(__file__).parent)); import smomodel
+sys.path.insert(0, str(Path(__file__).parent)); import smomodel, starpics
 ROOT = Path(__file__).resolve().parents[2]; ROM = (__import__('os').environ.get('SMO_ROMFS') and Path(__import__('os').environ['SMO_ROMFS']) or ROOT / 'external/dumps/smo/romfs') / 'LayoutData'; BNTX = 'timg/__Combined.bntx'
 def sarc(b): b = bytes(b); return oead.Sarc(oead.yaz0.decompress(b) if b[:4] == b'Yaz0' else b)
 def picture(b, im, name=None, size=None):
@@ -109,35 +109,50 @@ def gauge(b):
     for n in ('PicLifeL', 'PicLifeR', 'PicIcon', 'TxtLife', 'PicShTest', 'PicSh'): E.append((n, 0, b'FLVI', [(0, 0, 1, [(0., int(n == 'PicSh')), (e, int(n != 'PicSh'))])]))
     return curves(E, end, b[:0x14 + pat])
 def atlas():
-    """for the counter of lives, 256x128: Mario's face from the player's ROM on the left, on the right the box behind the talks (white; the layout colours it)"""
+    """for the counter of lives and the star select (starpics.py), first 256x128 of it: Mario's face from the player's ROM on the left, on the right the box behind the talks (white; the layout colours it)"""
     sys.path.insert(0, str(ROOT / 'tools/sm64_extract')); from model import SRC
-    f = Image.open(SRC / 'textures/segment2/segment2.05A00.rgba16.png').convert('RGBA').resize((112, 112), Image.BICUBIC); im = Image.new('RGBA', (256, 128)); im.paste(f, (8, 8)); im.paste((255, 255, 255, 255), (130, 2, 254, 126)); return im
+    f = Image.open(SRC / 'textures/segment2/segment2.05A00.rgba16.png').convert('RGBA').resize((112, 112), Image.BICUBIC); im = Image.new('RGBA', (256, 128)); im.paste(f, (8, 8)); im.paste((255, 255, 255, 255), (130, 2, 254, 126)); return starpics.sheet(im)
+SELECT_TEXT = [f'TxtSelN{i}' for i in range(6)] + ['TxtSelAct', 'TxtSelCourse', 'TxtSelNo']
+def select(pane, pic, text, n0, white):
+    """Mario 64's star select as a page of its own (hook.h, page_now, fills and moves it): white, the stars, each one's number, the star's name, the course's sign and name. Places as in the original, three times as large"""
+    def txt(n, x, y, wd, ht, size, col):
+        s = bytearray(text); s[8] |= 1; s[12:36] = n.encode().ljust(24, b'\0'); struct.pack_into('<10f', s, 0x2c, x, y, 0, 0, 0, 0, 1, 1, wd, ht); struct.pack_into('<2H', s, 0x58, n0 + 3, 2); s[0x5c] = 0; s[0x5d] = 2; s[0x68:0x70] = bytes(col) * 2; k = size / struct.unpack_from('<f', s, 0x70)[0]; w, h = struct.unpack_from('<2f', s, 0x70); struct.pack_into('<2f', s, 0x70, w * k, h * k); return bytes(s)
+    A = starpics.AT; O = [pic('PicSelBack', n0 + 1, 0, 0, 1700, 1000, white)]; black = (0, 0, 0, 255)
+    for i in range(6): O += [pic(f'PicSelG{i}', n0, 0, 0, 96, 96, starpics.uv(A['gold'])), pic(f'PicSelB{i}', n0, 0, 0, 96, 96, starpics.uv(A['blue'])), txt(f'TxtSelN{i}', 0, 0, 60, 50, 34, black)]
+    O += [pic(f'PicSelRG{i}', n0, 0, 0, 96, 96, starpics.uv(A['gold'] + i)) for i in range(starpics.GOLD)] + [pic(f'PicSelRB{i}', n0, 0, 0, 96, 96, starpics.uv(A['blue'] + i)) for i in range(starpics.BLUE)]
+    O += [txt('TxtSelAct', 0, 78, 1200, 60, 38, black), pic('PicSelSign', n0, 0, -110, 190, 190, starpics.uv(A['sign'], 5)), txt('TxtSelNo', 0, -122, 120, 70, 52, (255, 255, 255, 255)), txt('TxtSelCourse', 0, -262, 1200, 50, 32, black)]
+    return [pane('Select', 0, 0, 30, 40, 0), b'pas1' + struct.pack('<I', 8)] + O + [b'pae1' + struct.pack('<I', 8)]
 def talk(o):
     """CounterCollectCoin, Odyssey's counter of a kingdom's own coins, becomes the counter of Mario's lives and holds the box in which Mario 64's people talk (hook.h fills it)"""
     t = bytes(sarc(bytes(sarc((ROM / 'TalkMessage.szs').read_bytes()).get_file('layout.lyarc').data)).get_file('blyt/TalkMessage.bflyt').data); T = {(k, bytes(t[q + 12:q + 36]).split(b'\0')[0]): bytes(t[q:q + z]) for k, q, z in blocks(t)}; tm = next(bytes(t[q:q + z]) for k, q, z in blocks(t) if k == b'mat1')
     def mats(m): n = struct.unpack_from('<H', m, 8)[0]; at = [struct.unpack_from('<I', m, 12 + 4 * i)[0] for i in range(n)] + [len(m)]; return [bytearray(m[at[i]:at[i + 1]]) for i in range(n)]
     def called(m, n): m = bytearray(m); m[:28] = n.encode().ljust(28, b'\0'); return m
-    raw = bytes(o.get_file('layout.lyarc').data); l = sarc(raw); w = oead.SarcWriter.from_sarc(l); w.add_alignment_requirement('bntx', 0x1000); name = 'blyt/CounterCollectCoin.bflyt'; b = bytes(l.get_file(name).data); w.files[BNTX] = picture(bytes(l.get_file(BNTX).data), atlas(), 'CmLineCorner^s', (256, 128)); out = bytearray(b[:0x14]); extra = 0; line = None
+    raw = bytes(o.get_file('layout.lyarc').data); l = sarc(raw); w = oead.SarcWriter.from_sarc(l); w.add_alignment_requirement('bntx', 0x1000); name = 'blyt/CounterCollectCoin.bflyt'; b = bytes(l.get_file(name).data); w.files[BNTX] = picture(bytes(l.get_file(BNTX).data), atlas(), 'CmLineCorner^s', starpics.SIZE); out = bytearray(b[:0x14]); extra = 0; line = None
     def pane(n, x, y, wd, ht, on=1): s = bytearray(first); s[8] = s[8] & ~1 | on; s[12:36] = n.encode().ljust(24, b'\0'); struct.pack_into('<10f', s, 0x2c, x, y, 0, 0, 0, 0, 1, 1, wd, ht); return bytes(s)
     def pic(n, mat, x, y, wd, ht, uv, alpha=255, turn=0):
         s = bytearray(pic0); s[8] |= 1; s[10] = alpha; s[12:36] = n.encode().ljust(24, b'\0'); struct.pack_into('<10f', s, 0x2c, x, y, 0, 0, 0, turn, 1, 1, wd, ht); u0, v0, u1, v1 = uv; s[0x54:0x64] = b'\xff' * 16; struct.pack_into('<H', s, 0x64, mat); struct.pack_into('<8f', s, 0x68, u0, v0, u1, v0, u0, v1, u1, v1); return bytes(s)
     B_ = [(k, bytes(b[q:q + z])) for k, q, z in blocks(b)]; first = next(s for k, s in B_ if k == b'pan1' and s[12:36].split(b'\0')[0] == b'Capture00'); pic0 = next(s for k, s in B_ if k == b'pic1'); skip = 0
     M = mats(next(s for k, s in B_ if k == b'mat1')); n0 = len(M); line = next(m for m in M if bytes(m[:28]).split(b'\0')[0] == b'WinLineLT'); words = mats(tm)[struct.unpack_from('<H', T[b'txt1', b'TxtMessage'], 0x58)[0]]
     face = called(line, 'PicMario'); white = called(line, 'PicWhite'); dark = called(line, 'PicTalk'); dark[36:40] = bytes((10, 12, 30, 0)); dark[40:44] = bytes((10, 12, 30, 255)); M += [face, white, dark, called(words, 'TxtTalk')]          # (black and white: what the picture's black and white become)
-    W = (160 / 256, 32 / 128, 224 / 256, 96 / 128)
+    SW, SH = starpics.SIZE; W = (160 / SW, 32 / SH, 224 / SW, 96 / SH); page = select(pane, pic, T[b'txt1', b'TxtMessage'], n0, W); deep = 0
     for k, s in B_:
         nm = s[12:36].split(b'\0')[0]
         if k == b'mat1': h = bytearray(b'mat1' + bytes(4) + struct.pack('<HH', len(M), 0) + bytes(4 * len(M))); [(struct.pack_into('<I', h, 12 + 4 * i, len(h)), h.extend(m)) for i, m in enumerate(M)]; s = bytes(h)
         if k == b'fnl1': f = [b'NumberFont26.bffnt', b'PictureFont80.bffnt', b'MessageFont38.bffnt']; h = bytearray(b'fnl1' + bytes(4) + struct.pack('<HH', 3, 0)); at = 12; h += b''.join(struct.pack('<I', at + sum(len(x) + 1 for x in f[:i])) for i in range(3)) + b''.join(x + b'\0' for x in f); h += b'\0' * (-len(h) % 4); s = bytes(h)
         if k == b'pic1' and nm in (b'PicCaptureUse00', b'PicCaptureUse01'): s = bytearray(s); s[8] &= ~1; s = bytes(s)          # (the coin of the kingdom and its shadow)
         if k == b'wnd1' and nm == b'WinLine': s = pic('PicWhite', n0 + 1, *struct.unpack_from('<2f', s, 0x2c), 122, 5, W)
-        if k == b'pic1' and nm == b'PicCaptureUse00': out += pic('PicMario', n0, 25, 2, 46, 46, (8 / 256, 8 / 128, 120 / 256, 120 / 128)); extra += 1          # (before it: the settings behind a piece belong to it)
+        if k == b'pic1' and nm == b'PicCaptureUse00': out += pic('PicMario', n0, 25, 2, 46, 46, (8 / SW, 8 / SH, 120 / SW, 120 / SH)); extra += 1          # (before it: the settings behind a piece belong to it)
+        if k == b'pas1': deep += 1
+        if k == b'pae1':
+            deep -= 1
+            if not deep:                                                               # (the root's last child: over the counter)
+                for y in page: out += y; extra += 1
         s = bytearray(s); struct.pack_into('<I', s, 4, len(s)); out += s
         if k == b'pas1' and not skip:                                                  # (the root's first child)
             skip = 1; x = bytearray(T[b'txt1', b'TxtMessage']); x[12:36] = b'TxtTalk'.ljust(24, b'\0'); struct.pack_into('<10f', x, 0x2c, 0, 0, 0, 0, 0, 0, 1, 1, 660, 230); struct.pack_into('<2H', x, 0x58, n0 + 3, 2)
             for y in (pane('Talk', 0, -205, 30, 40, 0), b'pas1' + struct.pack('<I', 8), pic('PicTalk', n0 + 2, 0, 0, 700, 270, W, 215), bytes(x), b'pae1' + struct.pack('<I', 8)): out += y; extra += 1
     struct.pack_into('<I', out, 12, len(out)); struct.pack_into('<H', out, 16, struct.unpack_from('<H', b, 16)[0] + extra); w.files[name] = bytes(out); inner = w.write()[1]; q = oead.SarcWriter.from_sarc(o); q.add_alignment_requirement('lyarc', 0x2000); q.files['layout.lyarc'] = oead.yaz0.compress(inner) if raw[:4] == b'Yaz0' else inner
-    y = oead.byml.from_binary(bytes(o.get_file('InitTextBoxBuffer.byml').data)); y.append({'PaneName': 'TxtTalk', 'Size': oead.S32(512)}); q.files['InitTextBoxBuffer.byml'] = oead.byml.to_binary(y, False, 3); return oead.yaz0.compress(q.write()[1])
+    y = oead.byml.from_binary(bytes(o.get_file('InitTextBoxBuffer.byml').data)); y.append({'PaneName': 'TxtTalk', 'Size': oead.S32(512)}); [y.append({'PaneName': n, 'Size': oead.S32(64)}) for n in SELECT_TEXT]; q.files['InitTextBoxBuffer.byml'] = oead.byml.to_binary(y, False, 3); return oead.yaz0.compress(q.write()[1])
 def empty(o):
     """a layout whose pictures have no size: Odyssey's ring for the air left under water, as Mario 64's air is his health"""
     raw = bytes(o.get_file('layout.lyarc').data); l = sarc(raw); w = oead.SarcWriter.from_sarc(l); w.add_alignment_requirement('bntx', 0x1000)

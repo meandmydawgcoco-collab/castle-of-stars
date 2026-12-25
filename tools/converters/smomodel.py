@@ -1,7 +1,7 @@
 """Odyssey models from plain triangles. The template is the game's own Mario 64-style courtyard (PeachWorldCostumeRoom, read
 from the player's copy): its materials are one texture times vertex colour. build() puts new triangles, textures, wrapping
 and a new 21-letter name in it; its header keeps its layout, the vertex and texture data after it is written anew."""
-import struct, sys
+import os, struct, sys
 from pathlib import Path
 import numpy as np, oead
 from PIL import Image
@@ -24,8 +24,9 @@ def swizzle(img):
     at = gob * 512 + ((x % 64) // 32 * 256) + ((y % 8) // 2 * 64) + ((x % 32) // 16 * 32) + (y % 2 * 16) + x % 16
     out = np.zeros(W * H, np.uint8); out[at] = lin; return out.tobytes()
 
-def build(name, parts):
+def build(name, parts, lists=(False, True)):
     """parts: [{'glass': bool, 'image': PIL RGBA, 'wrap': (u, v), 'pos','nor','col','uv' arrays, 3 corners a triangle}]"""
+    parts = [flowing(p) for p in parts]
     assert len(name) == len(OLD) and all(len(p['pos']) < 65536 for p in parts)
     b = bytearray(template().get_file(OLD + '.bfres').data); f = F(b); p32 = lambda o, *v: struct.pack_into(f'<{len(v)}I', b, o, *v); p64 = lambda o, v: struct.pack_into('<Q', b, o, v)
     mats = {f.st(f.q(f.mat + 0xB8 * k + 0x10)): k for k in range(f.nm)}; shape = {f.h(f.shp + 0x70 * i + 0x5E): f.shp + 0x70 * i for i in range(f.ns)}
@@ -71,9 +72,58 @@ def build(name, parts):
     tr = bytearray(b[t + old:t + struct.unpack_from('<I', b, t + 0x1C)[0]]); data += b'\0' * (-len(data) % 4096); rl = 0x4000 + len(data)
     struct.pack_into('<2I', T, 0x18, rl, rl + len(tr)); assert T[0x3FF0:0x3FF4] == b'BRTD'; struct.pack_into('<Q', T, 0x3FF8, 0x10 + len(data))
     struct.pack_into('<I', tr, 4, rl); struct.pack_into('<I', tr, 16 + 24 + 12, 0x10 + len(data)); bntx = bytes(T) + data + bytes(tr)
-    return finish(f, b, name, index, vertex, bntx, images)
+    return finish(f, b, name, index, vertex, bntx, images, lists)
 
-def finish(f, b, name, index, vertex, bntx, images):
+def index_of(names):
+    """the game's name index (a tree over the names' bits, lowest first) as rows of bit, left, right; the first row is its root"""
+    bit = lambda n, i: n >> i & 1; low = lambda n: (n & -n).bit_length() - 1
+    class Node:
+        def __init__(s, d, i, at): s.d, s.i, s.at, s.up, s.to = d, i, at, None, [None, None]
+    root = Node(0, -1, 0); root.up = root; root.to = [root, root]; out = [root]
+    for name in names:
+        d = int.from_bytes(name.encode(), 'big'); cur, n = root, root.to[0]
+        while n.i > cur.i: cur, n = n, n.to[bit(d, n.i)]
+        i = low(cur.d ^ d)
+        while i < cur.up.i: cur = cur.up
+        w = Node(d, i, len(out)); side = lambda q: 0 if q is root else bit(d, q.i)
+        if i < cur.i: w.up = cur.up; w.to[bit(d, i) ^ 1] = cur; cur.up.to[side(cur.up)] = w; cur.up = w
+        elif i > cur.i: w.up = cur; w.to[bit(d, i) ^ 1] = cur if bit(cur.d, i) != bit(d, i) else root; cur.to[side(cur)] = w
+        else: t = cur.to[bit(d, i)]; w.i = low(d) if t is root else low(t.d ^ d); w.up = cur; w.to[bit(d, w.i) ^ 1] = t; cur.to[bit(d, i)] = w
+        w.to[bit(d, w.i)] = w; out.append(w)
+    return [(n.i & 0xFFFFFFFF, n.to[0].at, n.to[1].at) for n in out]
+
+def trim(f, b, used):
+    """only the shapes and materials in use stay in the model's lists: an empty shape is still a draw, in every pass of every picture"""
+    # (the list of materials starts at the second one: the first has no texture, and the table of pointers knows its row as such)
+    shp, mat, S, M = f.shp, f.mat + 0xB8, 0x70, 0xB8; s_ = [bytes(b[shp + S * i:shp + S * i + S]) for i in range(f.ns)]; m_ = [bytes(b[f.mat + M * i:f.mat + M * i + M]) for i in range(f.nm)]
+    of = lambda r: struct.unpack_from('<H', r, 0x5E)[0]; assert used and 0 not in used
+    order = used + [k for k in range(1, f.nm) if k not in used]; s_ = [next(r for r in s_ if of(r) == k) for k in order + [0]]; name = lambda r, o: struct.unpack_from('<Q', r, o)[0]
+    for i, k in enumerate(order): b[mat + M * i:mat + M * i + M] = m_[k]; struct.pack_into('<H', b, mat + M * i + 0xA4, i)
+    for i, r in enumerate(s_): b[shp + S * i:shp + S * i + S] = r; struct.pack_into('<2H', b, shp + S * i + 0x5C, i, i)
+    for d, keys in ((f.q(f.model + 0x38), [name(r, 0x10) for r in s_[:len(used)]]), (f.q(f.model + 0x48), [name(m_[k], 0x10) for k in used])):
+        struct.pack_into('<I', b, d + 4, len(keys))
+        for i, row in enumerate(index_of([f.st(k) for k in keys])): struct.pack_into('<I2H', b, d + 8 + 16 * i, *row); i and struct.pack_into('<Q', b, d + 16 + 16 * i, keys[i - 1])
+    struct.pack_into('<Q', b, f.model + 0x40, mat); struct.pack_into('<2H', b, f.model + 0x6A, len(used), len(used))
+
+# The game has its shaders ready made, one for each set of switches one of its materials uses. This is the see-through one that listens to tex_mtx0 (fuv0_mtx), as the
+# cloud floor CloudLavaWonderfulPinkUnder has it: one picture, no colours from the corners (build() puts the part's colour in its picture)
+RUN = {'fuv0_mtx': '1', 'blend0_eq': '0', 'blend1_src_ch': '10', 'enable_base_color_mul_color': '1', 'blend0_src_ch': '10', 'blend0_dst': '10', 'blend1_eq': '0', 'blend1_src': '10', 'blend0_cof_ch': '10', 'o_base_color': '10', 'blend0_src': '10', 'enable_blend1': '0', 'blend0_dst_ch': '10', 'enable_blend0': '0'}
+def flowing(p):
+    if not p.get('runs'): return p
+    a = np.asarray(p['image'].convert('RGBA')).astype(float).copy(); c = np.asarray(p['col'], float); a[:, :, :3] *= (c[:, :3].mean(0) / 255) ** 2.2; c = c.copy(); c[:, :3] = 255
+    return dict(p, glass=True, image=Image.fromarray(a.round().clip(0, 255).astype(np.uint8), 'RGBA'), col=c)
+def runs(f, b, name, k, how, speed):
+    """the picture of material k runs ('s', in 1024ths of it) or turns ('turn', in 65536ths) all the time, by the original's own number for a thirtieth of a second.
+    The template has an animation of its old room's water (FMAA, one material, one parameter 'tex_mtx0', two curves): it is given this one's name and curves"""
+    A, D, C, K = 0x148, 0x30960, 0x309C0, 0x30A20; assert b[A:A + 4] == b'FMAA' and f.st(f.q(D)) == 'water' and f.q(D + 0x18) == C
+    for i, row in enumerate(index_of([name + '_fts'])): struct.pack_into('<I2H', b, f.q(0x50) + 8 + 16 * i, *row)          # (found by its name)
+    long = (1024 if how == 's' else 65536) / abs(speed) * 2; sign = (1 if speed > 0 else -1) * float(os.environ.get('RUNS', '1')); struct.pack_into('<I', b, A + 0x68, max(2, round(long)))          # (Odyssey's pictures: sixty a second)
+    P = struct.unpack_from('<8Q', b, f.q(f.mat + 0xB8 * k + 0x28)); at = {f.st(f.q(P[7] + 32 + 16 * i)): P[6] + 8 * i for i in range(f.u(P[7] + 4))}
+    for o, v in RUN.items(): t = v.encode(); q = b.find(struct.pack('<H', len(t)) + t + b'\0', 0x30A50); assert q > 0; struct.pack_into('<Q', b, at[o], q)
+    struct.pack_into('<Q', b, D, f.q(f.mat + 0xB8 * k + 0x10)); struct.pack_into('<2f', b, K, 0, max(2, round(long))); struct.pack_into('<4f', b, K + 16, 0, 1, 1, 0)
+    for i, (target, by) in enumerate(((16, -1.) if how == 's' else (12, 2 * np.pi), (20, 0.))): struct.pack_into('<QQHHIfffff', b, C + 48 * i, K, K + 16, 0x10, 2, target, 0, max(2, round(long)), sign * by, 0, by * sign)
+
+def finish(f, b, name, index, vertex, bntx, images, lists):
     S = lambda o: bytes(b[o + 2:o + 2 + struct.unpack_from('<H', b, o)[0]]).decode()
     for k, part in images.items():                                     # which see-through thing is drawn first
         if 'order' in part:
@@ -82,7 +132,12 @@ def finish(f, b, name, index, vertex, bntx, images):
                 a, v = struct.unpack_from('<QQ', b, r + 24 * i)
                 if S(a) == 'draw_priority': struct.pack_into('<i', b, v, part['order'])
     for k, part in images.items():
+        if part.get('runs'): runs(f, b, name, k, *part['runs'])
+    for k, part in images.items():
         s = f.q(f.mat + 0xB8 * k + 0x48); b[s], b[s + 1] = WRAP[part['wrap'][0]], WRAP[part['wrap'][1]]
+    at = {f.st(f.q(f.mat + 0xB8 * k + 0x10)): k for k in range(f.nm)}; keep = set(images); have = {bool(p['glass']) for p in images.values()}
+    keep |= {at[(GLASS if g else OPAQUE)[0]] for g in lists if g not in have}          # (each list the piece is drawn from wants a shape of its kind: an empty one)
+    trim(f, b, sorted(keep))
     rl = bytearray(b[f.rlt:])
     old = 0x3C000; oldmid = bytes(b[0x3B000:0x3C000]); buf = index + vertex; buf += b'\0' * (-len(buf) % 4096)
     mid = HEAD + len(buf); tx = align(mid + 0x1000, 4096); end = align(tx + len(bntx), 4096)

@@ -20,7 +20,8 @@ def surface(s, course=''):
     if 'VERY_SLIPPERY' in s: return CODE('Slide', mat='Snow' if cold else 'Stone', cam=cam)
     return CODE(mat='Snow' if cold else 'Lawn' if course in ('bob', 'castle_grounds', 'castle_courtyard', 'wf') and 'HARD' not in s else 'WoodThick' if course == 'castle_inside' else 'Stone', cam=cam)
 
-def parts(course, area): return parts_of(json.loads((ROOT / f'external/extracted/sm64/{course}/area_{area}_model.json').read_text()))
+def of(course, area): return 12 if course == 'ddd' else area          # (Dire, Dire Docks: both halves as one, join.py)
+def parts(course, area): return parts_of(json.loads((ROOT / f'external/extracted/sm64/{course}/area_{of(course, area)}_model.json').read_text()))
 def light(nor):
     """Mario 64's light comes over the right shoulder of whoever looks and turns with the camera: here its mean over all the ways a side is looked at, and a little always from one side, so corners stay to be seen"""
     s = w = 0
@@ -29,6 +30,9 @@ def light(nor):
             back = np.array([np.sin(a) * np.cos(up), np.sin(up), np.cos(a) * np.cos(up)]); right = np.array([np.cos(a), 0, -np.sin(a)]); top = np.cross(back, right)
             k = np.clip(nor @ back, 0, 1) + 1e-4; s = s + k * np.minimum(1, .372 + np.clip(nor @ ((back + right + top) * .577), 0, None)); w = w + k
     return np.clip(s / w + .1 * (nor @ np.array([.6, 0, .8])), 0, 1)
+def thinner(p, by=2):
+    """see-through light and haze: Odyssey mixes light, Mario 64 the numbers on the screen, so the same number covers far more here"""
+    a = np.asarray(p['image'].convert('RGBA')).astype(float).copy(); a[..., 3] = 255 * (a[..., 3] / 255) ** by; p['image'] = Image.fromarray(a.round().astype(np.uint8), 'RGBA'); p['col'] = np.array(p['col'], float); p['col'][:, 3] = 255 * (p['col'][:, 3] / 255) ** by; return p
 def parts_of(mats, moves=False):
     """moves: it turns about, so Odyssey's light must know its real sides"""
     for m in mats:
@@ -41,6 +45,8 @@ def parts_of(mats, moves=False):
         shade = np.where(L > 1, light(nor), 1.); col = c[:, 5:9].copy(); col[L > 1, 3] = 255                      # (a light's fourth number isn't see-through)
         thin = np.ptp(pos, 0).min() < 1 if len(pos) else True
         if not moves or thin: col[:, :3] *= shade[:, None]; nor = np.tile([0., 1., 0.], (len(pos), 1))
+        if moves and not m['file'] and not thin and m['layer'] in GLASSY and not m.get('see') and len(np.unique(c[:, 5:9], axis=0)) == 1 and c[0, 8] < 255:          # (see-through in one plain colour: the boxes whose switch is still to be pressed)
+            yield thinner({'glass': True, 'image': Image.new('RGBA', (32, 32), tuple(int(v) for v in c[0, 5:9])), 'wrap': ('clamp', 'clamp'), 'pos': pos, 'nor': nor, 'col': np.full((len(pos), 4), 255.), 'uv': np.full((len(pos), 2), .5), 'name': 'plain'}, 1.4); continue
         im = Image.open(SRC / m['file']).convert('RGBA') if m['file'] else Image.new('RGBA', (32, 32), (255,) * 4)
         if moves and not m['file'] and not thin and (m['layer'] not in GLASSY or m.get('see')) and len(np.unique(col[:, :3], axis=0)) <= 6:                      # (plain colours as little pictures: Odyssey dims a strong blue painted on corners to black)
             of = col[::3, :3].round().astype(int)
@@ -55,12 +61,12 @@ def parts_of(mats, moves=False):
                 k = (of == rgb).all(1); k = np.repeat(k.reshape(-1, 3).all(1), 3); q = np.dstack([px[..., :3] * a + rgb * (1 - a), np.full(px.shape[:2], 255.)]); w = np.full((k.sum(), 4), 255.); w[:, :3] *= 1 if moves and not thin else shade[k][:, None]
                 if k.any(): yield {'glass': False, 'image': Image.fromarray(q.round().astype(np.uint8)), 'wrap': wrap, 'pos': pos[k], 'nor': nor[k], 'col': w, 'uv': c[k][:, 3:5], 'name': m['texture'] + '_%02x%02x%02x' % tuple(rgb)}
             continue
-        yield {'glass': m['layer'] in GLASSY, 'image': im, 'wrap': wrap, 'pos': pos, 'nor': nor, 'col': col, 'uv': c[:, 3:5], 'name': m['texture']}
+        p = {'glass': m['layer'] in GLASSY, 'image': im, 'wrap': wrap, 'pos': pos, 'nor': nor, 'col': col, 'uv': c[:, 3:5], 'name': m['texture']}; yield thinner(p) if p['glass'] and not moves and '.ia16' in (m['file'] or '') else p
 
 def main(course, area):
     O = ROOT / f'build/{course}{area}/romfs'; (O / 'ObjectData').mkdir(parents=True, exist_ok=True)
     P = list(parts(course, area)); solid, glass = [p for p in P if not p['glass']], [p for p in P if p['glass']]; names = []
-    d = json.loads((ROOT / f'external/extracted/sm64/{course}/area_{area}_collision.json').read_text()); V = np.array(d['vertices'], float)
+    d = json.loads((ROOT / f'external/extracted/sm64/{course}/area_{of(course, area)}_collision.json').read_text()); V = np.array(d['vertices'], float)
     kinds = [LIMIT]; at = []; tri = []
     for t in d['triangles']:
         k = surface(t['surface'], course)

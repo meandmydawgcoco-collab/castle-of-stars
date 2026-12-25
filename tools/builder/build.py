@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COMMIT = '48da5c491c8abfb2f5192b59278c1c269411e533'; SOURCE = f'https://github.com/Render96/Render96ex/archive/{COMMIT}.zip'
 NEED = set((HERE / 'needs.txt').read_text().split())          # what is read of Odyssey's ObjectData, EffectData and so on
-COURSES = ['castle_grounds', 'castle_inside', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1']
+COURSES = ['castle_grounds', 'castle_inside', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1', 'hmc', 'cotmc', 'lll', 'ssl', 'ddd', 'bitfs', 'bowser_2', 'vcutm']
 PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
@@ -72,9 +72,10 @@ def main():
         with ThreadPoolExecutor(4) as P: list(P.map(one, COURSES))
         (W / 'external/extracted/sm64/things').mkdir(parents=True, exist_ok=True)
         for c in COURSES: run(py, X / 'things.py', c)
+        run(py, X / 'join.py')
         run(py, X / 'puppets.py'); d = W / 'external/extracted/sm64/sky'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(tree / 'textures/skyboxes', d, ignore=lambda p, n: [x for x in n if not x.endswith('.png')])
     def survey():
-        run(py, T / 'original/survey.py'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'grounds'}
+        run(py, T / 'original/survey.py'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'castle3', 'grounds', 'hmc', 'cotmc', 'lll', 'lll2', 'ssl', 'ssl2', 'ssl3', 'ddd', 'bitfs', 'bowser_2', 'vcutm'}
         if need - set(P): raise Stop('Mario 64\'s levels could not all be read: ' + ', '.join(sorted(need - set(P))))
         run(py, X / 'drawn.py'); run(py, X / 'mario.py')
     def world(): shutil.rmtree(W / 'build/world', ignore_errors=True); run(py, T / 'converters/world.py')

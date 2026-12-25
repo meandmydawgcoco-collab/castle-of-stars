@@ -4,7 +4,7 @@ sys.stdout.reconfigure(line_buffering=True); D = C.CDLL(__import__('os').environ
 class Piece(C.Structure): _fields_ = [('dl', C.c_ushort), ('layer', C.c_short), ('obj', C.c_int), ('nth', C.c_int), ('flat', C.c_int), ('m', C.c_float * 12)]
 class Follow(C.Structure): _fields_ = [('on', C.c_int)] + [(n, C.c_float) for n in 'x y z vx vy vz yaw'.split()] + [('action', C.c_uint), ('punch', C.c_int), ('swim', C.c_int), ('pitch', C.c_float)]
 class Pad(C.Structure): _fields_ = [('buttons', C.c_ushort), ('x', C.c_byte), ('y', C.c_byte), ('camyaw', C.c_float)]
-class State(C.Structure): _fields_ = [(n, C.c_int) for n in 'level area act hurt bounced dialog coins stars health lives warp'.split()] + [(n, C.c_float) for n in 'x y z yaw vy vf'.split()] + [('action', C.c_uint), ('pushed', C.c_int), ('busy', C.c_int), ('pitch', C.c_float)]
+class State(C.Structure): _fields_ = [(n, C.c_int) for n in 'level area act hurt bounced dialog coins stars health lives warp'.split()] + [(n, C.c_float) for n in 'x y z yaw vy vf'.split()] + [('action', C.c_uint), ('pushed', C.c_int), ('busy', C.c_int), ('pitch', C.c_float), ('door', C.c_int)]
 class Solid(C.Structure): _fields_ = [('obj', C.c_int), ('shape', C.c_char_p), ('m', C.c_float * 12)]
 def solids(): o = C.POINTER(Solid)(); n = D.core_solids(C.byref(o)); return [o[i] for i in range(n)]
 D.core_touch.argtypes = [C.POINTER(C.c_float)]; D.core_dl.restype = C.c_char_p; D.core_place.argtypes = [C.c_float] * 3

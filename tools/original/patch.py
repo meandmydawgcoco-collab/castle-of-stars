@@ -17,3 +17,7 @@ edit('src/game/mario.c', ('    s32 inLoop = TRUE;\n    /**', '    s32 inLoop = T
 edit('src/engine/surface_load.c', ('void load_object_collision_model(void) {', 'extern void core_solid_now(struct Object *, void *);\nvoid load_object_collision_model(void) {\n    core_solid_now(gCurrentObject, gCurrentObject->collisionData);'))
 edit('src/game/paintings.c', ('gPaintingMarioFloorType = surface->type;', 'gPaintingMarioFloorType = surface ? surface->type : 0;'))      # (nothing under him: the old machine read a zero there, a PC falls over)
 edit('src/game/level_update.c', ('area_get_warp_node(sWarpDest.nodeId);\n    u32 marioSpawnType', 'area_get_warp_node(sWarpDest.nodeId); if (!spawnNode || !spawnNode->object) for (spawnNode = gCurrentArea->warpNodes; spawnNode->next && !spawnNode->object;) spawnNode = spawnNode->next;      /* (no such way in: any other) */\n    u32 marioSpawnType'))
+# (a level's models go with it: the original leaves their addresses behind, and Vanish Cap under the Moat asks for one it never loads)
+edit('src/engine/level_script.c',
+     ('static void level_cmd_init_level(void) {', 'static struct GraphNode *models_were[4][256]; static int models_deep;\nstatic void level_cmd_init_level(void) {\n    if (models_deep < 4) memcpy(models_were[models_deep], gLoadedGraphNodes, sizeof models_were[0]);\n    models_deep++;'),
+     ('static void level_cmd_clear_level(void) {', 'static void level_cmd_clear_level(void) {\n    if (models_deep > 0 && --models_deep < 4) memcpy(gLoadedGraphNodes, models_were[models_deep], sizeof models_were[0]);'))

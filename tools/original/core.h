@@ -3,14 +3,19 @@ typedef struct { unsigned short dl; short layer; int obj, nth, flat; float m[12]
 typedef struct { int obj; const char *shape; float m[12]; } Solid;      /* an object one can stand on, in the way of its shape's numbers */
 typedef struct { int on; float x, y, z, vx, vy, vz, yaw; unsigned action; int punch, swim; float pitch; } Follow;    /* swim: he is under water and Mario 64's animation is to be seen, 1 still, 2 n strokes (another number: another stroke), pitch: down is negative; the other game's Mario; on = 0: Mario 64's own moves by the pad below */
 typedef struct { unsigned short buttons; signed char x, y; float camyaw; } Pad64;
-typedef struct { int level, area, act, hurt, bounced, dialog, coins, stars, health, lives, warp; float x, y, z, yaw, vy, vf; unsigned action; int pushed, busy; float pitch; } State64;
+typedef struct { int level, area, act, hurt, bounced, dialog, coins, stars, health, lives, warp; float x, y, z, yaw, vy, vf; unsigned action; int pushed, busy; float pitch; int door; } State64;          /* door: 1 + the way he just went through a door of the castle to */
 #define CORE __declspec(dllexport)
 CORE int core_start(const char *res);
 CORE int core_go(int level, int area, int act);              /* -> 1 when Mario stands in it */
 CORE int core_tick(const Follow *, const Pad64 *, const Piece **, State64 *);        /* one of its thirty steps a second -> pieces */
 CORE const char *core_dl(int);                               /* a piece's name */
 CORE int core_solid(int obj, const short **data, const char **name);    /* the object's name, and its solid shape if it has one */
-CORE float core_sea(void);
+CORE float core_sea(int region);          /* how high that water stands; 0: the one he is in or over; -1: how far back Dire, Dire Docks' picture hangs */
+CORE void core_doors(unsigned);          /* the castle's doors to other places that lead somewhere, a bit for each way */
+CORE unsigned core_castle(int set, unsigned flags);          /* what is open in the castle for good (doors, moat): told and asked */
+CORE void core_play(int which);          /* the star select: 0 another star, 1 let's go, -1 quiet */
+CORE void core_behind(void);          /* its camera anew, behind him */
+CORE int core_camera(int on, float *);          /* Mario 64's own camera: place, aim, roll */
 CORE int core_says(int on, unsigned short *, int);          /* the page being said */
 CORE void core_place(float, float, float);
 CORE int core_title(int, unsigned short *, int);          /* the course and its star, by name */
