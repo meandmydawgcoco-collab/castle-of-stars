@@ -1,0 +1,19 @@
+"""patch.py <source copy>: the few places where the original's code lets the core listen in (core.c)"""
+import sys, re
+from pathlib import Path
+R = Path(sys.argv[1]); 
+def edit(f, *subs):
+    p = R / f; s = p.read_text(encoding='utf8', errors='surrogateescape')
+    if '/*core*/' in s: return
+    for a, b in subs:
+        assert s.count(a) >= 1, (f, a); s = s.replace(a, b, 1)
+    p.write_text('/*core*/\n' + s, encoding='utf8', errors='surrogateescape', newline='\n')
+edit('src/game/rendering_graph_node.c',
+     ('static void geo_append_display_list(void *displayList, s16 layer) {', 'extern void core_piece(void *, void *, Mat4, Mat4 *, s16); extern s32 core_all;\nstatic void geo_append_display_list(void *displayList, s16 layer) {\n    if (gCurGraphNodeObject != NULL && gCurGraphNodeCamera != NULL && gCurGraphNodeCamera->matrixPtr != NULL) core_piece(gCurGraphNodeObject, displayList, gMatStack[gMatStackIndex], gCurGraphNodeCamera->matrixPtr, layer);\n'),
+     ('static void geo_process_perspective(struct GraphNodePerspective *node) {\n    if (node->fnNode.func != NULL) {\n        node->fnNode.func(GEO_CONTEXT_RENDER, &node->fnNode.node, gMatStack[gMatStackIndex]);\n    }', 'extern f32 core_fov; extern void core_view(void);\nstatic void geo_process_perspective(struct GraphNodePerspective *node) {\n    if (node->fnNode.func != NULL) {\n        node->fnNode.func(GEO_CONTEXT_RENDER, &node->fnNode.node, gMatStack[gMatStackIndex]);\n    }\n    if (core_fov > 0) node->fov = core_fov;'),
+     ('void geo_process_root(struct GraphNodeRoot *node, Vp *b, Vp *c, s32 clearColor) {', 'void geo_process_root(struct GraphNodeRoot *node, Vp *b, Vp *c, s32 clearColor) {\n    { extern void core_view(void); core_view(); }'),
+     ('    geo = node->sharedChild;\n', '    if (core_all) return TRUE;\n    geo = node->sharedChild;\n'))
+edit('src/game/mario.c', ('    s32 inLoop = TRUE;\n    /**', '    s32 inLoop = TRUE;\n    { extern s32 core_follow; extern s32 core_mario(struct MarioState *); if (core_follow) { s32 r = core_mario(gMarioState); if (r >= 0) return r; } }\n    /**'))
+edit('src/engine/surface_load.c', ('void load_object_collision_model(void) {', 'extern void core_solid_now(struct Object *, void *);\nvoid load_object_collision_model(void) {\n    core_solid_now(gCurrentObject, gCurrentObject->collisionData);'))
+edit('src/game/paintings.c', ('gPaintingMarioFloorType = surface->type;', 'gPaintingMarioFloorType = surface ? surface->type : 0;'))      # (nothing under him: the old machine read a zero there, a PC falls over)
+edit('src/game/level_update.c', ('area_get_warp_node(sWarpDest.nodeId);\n    u32 marioSpawnType', 'area_get_warp_node(sWarpDest.nodeId); if (!spawnNode || !spawnNode->object) for (spawnNode = gCurrentArea->warpNodes; spawnNode->next && !spawnNode->object;) spawnNode = spawnNode->next;      /* (no such way in: any other) */\n    u32 marioSpawnType'))

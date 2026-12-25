@@ -1,0 +1,66 @@
+"""survey.py: walks Mario to everything in each level of the original and notes the most of every piece seen at once -> external/pieces.json"""
+import collections, json, multiprocessing as mp, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+LEVELS = {'bob': (9, 1, 'bob'), 'wf': (24, 1, 'wf'), 'jrb': (12, 1, 'jrb'), 'jrb2': (12, 2, 'jrb'), 'ccm': (5, 1, 'ccm'), 'ccm2': (5, 2, 'ccm'), 'bitdw': (17, 1, 'bitdw'), 'pss': (27, 1, 'pss'), 'bowser_1': (30, 1, 'bowser_1'), 'castle1': (6, 1, 'castle_inside'), 'castle2': (6, 2, 'castle_inside'), 'grounds': (16, 1, 'castle_grounds')}
+# what Odyssey's own parts do already
+NATIVE = set('''bhvMario bhvStaticObject bhvGiantPole bhvStar bhvHiddenRedCoinStar bhvHiddenStar bhvBowserCourseRedCoinStar bhvCcmTouchedStarSpawn bhvWarpPipe bhvWarp bhvRockSolid bhvPillarBase bhvInSunkenShip bhvInSunkenShip2 bhvInSunkenShip3 bhvSunkenShipPart bhvSunkenShipPart2 bhvMoatGrills bhvCastleFlagWaving bhvCameraLakitu bhvIntroLakitu bhvBowserTailAnchor bhvBowserBodyAnchor bhvHiddenAt120Stars bhvGrandStar bhvRedCoinStarMarker bhvActSelector bhvActSelectorStarType bhvSmallWaterWave bhvIdleWaterWave bhvBubbleMaybe bhvObjectWaveTrail bhvWaterMist bhvWaterMist2 bhvWaveTrail bhvBubbleSplash bhvSeaweed bhvFerrisWheel bhvDDDWarp bhvSparkle bhvSparkleSpawn'''.split())
+def run(k):
+    import coretest as T
+    lev, area, _ = LEVELS[k]; T.D.core_start(b'.'); best = collections.Counter(); who = collections.defaultdict(set); solid = collections.Counter(); layer = {}
+    def note(p):
+        n = collections.Counter()
+        for q in p:
+            b, on, d = T.who(q.obj)
+            if b in NATIVE: continue
+            dl = T.D.core_dl(q.dl).decode(); n[dl] += 1; who[dl].add(b); layer[dl] = q.layer
+        n2 = collections.Counter(q.shape.decode() + ' %.2f' % (sum(x * x for x in q.m[:3]) ** .5) for q in T.solids() if T.who(q.obj)[0] not in NATIVE)
+        for d, v in n2.items(): solid[d] = max(solid[d], v)
+        for d, v in n.items(): best[d] = max(best[d], v)
+    for act in (1, 2, 3, 6) if k in ('bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2') else (1,):
+        if not T.D.core_go(lev, area, act): print(k, act, 'no way in'); continue
+        F = lambda x, y, z, **a: T.Follow(on=1, x=x, y=y, z=z, action=a.get('action', 0x0C400201), punch=a.get('punch', 0))
+        p, s = T.tick(); at = [(s.x, s.y, s.z)]; at += [tuple(q.m[9:]) for q in p]
+        import ctypes as C; v = (C.c_float * 3)()
+        for i in range(240):          # (everything the level puts down, seen from here or not)
+            if T.D.core_objat(i, v): at.append(tuple(v))
+        if k == 'castle1': at[:0] = [(-5300, 717, -4100), (-5513, 717, -4324)]          # (the hatch to Bowser)
+        seen = set()
+        for a in at:
+            c = tuple(round(v / 300) for v in a)
+            if c in seen: continue
+            seen.add(c)
+            for i in range(24):
+                p, s = T.tick(F(*a, punch=i % 8 == 5))
+                if (s.level, s.area) == (lev, area): note(p); continue
+                for _ in range(200):          # (fallen into a painting or a hatch: in again)
+                    T.D.core_go(lev, area, act); [T.tick() for _ in range(3)]; p, s = T.tick()          # (the first picture is still the other level's)
+                    if (s.level, s.area) == (lev, area): break
+                else: print(k, 'lost at', a)
+                break
+    if any('bhvStar' == T.who(i)[0] for i in range(240)) or any('star_seg3' in d for d in best):          # (stars he has already are see-through ones: as many as there are, one that comes out and one over his head)
+        import ctypes as C; T.D.core_progress(b'\x7f' * 25, 0); many = 0
+        for act in (1, 2, 3, 6) if k in ('bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2') else (1,):
+            if not T.D.core_go(lev, area, act): continue
+            for j in range(7):
+                v = (C.c_float * 3)()
+                if j and not T.D.core_starat(j - 1, v): continue
+                for i in range(6):
+                    p, s = T.tick(F(v[0] + 400, v[1] + 300, v[2])) if j else T.tick(); d_ = [T.D.core_dl(q.dl).decode() for q in p]; many = max(many, sum('transparent_star' in x for x in d_))
+                    for q, x in zip(p, d_):
+                        if 'transparent_star' in x: best[x] = max(best[x], many + 2); who[x].add('bhvStar'); layer[x] = q.layer
+        T.D.core_progress(bytes(25), 0)
+    if k == 'bowser_1': import bowserfight; T.D.core_go(lev, area, 1); print('the fight:', bowserfight.fight(T, note))          # (all of him, his flames, the bombs going off, the key)
+    if k == 'castle1': import doors; print('doors:', doors.all_(8, note))          # (opening, the star that unlocks them, closing)
+    return k, dict(best), {d: sorted(v) for d, v in who.items()}, layer, dict(solid)
+if __name__ == '__main__':
+    with mp.Pool(6, maxtasksperchild=1) as P:
+     J = {k: P.apply_async(run, (k,)) for k in (sys.argv[1:] or LEVELS)}; R = []          # (survey.py castle1: only that one, the others stay)
+     for k, j in J.items():
+      try: R.append(j.get())
+      except Exception as e: print(k, 'FAILED', str(e)[:80])
+    out = {k: {'level': LEVELS[k], 'max': b, 'who': w, 'layer': l, 'solid': z} for k, b, w, l, z in R}; J_ = ROOT / 'external/pieces.json'; out = {**(json.loads(J_.read_text()) if sys.argv[1:] else {}), **out}; J_.write_text(json.dumps(out, indent=1))
+    for k, b, w, l, z in R:
+        by = collections.Counter()
+        for d, v in b.items(): by[' '.join(w[d])[:60]] += v
+        print(k, 'kinds', len(b), 'pieces', sum(b.values()), by.most_common(5), z)

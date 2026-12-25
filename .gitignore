@@ -1,0 +1,12 @@
+external/
+build/
+port/
+music/
+models/
+*.z64
+*.n64
+*.v64
+*.szs
+*.dll
+*.exe
+__pycache__/

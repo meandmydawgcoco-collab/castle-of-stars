@@ -1,0 +1,10 @@
+void *bbh_skybox_ptrlist[80];
+void *bidw_skybox_ptrlist[80];
+void *bitfs_skybox_ptrlist[80];
+void *bits_skybox_ptrlist[80];
+void *ccm_skybox_ptrlist[80];
+void *cloud_floor_skybox_ptrlist[80];
+void *clouds_skybox_ptrlist[80];
+void *ssl_skybox_ptrlist[80];
+void *water_skybox_ptrlist[80];
+void *wdw_skybox_ptrlist[80];

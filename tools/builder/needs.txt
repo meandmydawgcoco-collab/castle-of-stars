@@ -1,0 +1,9 @@
+ObjectData/CapAppearLavaLiftExKeyMoveParts000.szs
+ObjectData/CubeMapCapWorldTowerStage.szs
+ObjectData/CubeMapDotHardExStage.szs
+ObjectData/CubeMapPeachWorldCostumeStage.szs
+ObjectData/CubeMapPeachWorldHomeStage.szs
+ObjectData/CubeMapSeaWorldHomeRsvStage.szs
+ObjectData/CubeMapSnowWorldRace000Stage.szs
+ObjectData/PeachWorldCostumeRoom.szs
+ObjectData/PeachWorldHomeTree000.szs

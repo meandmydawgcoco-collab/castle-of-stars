@@ -1,0 +1,49 @@
+"""window.py: the builder's window. Two things to choose, one button, then Play."""
+import json, os, re, subprocess, sys, threading, queue
+from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+HERE = Path(__file__).resolve().parent; HOME = Path(os.environ.get('CASTLE_HOME') or HERE.parents[1]); KEEP = HOME / 'builder.json'
+ASK = [('rom', 'Super Mario 64 ROM (USA)', 'The game file you own: .z64, .n64 or .v64', 'file'),
+       ('port', 'Super Odyssey PC Recomp folder', 'Version 1.6.0, set up and started once: the folder with SuperOdysseyRecomp.exe', 'dir')]
+class App:
+    def __init__(s):
+        s.t = tk.Tk(); s.t.title('Castle of Stars'); s.t.resizable(False, False); f = ttk.Frame(s.t, padding=18); f.grid(); s.v = {}; s.q = queue.Queue(); s.p = None
+        try: old = json.loads(KEEP.read_text(encoding='utf8'))
+        except Exception: old = {}
+        ttk.Label(f, text='Castle of Stars', font=('Segoe UI', 20, 'bold')).grid(columnspan=2, sticky='w'); ttk.Label(f, text='Builds the game on this PC from your own two games. Nothing is sent anywhere.\nMario 64\'s program code is fetched from GitHub once (about 11 MB).').grid(columnspan=2, sticky='w', pady=(0, 10))
+        for k, name, hint, kind in ASK:
+            ttk.Label(f, text=name, font=('Segoe UI', 10, 'bold')).grid(columnspan=2, sticky='w', pady=(8, 0)); ttk.Label(f, text=hint, foreground='#666').grid(columnspan=2, sticky='w'); s.v[k] = tk.StringVar(value=old.get(k, ''))
+            r = f.grid_size()[1]; ttk.Entry(f, textvariable=s.v[k], width=74).grid(row=r, column=0, sticky='we'); ttk.Button(f, text='Choose...', command=lambda k=k, n=name, d=kind: s.choose(k, n, d)).grid(row=r, column=1, padx=(6, 0))
+        r = f.grid_size()[1]; s.bar = ttk.Progressbar(f, maximum=9); s.bar.grid(row=r, columnspan=2, sticky='we', pady=(16, 4)); s.now = tk.StringVar(value='Ready. The build takes about 10 minutes and needs 6 GB of free space.'); ttk.Label(f, textvariable=s.now, wraplength=560).grid(columnspan=2, sticky='w')
+        b = ttk.Frame(f); b.grid(columnspan=2, sticky='e', pady=(12, 0)); s.make = ttk.Button(b, text='Build', command=s.build); s.make.grid(row=0, column=0, padx=6); s.pick = ttk.Button(b, text='Choices', command=s.choices); s.pick.grid(row=0, column=1, padx=6); s.play = ttk.Button(b, text='Play', command=s.start); s.play.grid(row=0, column=2); s.t.protocol('WM_DELETE_WINDOW', s.quit); s.state()
+    def choices(s): subprocess.Popen([sys.executable, str(HERE / 'choices.py')], cwd=HOME, env=dict(os.environ, CASTLE_HOME=str(HOME)))
+    def state(s): s.pick['state'] = 'normal' if (HOME / 'port').is_dir() and not s.p else 'disabled'; s.play['state'] = 'normal' if (HOME / 'Play Castle of Stars.exe').is_file() and not s.p else 'disabled'; s.make['state'] = 'disabled' if s.p else 'normal'
+    def choose(s, k, n, kind):
+        x = filedialog.askopenfilename(title=n, filetypes=[('Nintendo 64 ROM', '*.z64 *.n64 *.v64'), ('All files', '*.*')]) if kind == 'file' else filedialog.askdirectory(title=n)
+        if x:
+            s.v[k].set(os.path.normpath(x))
+    def build(s):
+        for k, name, _, _ in ASK:
+            if not s.v[k].get().strip(): return messagebox.showinfo('Castle of Stars', f'Please choose this first:\n{name}')
+        KEEP.write_text(json.dumps({k: v.get() for k, v in s.v.items()}), encoding='utf8'); s.bar['value'] = 0; s.now.set('Checking your files ...'); s.last = []
+        s.p = subprocess.Popen([str(Path(sys.executable).with_name('python.exe')), '-u', str(HERE / 'build.py'), str(HOME), *(s.v[k].get().strip() for k in ('rom', 'port'))], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=0x08000000, env=dict(os.environ, PYTHONUTF8='1')); s.state()
+        threading.Thread(target=lambda: ([s.q.put(l.decode('utf8', 'replace').rstrip()) for l in s.p.stdout], s.q.put(None)), daemon=True).start(); s.t.after(100, s.look)
+    def look(s):
+        while not s.q.empty():
+            l = s.q.get()
+            if l is None:
+                code = s.p.wait(); s.p = None; s.state()
+                if code: t = '\n'.join(s.last); t = t.split('STOPPED: ', 1)[-1][-1500:]; s.now.set('It stopped. Your own files were not changed.'); messagebox.showerror('Castle of Stars', t)
+                else: s.bar['value'] = 9; s.now.set('Finished. Press Play. Next time you can start "Play Castle of Stars.exe" right away.')
+                return
+            s.last.append(l); m = re.match(r'\[(\d+)/(\d+)\] (.*)', l)
+            if m: s.bar['maximum'] = int(m[2]); s.bar['value'] = int(m[1]) - 1; s.now.set(f'Step {m[1]} of {m[2]}: {m[3]}')
+        s.t.after(150, s.look)
+    def start(s): subprocess.Popen([str(HOME / 'Play Castle of Stars.exe')], cwd=HOME); s.t.destroy()
+    def quit(s):
+        if s.p:
+            if not messagebox.askyesno('Castle of Stars', 'The build is still running. Stop it?'): return
+            subprocess.run(['taskkill', '/F', '/T', '/PID', str(s.p.pid)], capture_output=True, creationflags=0x08000000)
+        s.t.destroy()
+if __name__ == '__main__': App().t.mainloop()

@@ -1,0 +1,79 @@
+Aoc:
+  UnlockId:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 0
+  - 0
+  Ver: 14
+Balloon:
+  Broken:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  PdCoin: !l 0
+  Pid: !ul 0
+  PlRank: 0
+  PlayedNum:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  RewardedNum:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+GameConfigData: {BalloonNotice: true, CameraGyroSensitivityLevel: -1, CameraStickSensitivityLevel: -1, IsCameraReverseInputH: false,
+  IsCameraReverseInputV: false, IsPadRumble: true, IsUseOpenListAdditionalButton: false, IsValidCameraGyro: true, PadRumbleLevel: 0}

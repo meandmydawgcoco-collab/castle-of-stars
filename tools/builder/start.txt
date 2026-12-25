@@ -1,0 +1,1440 @@
+AchievementSaveData:
+- {GetTime: !ul 0, IsGet: false, Name: Scenario_Ending}
+- {GetTime: !ul 0, IsGet: false, Name: Scenario_WorldAll}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Gather_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Gather_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Gather_3}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CollectCoinShop}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Shine2D_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Shine2D_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TreasureBox_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TreasureBox_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_MusicNote_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_MusicNote_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TimerAthretic_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TimerAthretic_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CaptainKinopio_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CaptainKinopio_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TravelingPeach_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_TravelingPeach_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CollectAnimalAll}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_KuriboGirl}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Jugem}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Seed_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Seed_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Rabbit_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Rabbit_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_DigPoint_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_DigPoint_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CapHanger_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CapHanger_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_Bird}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CostumeRoom_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CostumeRoom_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CostumeRoom_3}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_HideAndSeekCapMan}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CollectBgm}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_HintPhoto_1}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_HintPhoto_2}
+- {GetTime: !ul 0, IsGet: false, Name: Shine_CapThrottle}
+- {GetTime: !ul 0, IsGet: false, Name: MiniGame_RaceMan_1}
+- {GetTime: !ul 0, IsGet: false, Name: MiniGame_RaceMan_2}
+- {GetTime: !ul 0, IsGet: false, Name: MiniGame_FigureWalker}
+- {GetTime: !ul 0, IsGet: false, Name: MiniGame_SphinxQuiz}
+- {GetTime: !ul 0, IsGet: false, Name: Souvenir_Count_1}
+- {GetTime: !ul 0, IsGet: false, Name: Souvenir_Count_2}
+- {GetTime: !ul 0, IsGet: false, Name: Souvenir_Count_3}
+- {GetTime: !ul 0, IsGet: false, Name: Capture_Count_1}
+- {GetTime: !ul 0, IsGet: false, Name: Capture_Count_2}
+- {GetTime: !ul 0, IsGet: false, Name: Capture_Count_3}
+- {GetTime: !ul 0, IsGet: false, Name: Costume_Cap_1}
+- {GetTime: !ul 0, IsGet: false, Name: Costume_Cap_2}
+- {GetTime: !ul 0, IsGet: false, Name: Costume_Clothes_1}
+- {GetTime: !ul 0, IsGet: false, Name: Costume_Clothes_2}
+- {GetTime: !ul 0, IsGet: false, Name: Other_MoonStoneAll}
+- {GetTime: !ul 0, IsGet: false, Name: Other_WorldWarpHoleAll}
+- {GetTime: !ul 0, IsGet: false, Name: Other_CheckPoint_1}
+- {GetTime: !ul 0, IsGet: false, Name: Other_CheckPoint_2}
+- {GetTime: !ul 0, IsGet: false, Name: Other_Coin_1}
+- {GetTime: !ul 0, IsGet: false, Name: Other_Coin_2}
+- {GetTime: !ul 0, IsGet: false, Name: Other_Coin_3}
+- {GetTime: !ul 0, IsGet: false, Name: Other_Jump}
+- {GetTime: !ul 0, IsGet: false, Name: Other_CapThrow}
+AocDigPointSaveData:
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+- -1
+BossSaveData:
+  IsAlreadyDeadGK: [false, false, false, false, false, false, false, false]
+  IsShowDemoBattleEndKoopaLv2: false
+  IsShowDemoBossBattleStartLv1:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  IsShowDemoBossBattleStartLv2:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  IsShowDemoMoonBasementCollapse: false
+CapStatusForJango: 0
+CheckpointName: ''
+CoinNum: 0
+CollectBgmList:
+- {BgmResourceName: StmRsBgmHat, IsCollected: true}
+CurrentCapName: Mario
+CurrentClothName: Mario
+FirstBalloonGame: true
+FirstNetwork: true
+FlagTalkMessage:
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+- false
+FootPrintIdx: !l 1
+GameProgressData:
+  HomeLevel: 0
+  HomeStatus: 0
+  IsFirstTimeWorld:
+  - false
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - false
+  - true
+  - true
+  UnlockWorldNum: 1
+  UnlockWorldStatusFirstBranch: 0
+  UnlockWorldStatusSecondBranch: 0
+  WaterfallWorldProgress: 0
+GrowPot:
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+- {AddGrow: !u 0x00000000, PotObj: '', SeedObj: '', Time: !ul 0}
+HackDictionary:
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+HintPhotoData: []
+IsCapRandom: false
+IsCostumeRandom: false
+IsEnableCap: true
+IsExistRecordJumpingRope: false
+IsExistRecordJumpingRope2: false
+IsExistRecordVolleyball: false
+IsHintNpcFirstTalk: false
+IsKidsMode: false
+IsKinopioBrigadeNpcFirstTalk: false
+IsPayCoinToSphinx: false
+IsPayShineAllInAllWorld: false
+IsPlayAlreadyWorldWarp: false
+IsPlayDemoOpening: false
+IsPlayDemoPlayerDownForBattleKoopaAfter: true
+IsRideMotorcycle: false
+IsRideSphinx: false
+IsStartWorldTravelingPeach: false
+IsTalkFirstAmiiboNpc: true
+IsTalkKakku: false
+IsTalkWorldTravelingPeach: false
+IsUnlockAchievement: false
+ItemCap:
+- Mario
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+ItemCloth:
+- Mario
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+ItemGift:
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+ItemSticker:
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+- ''
+JangoCount: 0
+JumpingRopeBestCount: 0
+JumpingRopeBestCount2: 0
+LastUpdateTime: !ul 0
+MoonRockData:
+  IsAppearedMoonRockTalkMessage:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  IsShowDemoAfterOpenMoonRockFirst: false
+  IsShowDemoMoonRockMapWorld:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  IsShowDemoOpenMoonRockFirst: false
+  IsShowDemoOpenMoonRockWorld:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+NetworkUploadFlag:
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+- {IsNeedUpload: false, LastUploadTime: !ul 0}
+NextWorldId: 14
+PlayTimeTotal: !l 0
+PlayerHitPointData: {IsHaveMaxUpItem: false}
+PlayerJumpCount: 0
+PlayerStartIdForSave: ''
+PlayerThrowCapCount: 0
+PrevWorldId: 14
+RaceLoseCountLv1: 0
+RaceLoseCountLv2: 0
+RaceRecord:
+  RaceManRace_0: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_1: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_10: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_11: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_12: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_13: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_14: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_15: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_16: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_17: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_18: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_19: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_2: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_3: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_4: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_5: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_6: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_7: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_8: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  RaceManRace_9: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  Radicon: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  Yukimaru_1: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+  Yukimaru_2: {IsExistRecord: false, IsWin: false, LapRecord: 359999, Record: 359999}
+SaveDataIdForPrepo: !l 0
+SaveObjS32: []
+SearchAmiiboData:
+- {Id: -1, NumberingId: -1, SearchStartTime: !ul 0}
+- {Id: -1, NumberingId: -1, SearchStartTime: !ul 0}
+- {Id: -1, NumberingId: -1, SearchStartTime: !ul 0}
+SequenceDemoSkipData:
+  IsShowDemoWorldWarpHole: false
+  WorldData:
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [false, false, false, false, false, false, false, false, false, false]
+    IsFirstWorldIntroCamera: false
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+  - IsFirstScenarioStartCamera: [true, true, true, true, true, true, true, true, true, true]
+    IsFirstWorldIntroCamera: true
+Session: []
+SessionEventProgress: 0
+ShopTalkData:
+  IsEnableExplainShopCoin:
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  IsInNormalCoinShopFirst: true
+  IsShowNewItemAocList:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  IsShowNewItemMoonNumList:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  IsShowNewItemWorldList:
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+  - false
+ShowExplainCheckpointFlag: false
+SphinxQuizData:
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+- {IsAnswerCorrectSphinxQuiz: false, IsAnswerCorrectSphinxQuizAll: false}
+StageName: PeachWorldHomeStage
+StartShineIndex: -1
+StartedObj: []
+TokimekiMayorNpcFavorabilityRating: 0
+TotalCoinNum: 0
+VisitStageData: []
+VolleyballBestCount: 0
+Vr:
+  HuntingBandManClearNpc:
+    Stage00: [false, false, false]
+    Stage01: [false, false, false]
+    Stage02: [false, false, false]
+  HuntingBandManCoinNum: [0, 0, 0]
+  IsClearHuntingBandManLive: false
+  IsVrPlayAlready: false
+  IsVrPlayInvited: false
+  VrPlayNewMark: [true, true, true, true, true, true]
+WorldId: 14
+WorldInfo:
+- {MainShineNo: 0, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: 0, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: 0, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: 0, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: 0, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+- {MainShineNo: -1, PayShineNum: 0, ScenarioNo: 1, ShopShine: 0, TalkLocalLanguage: false, UnlockedWorldId: -1, UseCoinCollectNum: 0,
+  WorldWarpHoleThrough: false}
+WorldTravelingStatus: ''
+WorldWarpTalkData:
+- {Next: true, Prev: true, Tips: 0}
+- {Next: true, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: true, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: true, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}
+- {Next: false, Prev: false, Tips: 0}

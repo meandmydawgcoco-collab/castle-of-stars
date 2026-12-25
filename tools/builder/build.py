@@ -1,0 +1,105 @@
+"""build.py <work folder> <Mario 64 ROM> <the port's folder> [--romfs <unpacked Odyssey>] [--source <zip or folder>] [--cc <gcc>] [--from <step>]
+From a player's own two games to a playable Castle of Stars. The work folder is laid out like our own project (tools, external, build, music)."""
+import argparse, hashlib, json, os, shutil, subprocess, sys, time, urllib.request, zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+COMMIT = '48da5c491c8abfb2f5192b59278c1c269411e533'; SOURCE = f'https://github.com/Render96/Render96ex/archive/{COMMIT}.zip'
+NEED = set((HERE / 'needs.txt').read_text().split())          # what is read of Odyssey's ObjectData, EffectData and so on
+COURSES = ['castle_grounds', 'castle_inside', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1']
+PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
+class Stop(Exception): pass
+def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
+def main():
+    a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--from', dest='begin', default=''); o = a.parse_args()
+    W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
+    o.rom = str(Path(o.rom).resolve()); cc = [str(Path(o.cc).resolve())] if o.cc else [str(W / 'compiler/bin/gcc.exe')]; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).resolve().parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
+    log = open(W / 'build-log.txt', 'a', encoding='utf8') if W.is_dir() else None
+    def run(*c, cwd=W, quiet=0):
+        r = subprocess.run([str(x) for x in c], cwd=cwd, env=env, capture_output=True, creationflags=0x4000 | 0x08000000)          # (below normal: the PC stays usable; no black windows)
+        t = (r.stdout + r.stderr).decode('utf8', 'replace'); log.write('\n$ ' + ' '.join(map(str, c)).replace(str(Path.home()), '~') + f'\n{t[-20000:]}'); log.flush()
+        if r.returncode and not quiet: raise Stop(f'The step "{step}" did not work. The file build-log.txt in {W} says why. Last lines:\n' + '\n'.join(t.strip().splitlines()[-6:]))
+        return t
+    # --- is everything there? ---
+    step = 'check'; sys.path.insert(0, str(HERE)); import prep
+    if not Path(o.rom).is_file(): raise Stop('The Super Mario 64 ROM was not found: ' + o.rom)
+    try: prep.rom(o.rom)
+    except SystemExit as x: raise Stop(str(x))
+    if not (port / 'SuperOdysseyRecomp.exe').is_file(): raise Stop(f'SuperOdysseyRecomp.exe was not found in {port}. Set up Super Odyssey PC Recomp 1.6.0 first and start it once.')
+    if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop('This is another version of Super Odyssey PC Recomp. Castle of Stars needs exactly 1.6.0 for now (the Windows release).')
+    big = port / 'extracted/romfs.bin'
+    if not o.romfs:
+        if not big.is_file(): raise Stop(f'Your Odyssey is not unpacked yet: {big} is missing. Start Super Odyssey PC Recomp once, let it take in your own copy of the game, and play until you see the title.')
+        from romfs import Romfs
+        try: R = Romfs(big)
+        except Exception: raise Stop(f'{big} could not be read. Let Super Odyssey PC Recomp unpack your game again.')
+    for f in ('StageData/PeachWorldHomeStageMap.szs', 'StageData/PeachWorldCostumeStageMap.szs', 'LayoutData/TalkMessage.szs', 'SystemData/WorldList.szs'):
+        if not ((smo / f).exists() if o.romfs else f in R.files): raise Stop(f'This Super Mario Odyssey is not complete, or another version than 1.4.1: {f} is missing.')
+    W.mkdir(parents=True, exist_ok=True); log = log or open(W / 'build-log.txt', 'a', encoding='utf8')
+    if shutil.disk_usage(W).free < 6 << 30: raise Stop('Too little room: the build needs 6 GB free on the drive of ' + str(W))
+    if not Path(cc[0]).is_file(): raise Stop('The compiler is missing: ' + cc[0] + '. Unpack the download again.')
+    def tools():
+        if HERE.parent != W / 'tools': shutil.copytree(HERE.parent, W / 'tools', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
+    def source():
+        if (tree / 'levels').is_dir(): shutil.rmtree(tree)
+        tree.parent.mkdir(parents=True, exist_ok=True); s = Path(o.source) if o.source else None
+        if s and s.is_dir(): shutil.copytree(s, tree); return
+        z = s or W / 'source.zip'
+        if not s and not z.is_file(): urllib.request.urlretrieve(SOURCE, z)
+        with zipfile.ZipFile(z) as f: f.extractall(tree.parent / 'x')
+        d = next((tree.parent / 'x').iterdir()); d.rename(tree); (tree.parent / 'x').rmdir()
+        if not s: z.unlink()
+    T = W / 'tools'
+    def core():
+        run(py, T / 'builder/prep.py', tree, o.rom, *cc); run(py, T / 'builder/core.py', tree, *cc); c = W / 'external/core'; c.mkdir(parents=True, exist_ok=True); shutil.copy(tree / 'sm64core.dll', c); shutil.copy(tree / 'names.h', c)
+    def music():
+        F = '-O2 -w -fno-strict-aliasing -fwrapv -std=gnu11 -Iinclude -Ibuild/us_pc -Ibuild/us_pc/include -Isrc -I. -DVERSION_US -D_LANGUAGE_C -DNON_MATCHING -DAVOID_UB -DUSE_SYSTEM_MALLOC -DF3DEX_GBI_2E'.split()
+        for f in ('render64.c', 'stubs64.c'): shutil.copy(T / 'builder' / f, tree)
+        S = sorted(p.relative_to(tree).as_posix() for p in (tree / 'src/audio').glob('*.c')) + ['src/pc/mixer.c', 'sound/sound_data.c', 'render64.c', 'lib/src/alBnkfNew.c']
+        (tree / 'a').mkdir(exist_ok=True); O = []
+        for f in S: O.append('a/' + f.replace('/', '_') + '.o'); run(*cc, *F, '-c', f, '-o', O[-1], cwd=tree)
+        O.append('a/stubs64.o'); run(*cc, *F, '-DHEAP=DOUBLE_SIZE_ON_64_BIT(0x31200)', '-c', 'stubs64.c', '-o', O[-1], cwd=tree); run(*cc, '-static', *O, '-o', 'render64.exe', '-lm', cwd=tree)
+        raw = W / 'music/raw'; raw.mkdir(parents=True, exist_ok=True)
+        with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 2))) as P: list(P.map(lambda i: run(tree / 'render64.exe', f'{i:02X}', 420, raw / f'{i:02X}.raw', cwd=tree), range(1, 35)))
+        run(py, T / 'play/loops.py'); shutil.rmtree(raw)
+    def units():
+        if not o.romfs: R.unpack(smo, lambda k: k.startswith(('StageData/', 'LayoutData/', 'SystemData/', 'EventData/', 'LocalizedData/')) or k in NEED)
+        (W / 'external').mkdir(exist_ok=True); run(py, T / 'builder/units.py', smo, W / 'external/units.json')
+    X = T / 'sm64_extract'
+    def models():
+        def one(c):
+            for s in ('collision', 'model', 'objects'): run(py, X / f'{s}.py', c)
+        with ThreadPoolExecutor(4) as P: list(P.map(one, COURSES))
+        (W / 'external/extracted/sm64/things').mkdir(parents=True, exist_ok=True)
+        for c in COURSES: run(py, X / 'things.py', c)
+        run(py, X / 'puppets.py'); d = W / 'external/extracted/sm64/sky'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(tree / 'textures/skyboxes', d, ignore=lambda p, n: [x for x in n if not x.endswith('.png')])
+    def survey():
+        run(py, T / 'original/survey.py'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'grounds'}
+        if need - set(P): raise Stop('Mario 64\'s levels could not all be read: ' + ', '.join(sorted(need - set(P))))
+        run(py, X / 'drawn.py'); run(py, X / 'mario.py')
+    def world(): shutil.rmtree(W / 'build/world', ignore_errors=True); run(py, T / 'converters/world.py')
+    def install():
+        run(*cc, '-O2', '-w', '-shared', '-static', T / 'play/director.c', T / 'play/winmm.def', '-o', W / 'build/winmm.dll', '-lpsapi', '-lmfplat', '-lmfreadwrite', '-lmfuuid', '-lole32', '-luser32')
+        G = W / 'port'          # (their own Odyssey stays as it is: the game gets a second one; the big files are only named twice, that takes no room)
+        def give(a, b):
+            a, b = Path(a), Path(b)
+            if b.exists():
+                if b.stat().st_size == a.stat().st_size and b.stat().st_mtime == a.stat().st_mtime: return str(b)
+                b.unlink()
+            if a.suffix.lower() in ('.bin', '.dll') and 'extracted' in a.parts:
+                try: os.link(a, b); return str(b)
+                except OSError: pass
+            return shutil.copy2(a, b)
+        if G.resolve() != port:
+            top = lambda d, n: [x for x in n if Path(d).resolve() == port and x in ('mods', 'build', 'external', 'winmm.dll', 'sm64core.dll', 'mario64-options.txt', 'sm64_save_file.bin') or x.startswith('save')]
+            shutil.copytree(port, G, ignore=top, copy_function=give, dirs_exist_ok=True)
+        m = G / 'mods/SM64InOdyssey'; shutil.rmtree(m, ignore_errors=True); shutil.copytree(W / 'build/world/romfs', m / 'romfs'); shutil.copy(W / 'build/winmm.dll', G); shutil.copy(W / 'external/core/sm64core.dll', G)
+        run(py, T / 'builder/start.py', T / 'play/start'); shutil.copy(T / 'play/start/File1.bin', G / 'mario64-start.bin')
+        run(*cc, '-O2', '-w', '-static', '-municode', '-mwindows', T / 'play/play.c', '-o', W / 'Play Castle of Stars.exe'); shutil.copy(W / 'Play Castle of Stars.exe', W / 'Choices.exe')
+    S = [('tools', 'Getting ready', tools), ('source', "Fetching Mario 64's code from GitHub", source), ('core', 'Reading your ROM and building Mario 64', core), ('units', 'Reading your Odyssey files', units), ('models', 'Taking the levels out of the ROM', models), ('survey', "Walking through Mario 64's levels", survey), ('music', 'Playing the music in', music), ('world', 'Building the levels for Odyssey', world), ('install', 'Putting it into the game', install)]
+    names = [s[0] for s in S]; i0 = names.index(o.begin) if o.begin else 0; t0 = time.time()
+    for i, (n, text, f) in enumerate(S[i0:], i0 + 1): step = text; t = time.time(); say(f'[{i}/{len(S)}] {text} ...'); f(); say(f'      done, {time.time() - t:.0f} s')
+    say(f'Finished in {(time.time() - t0) / 60:.1f} minutes.')
+if __name__ == '__main__':
+    try: main()
+    except Stop as x: say('\nSTOPPED: ' + str(x)); sys.exit(1)
