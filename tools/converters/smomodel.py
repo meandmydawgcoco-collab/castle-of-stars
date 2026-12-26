@@ -24,6 +24,7 @@ def swizzle(img):
     at = gob * 512 + ((x % 64) // 32 * 256) + ((y % 8) // 2 * 64) + ((x % 32) // 16 * 32) + (y % 2 * 16) + x % 16
     out = np.zeros(W * H, np.uint8); out[at] = lin; return out.tobytes()
 
+WIDE = [0]          # how much bigger every shape says it is: Odyssey leaves out what its own camera does not see, and the picture may be drawn from another place (Mario 64's camera, the tunnel in Wet-Dry World)
 def build(name, parts, lists=(False, True)):
     """parts: [{'glass': bool, 'image': PIL RGBA, 'wrap': (u, v), 'pos','nor','col','uv' arrays, 3 corners a triangle}]"""
     parts = [flowing(p) for p in parts]
@@ -52,9 +53,9 @@ def build(name, parts, lists=(False, True)):
         p32(v + 0x50, f.u(v + 0x50) + len(index)); p32(m + 0x20, at); p32(m + 0x28, 1, n, 0); sub, count = f.q(m), f.h(m + 0x34)
         for j in range(count): p32(sub + 8 * j, 0, n)
         struct.pack_into('<H', b, m + 0x34, 1)   # (two parts, one of them empty, draw nothing)
-        lo, hi = P.min(0), P.max(0); c, e = (lo + hi) / 2, (hi - lo) / 2 + 1
+        lo, hi = P.min(0), P.max(0); c, e = (lo + hi) / 2, (hi - lo) / 2 + 1 + WIDE[0]
         for j in range(count + 1): struct.pack_into('<6f', b, f.q(s + 0x40) + 24 * j, *c, *e)
-        struct.pack_into('<f', b, f.q(s + 0x48), float(np.linalg.norm(P - c, axis=1).max()) + 1)
+        struct.pack_into('<f', b, f.q(s + 0x48), float(np.linalg.norm(P - c, axis=1).max()) + 1 + WIDE[0])
     # textures: 32 bit colour, the mips the template has or fewer
     data, T = b'', bytearray(b[t:t + 0x4000]); old = struct.unpack_from('<I', b, t + 0x18)[0]
     for n, o in tex.items():

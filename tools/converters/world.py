@@ -6,19 +6,22 @@ import numpy as np, oead
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent)); import smomodel, kcl, limits, level, msbt
 from smomodel import ROOT, OLD
-from level import CODE, LIMIT, surface
-ROM = (__import__('os').environ.get('SMO_ROMFS') and Path(__import__('os').environ['SMO_ROMFS']) or ROOT / 'external/dumps/smo/romfs'); OUT = ROOT / 'build/world/romfs'; SM = ROOT / 'external/extracted/sm64'; SRC = level.SRC; BASE = 'PeachWorldCostumeStage'
+from level import CODE, LIMIT, surface, picture, picsky, together
+ROM = (__import__('os').environ.get('SMO_ROMFS') and Path(__import__('os').environ['SMO_ROMFS']) or ROOT / 'external/dumps/smo/romfs'); OUT = Path(__import__('os').environ.get('SM64_OUT') or ROOT / 'build/world/romfs'); SM = ROOT / 'external/extracted/sm64'; SRC = level.SRC; BASE = 'PeachWorldCostumeStage'
 By, Arr, Hash, F32 = oead.byml, oead.byml.Array, oead.byml.Hash, oead.F32
 # Mario 64 area -> Odyssey stage. The first is where a new game starts.
 STAGE = {('castle_grounds', 1): 'PeachWorldHomeStage', ('castle_inside', 1): 'SM64CastleStage', ('castle_inside', 3): 'SM64BasementStage', ('bob', 1): 'SM64BobStage', ('wf', 1): 'SM64WfStage', ('jrb', 1): 'SM64JrbStage', ('jrb', 2): 'SM64JrbShipStage',
          ('ccm', 1): 'SM64CcmStage', ('ccm', 2): 'SM64CcmSlideStage', ('pss', 1): 'SM64PssStage', ('bitdw', 1): 'SM64BitdwStage', ('bowser_1', 1): 'SM64Bowser1Stage', ('hmc', 1): 'SM64HmcStage', ('cotmc', 1): 'SM64CotmcStage',
          ('lll', 1): 'SM64LllStage', ('lll', 2): 'SM64LllVolcanoStage', ('ssl', 1): 'SM64SslStage', ('ssl', 2): 'SM64SslPyramidStage', ('ssl', 3): 'SM64SslEyerokStage', ('ddd', 1): 'SM64DddStage',
-         ('bitfs', 1): 'SM64BitfsStage', ('bowser_2', 1): 'SM64Bowser2Stage', ('vcutm', 1): 'SM64VcutmStage'}
+         ('bitfs', 1): 'SM64BitfsStage', ('bowser_2', 1): 'SM64Bowser2Stage', ('vcutm', 1): 'SM64VcutmStage', ('castle_inside', 2): 'SM64UpstairsStage', ('castle_courtyard', 1): 'SM64CourtyardStage', ('totwc', 1): 'SM64TotwcStage', ('bbh', 1): 'SM64BbhStage', ('sl', 1): 'SM64SlStage', ('sl', 2): 'SM64SlIglooStage', ('wdw', 1): 'SM64WdwStage', ('ttm', 1): 'SM64TtmStage', ('ttm', 2): 'SM64TtmSlideStage', ('thi', 1): 'SM64ThiStage', ('thi', 2): 'SM64ThiTinyStage', ('thi', 3): 'SM64ThiCaveStage', ('ttc', 1): 'SM64TtcStage', ('rr', 1): 'SM64RrStage', ('sa', 1): 'SM64SaStage', ('wmotr', 1): 'SM64WmotrStage', ('bits', 1): 'SM64BitsStage', ('bowser_3', 1): 'SM64Bowser3Stage'}
 LEVEL = {'castle': 'castle_inside'}; INSIDE = {'castle_inside', 'pss', 'jrb2'}
-STARS = []; DARK = ('SM64CastleStage', 'SM64BasementStage', 'SM64PssStage', 'SM64CcmSlideStage', 'SM64HmcStage', 'SM64CotmcStage', 'SM64LllVolcanoStage', 'SM64SslPyramidStage', 'SM64SslEyerokStage', 'SM64DddStage')          # indoors
+STARS = []; DARK = ('SM64TtcStage', 'SM64ThiCaveStage', 'SM64TtmSlideStage', 'SM64BbhStage', 'SM64SlIglooStage', 'SM64CastleStage', 'SM64UpstairsStage', 'SM64BasementStage', 'SM64PssStage', 'SM64CcmSlideStage', 'SM64HmcStage', 'SM64CotmcStage', 'SM64LllVolcanoStage', 'SM64SslPyramidStage', 'SM64SslEyerokStage', 'SM64DddStage')          # indoors
 # whose sky and light a level borrows
-LOOK = {'SM64BitfsStage': 'BikeSteelNoCapExStage', 'SM64Bowser2Stage': 'BikeSteelNoCapExStage', 'SM64VcutmStage': 'BikeSteelNoCapExStage', 'SM64BitdwStage': 'BikeSteelNoCapExStage', 'SM64Bowser1Stage': 'BikeSteelNoCapExStage', 'SM64CcmStage': 'SnowWorldRace000Stage', 'SM64JrbStage': 'SeaWorldHomeRsvStage', 'SM64JrbShipStage': 'CapWorldTowerStage', 'SM64PssStage': 'PeachWorldCostumeStage', 'SM64CastleStage': 'PeachWorldCostumeStage', 'SM64BasementStage': 'PeachWorldCostumeStage', 'SM64CcmSlideStage': 'PeachWorldCostumeStage', 'SM64HmcStage': 'PeachWorldCostumeStage', 'SM64CotmcStage': 'PeachWorldCostumeStage', 'SM64LllVolcanoStage': 'PeachWorldCostumeStage', 'SM64SslPyramidStage': 'PeachWorldCostumeStage', 'SM64SslEyerokStage': 'PeachWorldCostumeStage', 'SM64DddStage': 'PeachWorldCostumeStage'}
-LIGHT = {n: 'DotHardExStage' for n in ('SM64BitdwStage', 'SM64Bowser1Stage', 'SM64BitfsStage', 'SM64Bowser2Stage', 'SM64VcutmStage')}
+HILLS = {'PeachWorldHomeStage', 'SM64BobStage', 'SM64WfStage', 'SM64CourtyardStage'}          # (with Odyssey's sky: its far mountains, or the green under its horizon shows over a level's open edge)
+# another of Odyssey's skies than that of the place whose light it has: below the horizon of the Mushroom Kingdom's all is green, which belongs to no desert, no sea of lava and no tower in the clouds
+SKYOF = {'SM64RrStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64SaStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64WmotrStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64ThiStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64ThiTinyStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64TtmStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64WdwStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64SslStage': ('SkyDesertDayHot', '平原青空(制作テスト用)'), 'SM64LllStage': ('SkyLavaBright', '都市青空(写真テスト)'), 'SM64TotwcStage': ('SkyWaterFallsBlue', 'テスト都市コンサート会場Rsv'), 'SM64BbhStage': ('SkyPeachCastleNight', 'クッパ戦Lv3(クリア後)')}          # (the sky, and the look it goes in: nothing in the game uses these)
+LOOK = {'SM64Bowser3Stage': 'BikeSteelNoCapExStage', 'SM64TtcStage': 'PeachWorldCostumeStage', 'SM64BitsStage': 'BikeSteelNoCapExStage', 'SM64ThiCaveStage': 'PeachWorldCostumeStage', 'SM64TtmSlideStage': 'PeachWorldCostumeStage', 'SM64SlStage': 'SnowWorldRace000Stage', 'SM64SlIglooStage': 'PeachWorldCostumeStage', 'SM64BbhStage': 'PeachWorldCostumeStage', 'SM64UpstairsStage': 'PeachWorldCostumeStage', 'SM64BitfsStage': 'BikeSteelNoCapExStage', 'SM64Bowser2Stage': 'BikeSteelNoCapExStage', 'SM64VcutmStage': 'BikeSteelNoCapExStage', 'SM64BitdwStage': 'BikeSteelNoCapExStage', 'SM64Bowser1Stage': 'BikeSteelNoCapExStage', 'SM64CcmStage': 'SnowWorldRace000Stage', 'SM64JrbStage': 'SeaWorldHomeRsvStage', 'SM64JrbShipStage': 'CapWorldTowerStage', 'SM64PssStage': 'PeachWorldCostumeStage', 'SM64CastleStage': 'PeachWorldCostumeStage', 'SM64BasementStage': 'PeachWorldCostumeStage', 'SM64CcmSlideStage': 'PeachWorldCostumeStage', 'SM64HmcStage': 'PeachWorldCostumeStage', 'SM64CotmcStage': 'PeachWorldCostumeStage', 'SM64LllVolcanoStage': 'PeachWorldCostumeStage', 'SM64SslPyramidStage': 'PeachWorldCostumeStage', 'SM64SslEyerokStage': 'PeachWorldCostumeStage', 'SM64DddStage': 'PeachWorldCostumeStage'}
+LIGHT = {n: 'DotHardExStage' for n in ('SM64Bowser3Stage', 'SM64BitsStage', 'SM64BitdwStage', 'SM64Bowser1Stage', 'SM64BitfsStage', 'SM64Bowser2Stage', 'SM64VcutmStage')}
 def szs(p): return oead.Sarc(oead.yaz0.decompress(p.read_bytes()))
 def vec(x, y, z): return Hash({'X': F32(float(x)), 'Y': F32(float(y)), 'Z': F32(float(z))})
 @lru_cache(None)
@@ -94,13 +97,17 @@ def moves(st, course, o):
     return True
 def name21(x): x = re.sub('[^A-Za-z0-9]', '', x)[:21]; return x + 'x' * (21 - len(x))
 import os; ONLY = os.environ.get('ONLY', '').split()          # (tests: only these move)
-made = {}; MOVE = set()
+made = {}; MOVE = set(); FAINT = set()          # FAINT: what fades in Mario 64 (canfade in director.c), so must also be on Odyssey's list of what can be drawn as a grid of dots (all its creatures are), or it is gone at the first dot less
+CODES = {}
+def code(key):
+    """four letters that are always the same for a piece: levels built on their own must not take each other's names"""
+    import zlib; v = zlib.crc32(repr(key).encode()); c = ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[v // 36 ** i % 36] for i in range(4)); assert CODES.setdefault(c, key) == key, (c, key, CODES[c]); return c
 TONE = 1.3          # what Odyssey's light makes brighter (charts: CHART, CHART2), undone by a smooth curve: the exact one is so steep near white that small pictures turn blocky
-HERE = [None]; DIM = {'PeachWorldHomeStage': np.array([.88, .76, .69]), 'SM64JrbStage': np.array([.66, .70, .92]), 'SM64HmcStage': .72, 'SM64CotmcStage': .72, 'SM64LllVolcanoStage': .75, 'SM64SslStage': np.array([.84, .69, .68]), 'SM64SslPyramidStage': .8, 'SM64SslEyerokStage': np.array([.95, .82, .7]), 'SM64DddStage': 1.}          # (the light borrowed for the bay is a warm noon, Mario 64's is not)
+HERE = [None]; DIM = {'PeachWorldHomeStage': np.array([.88, .76, .69]), 'SM64JrbStage': np.array([.66, .70, .92]), 'SM64SlStage': np.array([.74, .84, .97]), 'SM64SlIglooStage': np.array([.84, .9, .98]), 'SM64CcmStage': np.array([.74, .84, .97]), 'SM64HmcStage': .72, 'SM64CotmcStage': .72, 'SM64LllVolcanoStage': .75, 'SM64SslStage': np.array([.84, .69, .68]), 'SM64SslPyramidStage': .8, 'SM64SslEyerokStage': np.array([.95, .82, .7]), 'SM64DddStage': 1.}          # (the light borrowed for the bay is a warm noon, Mario 64's is not)
 WETTER = (.85, .78, 1.25)
 def shown(p):
     """so that a part looks as in Mario 64: Odyssey raises the colours painted on corners to 2.2 once more (measured: CHART2), and its light brightens what it lights from above"""
-    still = np.allclose(p['nor'], [0, 1, 0], atol=.01) and p['name'] not in ('sky', 'chart'); tone = (lambda v: 255 * (v / 255) ** TONE) if still else (lambda v: v); p = dict(p)
+    still = np.allclose(p['nor'], [0, 1, 0], atol=.01) and p['name'] not in ('sky', 'chart'); tone = (lambda v: 255 * (v / 255) ** (1.1 if HERE[0] == 'SM64BbhStage' else TONE)) if still else (lambda v: v); p = dict(p)
     if p['name'] == 'chart': return p
     c = np.asarray(p['col'], float).copy(); c[:, :3] = 255 * (tone(c[:, :3]) / 255 * (DIM.get(HERE[0], 1.) if still and not p['glass'] and not p.get('runs') else 1.)) ** (1 / 2.2); p['col'] = c.round()          # (what runs is of the see-through kind, which that light leaves alone)
     if still and HERE[0] == 'SM64DddStage' and not p['glass'] and p['pos'][:, 1].max() < 60: c[:, :3] = 255 * (tone(np.asarray(p['col'], float)[:, :3]) / 255) ** (1 / 2.2); p['col'] = c.round(); im_ = np.asarray(p['image'].convert('RGBA')).astype(float).copy(); im_[:, :, :3] = np.minimum(im_[:, :, :3] * np.array(WETTER) ** (1 / 2.2), 255); p['image'] = Image.fromarray(im_.round().astype(np.uint8), 'RGBA')          # (what is always under water: Odyssey's sea takes light away)
@@ -116,16 +123,17 @@ def save(name, group, tri=None, at=None, kinds=(), clip=30000, shadow=True):
     if name in MOVE and shadow and not any(p['glass'] for p in group): w.files['InitExecutor.byml'] = By.to_binary(Hash({'Drawer': Arr([Hash({'CategoryName': c}) for c in ('地形[ディファード不透明のみ]', 'デプスシャドウ[地形]')]), 'Updater': Arr([Hash({'CategoryName': 'コリジョン地形'})])}), False, 3)   # (not the list for photos: it is short)
     if name in MOVE and (not shadow or any(p['glass'] for p in group)):                                                                          # (solid and see-through both drawn, with a live shadow)
         w.files['InitExecutor.byml'] = By.to_binary(Hash({'Drawer': Arr([Hash({'CategoryName': c}) for c in (['地形[ディファード不透明のみ]'] if any(not p['glass'] for p in group) else []) + (['地形[フォワードのみ]'] if any(p['glass'] for p in group) else []) + (['デプスシャドウ[地形]'] if shadow else [])]), 'Updater': Arr([Hash({'CategoryName': 'コリジョン地形'})])}), False, 3)
+    if name in FAINT and not all(p['glass'] for p in group): b = By.from_binary(w.files['InitExecutor.byml']); b['Drawer'].append(Hash({'CategoryName': 'Ｚプリパス[ディザ]'})); w.files['InitExecutor.byml'] = By.to_binary(b, False, 3)
     if name not in MOVE and HERE[0] in DARK + ('SM64BitfsStage',):                              # (indoors the level itself throws no shadow, or rooms under a roof are dark and others are not)
         b = By.from_binary(w.files['InitExecutor.byml']); b['Drawer'] = Arr([q for q in b['Drawer'] if 'シャドウ' not in str(q['CategoryName'])]); w.files['InitExecutor.byml'] = By.to_binary(b, False, 3)
     w.files['InitClipping.byml'] = By.to_binary(Hash({'Radius': F32(clip), 'NearClipDistance': F32(300.)} if clip else {'Invalidate': True}), False, 3); (O / f'{name}.szs').write_bytes(oead.yaz0.compress(w.write()[1]))
 def groups(P):
     solid, glass = [p for p in P if not p['glass']], [p for p in P if p['glass']]
     return [solid[i * 10:i * 10 + 10] + glass[i:i + 1] for i in range(max(-(-len(solid) // 10), len(glass), 1))]
-def coll(tris, course, V=None):
+def coll(tris, course, V=None, area=False):
     kinds, at, out = [LIMIT], [], []
     for t in tris:
-        k = surface(t['surface'], course)
+        k = surface(t['surface'], course, V[t['v']], area)
         if k is None: continue
         k in kinds or kinds.append(k); at.append(kinds.index(k)); out.append(V[t['v']])
     return np.array(out), at, kinds
@@ -148,7 +156,7 @@ def thing(geo, course, solid=None, up=0):
     if tri is not None and not len(tri): tri = None
     if CORE_ and solid == 'pole' and 'tree' in geo: P = [{'glass': False, 'image': Image.new('RGBA', (4, 4), (255,) * 4), 'wrap': ('clamp', 'clamp'), 'pos': np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float), 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}]
     for i, g in enumerate(groups(P)):
-        n = name21(f'SM64T{len(made):03d}{i}{re.sub("[^A-Za-z0-9]", "", geo)}'); solid == 'model' and MOVE.add(n); save(n, g, tri if i == 0 else None, at, kinds, 12000); names.append(n)
+        n = name21(f'SM64T{code(key)}{i}{re.sub("[^A-Za-z0-9]", "", geo)}'); solid == 'model' and MOVE.add(n); save(n, g, tri if i == 0 else None, at, kinds, 12000); names.append(n)
     made[key] = names; return names
 DIRECT = []; CASTS = {}; PARKED = [0]          # what the director (tools/play/director.c) moves by Mario 64's own rules
 def puppet(st, cast, role, pos, yaw, scale=1.):
@@ -158,7 +166,7 @@ def puppet(st, cast, role, pos, yaw, scale=1.):
         if ('puppet', cast, i) not in made:
             names = []
             for j, g in enumerate(groups(list(level.parts_of(b['materials'])))):
-                n = name21(f'SM64P{len(made):03d}{j}{cast}'); MOVE.add(n); tri = at = None; kinds = ()
+                n = name21(f'SM64P{code((cast, i))}{j}{cast}'); MOVE.add(n); tri = at = None; kinds = ()
                 if i == j == 0 and d.get('collision'): tri, at, kinds = coll(d['collision']['triangles'], '', np.array(d['collision']['vertices'], float))
                 save(n, g, tri, at, kinds, 70000); names.append(n)
             made['puppet', cast, i] = names
@@ -166,10 +174,10 @@ def puppet(st, cast, role, pos, yaw, scale=1.):
             PARKED[0] += 1; at = (float(pos[0]), float(pos[1]) - 30000 - 40 * PARKED[0], float(pos[2])); st.path([n], [(at, (0, 0, 0), 0, -1, (scale,) * 3)], 0, 0.); parts.append((at, i)); got.append(st.lists[next(k for k, v in st.lists.items() if v and v[-1]['UnitConfigName'] == n)][-1])
     DIRECT.append((st.name, role, cast, pos, yaw, scale, parts)); return got
 CORE_ = os.environ.get('CORE', '1') == '1'; POOL = []          # Mario 64's own code moves everything alive (tools/original): each level has the pieces it draws ready
-PIECES = {('bob', 1): 'bob', ('wf', 1): 'wf', ('jrb', 1): 'jrb', ('jrb', 2): 'jrb2', ('ccm', 1): 'ccm', ('ccm', 2): 'ccm2', ('bitdw', 1): 'bitdw', ('pss', 1): 'pss', ('bowser_1', 1): 'bowser_1', ('castle_inside', 1): 'castle1', ('castle_inside', 3): 'castle3', ('castle_grounds', 1): 'grounds', ('hmc', 1): 'hmc', ('cotmc', 1): 'cotmc', ('lll', 1): 'lll', ('lll', 2): 'lll2', ('ssl', 1): 'ssl', ('ssl', 2): 'ssl2', ('ssl', 3): 'ssl3', ('ddd', 1): 'ddd', ('bitfs', 1): 'bitfs', ('bowser_2', 1): 'bowser_2', ('vcutm', 1): 'vcutm'}
+PIECES = {('bob', 1): 'bob', ('wf', 1): 'wf', ('jrb', 1): 'jrb', ('jrb', 2): 'jrb2', ('ccm', 1): 'ccm', ('ccm', 2): 'ccm2', ('bitdw', 1): 'bitdw', ('pss', 1): 'pss', ('bowser_1', 1): 'bowser_1', ('castle_inside', 1): 'castle1', ('castle_inside', 2): 'castle2', ('castle_courtyard', 1): 'courtyard', ('totwc', 1): 'totwc', ('bbh', 1): 'bbh', ('sl', 1): 'sl', ('sl', 2): 'sl2', ('wdw', 1): 'wdw', ('ttm', 1): 'ttm', ('ttm', 2): 'ttm2', ('thi', 1): 'thi', ('thi', 2): 'thi2', ('thi', 3): 'thi3', ('ttc', 1): 'ttc', ('rr', 1): 'rr', ('sa', 1): 'sa', ('wmotr', 1): 'wmotr', ('bits', 1): 'bits', ('bowser_3', 1): 'bowser_3', ('castle_inside', 3): 'castle3', ('castle_grounds', 1): 'grounds', ('hmc', 1): 'hmc', ('cotmc', 1): 'cotmc', ('lll', 1): 'lll', ('lll', 2): 'lll2', ('ssl', 1): 'ssl', ('ssl', 2): 'ssl2', ('ssl', 3): 'ssl3', ('ddd', 1): 'ddd', ('bitfs', 1): 'bitfs', ('bowser_2', 1): 'bowser_2', ('vcutm', 1): 'vcutm'}
 def park(st, n):          # (each level its own row: what is left in memory of the last level's parts must not pass for one of this level's; that wrote over Odyssey's air ring and the bay fell over)
     PARKED[0] += 1; at = (400. * (PARKED[0] % 97 - 48), -30000. - 40 * PARKED[0], 10. * list(STAGE.values()).index(st.name) + 10); n is None or st.path([n], [(at, (0, 0, 0), 0, -1, (1., 1., 1.))], 0, 0.); return at
-SKY = {('bob', 1): 'water', ('castle_grounds', 1): 'water', ('wf', 1): 'cloud_floor', ('jrb', 1): 'clouds', ('ccm', 1): 'ccm', ('bitdw', 1): 'bidw', ('bowser_1', 1): 'bidw', ('lll', 1): 'bitfs', ('ssl', 1): 'ssl', ('ddd', 1): 'water', ('bitfs', 1): 'bitfs', ('bowser_2', 1): 'bitfs', ('vcutm', 1): 'bidw'}
+SKY = {('wdw', 1): 'wdw', ('ttm', 1): 'water', ('thi', 1): 'water', ('thi', 2): 'water', ('rr', 1): 'cloud_floor', ('sa', 1): 'cloud_floor', ('wmotr', 1): 'cloud_floor', ('bits', 1): 'bits', ('bowser_3', 1): 'bits', ('sl', 1): 'ccm', ('bbh', 1): 'bbh', ('totwc', 1): 'cloud_floor', ('castle_courtyard', 1): 'water', ('bob', 1): 'water', ('castle_grounds', 1): 'water', ('wf', 1): 'cloud_floor', ('jrb', 1): 'clouds', ('ccm', 1): 'ccm', ('bitdw', 1): 'bidw', ('bowser_1', 1): 'bidw', ('lll', 1): 'bitfs', ('ssl', 1): 'ssl', ('ddd', 1): 'water', ('bitfs', 1): 'bitfs', ('bowser_2', 1): 'bitfs', ('vcutm', 1): 'bidw'}
 SKYFAR = 40000
 SKYPX = 2 * SKYFAR * math.tan(math.radians(22.5)) / 240                     # one dot of the original's screen, that far away
 def chart():
@@ -191,7 +199,7 @@ def dome(st, sky):
             u = (i / 8 + .5, (i + 1) / 8 + .5); x = (i * 160, (i + 1) * 160)
             for k in range(8): quad(*x, 480 - (k + 1) * 120, 480 - k * 120, *u, (k + 1) / 8, k / 8)
             quad(*x, 480, 1200, *u, 0, 0); quad(*x, -1200, -480, *u, 1, 1)
-        T = np.array(T, float); T[:, :3] *= SKYPX; im = chart() if os.environ.get('CHART') else true(Image.open(SM / f'sky/{sky}.png').convert('RGBA').resize((256, 256), Image.LANCZOS))
+        T = np.array(T, float); T[:, :3] *= SKYPX; im = chart() if os.environ.get('CHART') else true(picsky(sky) or Image.open(SM / f'sky/{sky}.png').convert('RGBA').resize((256, 256), Image.LANCZOS))
         save(n, [{'glass': False, 'image': im, 'wrap': ('wrap', 'clamp'), 'pos': T[:, :3], 'nor': np.tile([0., 1., 0.], (len(T), 1)), 'col': np.full((len(T), 4), 255.), 'uv': T[:, 3:], 'name': 'sky'}], clip=0, shadow=False)
     return n
 TREE3D = {'tree_seg3_dl_0302FEE8': ('PeachWorldHomeTree000', 1086.)}          # (Odyssey's own castle has these)
@@ -226,26 +234,28 @@ def thick(g):
 def pool(st, course, area):
     k = PIECES.get((course, area)); f = SM / f'pieces/{k}.json'
     if not k or not f.exists(): return
-    d = json.loads(f.read_text()); PARKED[0] = 0; L = []; me = SM / 'pieces/mario.json'; metal = course == 'cotmc' or any('metal_cap' in o.get('preset', '') for o in json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text())['objects']); d['pieces'].update({n: q for n, q in json.loads(me.read_text()).items() if metal or not n.endswith('_mtl')} if me.exists() else {})      # (and Mario 64's own Mario)
+    d = json.loads(f.read_text()); L = []; me = SM / 'pieces/mario.json'; metal = course == 'cotmc' or any('metal_cap' in o.get('preset', '') for o in json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text())['objects']); d['pieces'].update({n: q for n, q in json.loads(me.read_text()).items() if metal or not n.endswith('_mtl')} if me.exists() else {})      # (and Mario 64's own Mario)
     for fam in SPIN:                                                     # (a coin is four pictures of its turning: here one piece that turns)
         F = [d['pieces'].pop(f'coin_seg3_dl_0300{q}', None) for q in fam]; got = [q for q in F if q]
         if got: d['pieces'][f'coin_seg3_dl_0300{fam[0]}'] = dict(json.loads(f.read_text())['pieces'].get(f'coin_seg3_dl_0300{fam[0]}') or got[0], n=max(q['n'] for q in got) + 4)
     for dl, p in d['pieces'].items():
-        P = list(level.parts_of(p['materials'], True)); big = HERE[0] in DARK + ('SM64BitfsStage',) and max(np.ptp(np.concatenate([g['pos'] for g in P]), 0)) > 380; key = ('piece', dl, big)          # (indoors nothing big throws a shadow: Odyssey's sun would shine through the mountain)
+        for m in p['materials']:          # (creatures that can fade, Toads and Bowser: nothing in them is see-through, and drawn as glass, which hides nothing behind it, they stand there inside out)
+            if 'TRANSPARENT' in m['layer'] and 'water_ring' not in dl and min(c[8] for c in m['corners']) == 255 and (not m['file'] or np.array(Image.open(SRC / m['file']).convert('RGBA'))[:, :, 3].min() > 247): m['layer'] = 'LAYER_OPAQUE'
+            if dl.startswith('flame_seg3'): m['corners'] = [[*c[:6], c[6] * .25 if c[5] == 255 and c[6] == 50 else c[6], *c[7:]] for c in m['corners']]          # (the red fire: so bright a red turns orange in Odyssey)
+        P = list(level.parts_of(p['materials'], True)); big = HERE[0] in DARK + ('SM64BitfsStage',) and (max(np.ptp(np.concatenate([g['pos'] for g in P]), 0)) > 380 or course == 'bbh' and any(w in ' '.join(p['who']) for w in ('BlueCoinSwitch', 'ExclamationBox', 'bhvDoor', 'Bookshelf', 'MeshElevator'))); key = ('piece', dl, big)          # (indoors nothing big throws a shadow: Odyssey's sun would shine through the mountain)
         if key not in made:
             names = []; P = [disc(g) for g in P] if 'coin_seg3' in dl else P
             for g in P:                                                                 # (thin things and pictures show from behind too)
                 if not g['glass'] and np.ptp(g['pos'], 0).min() > 1: continue
                 for c in ('pos', 'nor', 'col', 'uv'): g[c] = np.concatenate([g[c], g[c].reshape(-1, 3, g[c].shape[-1])[:, ::-1].reshape(-1, g[c].shape[-1])])
-            for j, g in enumerate(groups(P)): n = name21(f'SM64D{len(made):03d}{j}{dl}'); MOVE.add(n); save(n, g, clip=70000, shadow=not big); names.append(n)
+            for j, g in enumerate(groups(P)): n = name21(f'SM64D{code(key)}{j}{dl}'); MOVE.add(n); dl.startswith(('mario_', 'boo_', 'bowser_', 'toad_', 'peach_')) and 'key' not in dl and FAINT.add(n); save(n, g, clip=70000, shadow=not big); names.append(n)
             made[key] = names
-        few = min(p['n'], 10) if any(w in ' '.join(p['who']) for w in ('Explosion', 'Smoke', 'Sparkle', 'Flame', 'Butterfly', 'Fish')) else p['n']
-        if 'Fish' in ' '.join(p['who']): few = 14 if course == 'castle_inside' else p['n'] if course == 'ddd' else few                      # (schools of 20; the castle has several tanks, and the count saw only the nearest)
+        few = min(p['n'], 40) if any(w in ' '.join(p['who']) for w in ('Explosion', 'Smoke', 'Sparkle')) else p['n']          # (puffs: 40 at once are plenty; nothing else is ever fewer than in the original)
         if dl in TREE3D:
             n3, size = tree3d(st, dl, list(level.parts_of(p['materials'])))
             for i in range(few): L.append(f'tree {dl} {size:.4f} ' + '%g %g %g' % park(st, n3))
         if 'coin_seg3' in dl:
-            if ('thick', dl) not in made: n = made['thick', dl] = name21(f'SM64C{len(made):03d}{dl}'); MOVE.add(n); save(n, [thick(disc(g)) for g in level.parts_of(p['materials'], True)], clip=70000)
+            if ('thick', dl) not in made: n = made['thick', dl] = name21(f"SM64C{code(('thick', dl))}{dl}"); MOVE.add(n); save(n, [thick(disc(g)) for g in level.parts_of(p['materials'], True)], clip=70000)
             for i in range(few): L.append(f"coin3 {dl} 1 " + '%g %g %g' % park(st, made['thick', dl]))
         if 'bhvEyerokHand' in p['who']:                                   # (one of his hands is the other one mirrored: Odyssey can't turn a piece inside out, so there are both)
             if ('mirror', dl) not in made:
@@ -254,7 +264,7 @@ def pool(st, course, area):
                     for c in ('pos', 'nor', 'col', 'uv'): g[c] = np.array(g[c], float).reshape(-1, 3, np.shape(g[c])[-1])[:, ::-1].reshape(-1, np.shape(g[c])[-1])
                     g['pos'][:, 0] *= -1; g['nor'][:, 0] *= -1
                 names = []
-                for j, g in enumerate(groups(Q)): n = name21(f'SM64M{len(made):03d}{j}{dl}'); MOVE.add(n); save(n, g, clip=70000, shadow=not big); names.append(n)
+                for j, g in enumerate(groups(Q)): n = name21(f"SM64M{code(('mirror', dl))}{j}{dl}"); MOVE.add(n); save(n, g, clip=70000, shadow=not big); names.append(n)
                 made['mirror', dl] = names
             few = max((few + 1) // 2, 1)
             for i in range(few): L.append(f"part {dl}_mir " + ' '.join('%g %g %g' % park(st, n) for n in made['mirror', dl]))
@@ -263,9 +273,10 @@ def pool(st, course, area):
         e = node(json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text()), 10); (x, y, z), yaw = (e[0], e[1]) if e else ((0, 0, 0), 0); a = math.radians(yaw); s, c = math.sin(a), math.cos(a)
         o = (math.fmod(1280 - 1280 * ((yaw + 180) % 360 - 180) / 360 + 160 + 1280, 1280) - 640) * SKYPX; at = (float(round(x + s * SKYFAR + c * o)), float(round(y + 300)), float(round(z + c * SKYFAR - s * o)))
         st.path([dome(st, SKY[course, area])], [(at, (0, yaw + 180, 0), 0, -1, (1., 1., 1.))], 0, 0.); L.append('part sky %g %g %g' % at)
+    if st.name in HILLS: st.hills = park(st, None); L.append('part hills %g %g %g' % st.hills)          # (parked too: with Mario 64's sky they would look in at its edge)
     for q, p in d['solid'].items():
         if ('solid', q) not in made:
-            tri, at, kinds = coll(p['triangles'], course, np.array(p['vertices'], float) * p['scale']); n = name21(f"SM64S{len(made):03d}{q}"); MOVE.add(n); e = np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float)
+            tri, at, kinds = coll(p['triangles'], course, np.array(p['vertices'], float) * p['scale']); n = name21(f"SM64S{code(('solid', q))}{q}"); MOVE.add(n); e = np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float)
             save(n, [{'glass': False, 'image': Image.new('RGBA', (4, 4), (255,) * 4), 'wrap': ('clamp', 'clamp'), 'pos': e, 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}], tri, at, kinds, 70000); made['solid', q] = n
         for i in range(p['n'] + 1): L.append(f"solid {q} " + '%g %g %g' % park(st, made['solid', q]))
     most = sum((len(l.split()) - (2 if l.startswith(('part', 'solid')) else 3)) // 3 for l in L if l.startswith(('part', 'solid', 'coin3', 'tree'))); print('   moving parts', st.name, most)
@@ -280,8 +291,10 @@ def later_star(st, i, pos, out, name):
     """a star that comes when Mario 64's code brings its own (number i of the course)"""
     q = star(st, pos, out, name, 'ShineAddHeight', 'ShineActor'); e = watched(st, i, pos); w = st.put('AllDeadWatcherWithShine', pos); lst, k = next((l, j) for l, v in st.lists.items() for j, x in enumerate(v) if x is e[0]); del st.lists[lst][k]; linked(e[0], 'WatchTargetEnemy'); w['Links'] = Hash({'WatchTargetEnemy': Arr([e[0]]), 'ShineActor': Arr([q])})
 COURSES = 'bob wf jrb ccm bbh hmc lll ssl ddd sl wdw ttm thi ttc rr bitdw bitfs bits pss cotmc totwc vcutm wmotr sa'.split()
-FIRST_ = {'bob': 0, 'wf': 6, 'jrb': 12, 'ccm': 18, 'pss': 24, 'bitdw': 26, 'bowser_1': 27, 'hmc': 28, 'lll': 34, 'cotmc': 40, 'vcutm': 41, 'ssl': 43, 'ddd': 49, 'bitfs': 55, 'bowser_2': 56}          # each course's first place in the save: never changed again, or a player's stars become others
-MOST = 128          # places in this kingdom's list: its own 43 and new ones behind them, for all of Mario 64's (the game holds 1024, its own are 775)
+FIRST_ = {'bob': 0, 'wf': 6, 'jrb': 12, 'ccm': 18, 'pss': 24, 'bitdw': 26, 'bowser_1': 27, 'hmc': 28, 'lll': 34, 'cotmc': 40, 'vcutm': 41, 'ssl': 43, 'ddd': 49, 'bitfs': 55, 'bowser_2': 56, 'totwc': 57, 'castle_inside': 58, 'bbh': 63, 'sl': 69, 'wdw': 75, 'ttm': 81, 'thi': 87, 'ttc': 93, 'rr': 99, 'sa': 105, 'wmotr': 106, 'bits': 107, 'bowser_3': 108}          # each course's first place in the save: never changed again, or a player's stars become others
+MOST = 136          # places in this kingdom's list: its own 43 and new ones behind them, for all of Mario 64's (the game holds 1024, its own are 775)
+COINS100 = '100 Coins'; HUNDRED_ = 109          # the star for a hundred coins comes wherever the hundredth is taken, so each part of a course has one, with a place of its own in the save (from 109 on, in this order, never changed again); any of them is the course's seventh star
+HUNDRED = [('bob', 1), ('wf', 1), ('jrb', 1), ('jrb', 2), ('ccm', 1), ('ccm', 2), ('bbh', 1), ('hmc', 1), ('lll', 1), ('lll', 2), ('ssl', 1), ('ssl', 2), ('ssl', 3), ('ddd', 1), ('sl', 1), ('sl', 2), ('wdw', 1), ('ttm', 1), ('ttm', 2), ('thi', 1), ('thi', 2), ('thi', 3), ('ttc', 1), ('rr', 1)]
 def numbers():
     """the save numbers of this kingdom's stars: the 43 there are, then numbers no star of the game has"""
     fs = oead.SarcWriter.from_sarc(szs(ROM / 'SystemData/ShineInfo.szs')).files; used = set(); mine = []
@@ -292,14 +305,16 @@ def numbers():
 def places():
     """where the save keeps each star, and which of Mario 64's it is: place in the list, number, course (30: Bowser's first key), star"""
     ids = numbers(); by = {v: c for (c, _), v in STAGE.items()}; L, used = [], set()
+    whole = {v: k for k, v in STAGE.items()}
     for stage, _, _, name in STARS:
+        if name == COINS100: L.append(HUNDRED_ + HUNDRED.index(whole[stage])); continue
         c = by[stage]; N = names().get(c, []); k = next((j for j, n in enumerate(N) if n == name and (c, j) not in used), None)
         if k is None: print('   a star of no course', stage, name); L.append(None); continue
         used.add((c, k)); L.append(FIRST_[c] + k)
     return L, ids
 def got():
     L, ids = places(); by = {v: c for (c, _), v in STAGE.items()}
-    return [f"got {i} {ids[i]} { {'bowser_1': 30, 'bowser_2': 31}[by[s[0]]] if by[s[0]] in ('bowser_1', 'bowser_2') else COURSES.index(by[s[0]])} {i - FIRST_[by[s[0]]]}" for i, s in sorted((i, s) for i, s in zip(L, STARS) if i is not None)]
+    return [f"got {i} {ids[i]} { {'bowser_1': 30, 'bowser_2': 31}[by[s[0]]] if by[s[0]] in ('bowser_1', 'bowser_2') else 32 if by[s[0]] == 'castle_inside' else COURSES.index(by[s[0]])} {6 if s[3] == COINS100 else i - FIRST_[by[s[0]]]}" for i, s in sorted((i, s) for i, s in zip(L, STARS) if i is not None)]
 def direct():
     """what the director reads"""
     L = []
@@ -314,6 +329,9 @@ def direct():
             if l.startswith('stage '): on = l.split()[1] not in new
             if on or l.startswith('got '): keep.append(l)
     if not sys.argv[1:]: POOL[:0] = got()
+    elif STARS:          # (the game's list of stars is only written when everything is built: a new level's own would never count)
+        has = {tuple(l.split()[3:]) for l in keep if l.startswith('got ')}; no = [l for l in got() if tuple(l.split()[3:]) not in has]
+        if no: print('!!', len(no), 'stars are not in the list yet: build everything (external/make.sh)')
     POOL[:0] = keep
     (OUT / 'SM64').mkdir(exist_ok=True); (OUT / 'SM64/director.txt').write_text('\n'.join(L) + '\nend\n'); (OUT / 'SM64/core.txt').write_text('\n'.join(POOL) + '\nend\n')
 def spin(yaw, x, z): a = math.radians(yaw); return x * math.cos(a) + z * math.sin(a), -x * math.sin(a) + z * math.cos(a)
@@ -330,7 +348,9 @@ SHOW = {'bhvSeesawPlatform': 'model', 'bhvSlidingPlatform2': 'model', 'bhvFerris
         'bhvWfBreakableWallLeft': None, 'bhvTower': None, 'bhvBulletBillCannon': None, 'bhvTowerDoor': None, 'bhvRockSolid': None, 'bhvPillarBase': None, 'bhvFallingPillar': 'model', 'bhvJrbFloatingPlatform': None, 'bhvJrbSlidingBox': None, 'bhvCannonClosed': None,
         **({} if CORE_ else {'bhvMoatGrills': None}), 'bhvHiddenAt120Stars': None,          # (the moat's bars go away in the course of the game: Mario 64's own program shows them)
         'bhvPlatformOnTrack': 'model', 'bhvSnowmansBottom': 'model', 'bhvSnowmansHead': 'model', 'bhvCastleFlagWaving': None, 'bhvChainChompGate': None, 'bhvWarpPipe': None, 'bhvShipPart3': None, 'bhvWoodenPost': 'model', 'bhvStarDoor': None, 'bhvBreakableBox': None, 'bhvExclamationBox': None}
-MADE = {('ssl', 1): [(0, (-5550, 300, -930))], ('ssl', 3): [(3, (0, -900, -3700))],          # (klepto.inc.c, eyerok.inc.c)
+MADE = {('thi', 1): [(0, (-6300, -1850, -6300)), (2, (7100, -1300, -6000))], ('thi', 3): [(5, (0, 2048, 0))], ('ttm', 1): [(1, (2500, -1200, 1300))], ('sl', 1): [(1, (130, 1600, -4335))],          # (the ice bully)
+        ('bbh', 1): [(0, (980, 1100, 250)), (1, (-1600, -2100, 205)), (4, (700, 3200, 1900)), (5, (1370, 2000, -320))],          # (the big ghosts of the hall, the merry-go-round and the balcony; the big eye)
+        ('ssl', 1): [(0, (-5550, 300, -930))], ('ssl', 3): [(3, (0, -900, -3700))],          # (klepto.inc.c, eyerok.inc.c)
         ('ddd', 1): [(1, (-1900, -4000, -1400)), (3, (3400 + 8192, -3200, -500)), (4, (-3180, -3600, 120))],          # (the chests, the jet stream's rings, the manta ray's)
         ('bob', 1): [(1, (3030, 4500, -4600))], ('jrb', 1): [(1, (6833, -3654, 2230)), (2, (-1800, -2500, -1700))], ('ccm', 1): [(0, (2500, -4350, 5750)), (1, (3167, -4300, 5108)), (4, (-4700, -1024, 1890))],
         ('ccm', 2): [(2, (-7339, -5700, -6774))], ('pss', 1): [(1, (-6358, -4300, 4700))]}          # stars that only Mario 64's program brings, not its levels: Koopa's race; the eel, the cave's chests; the mountain's slide, the little penguin, the snowman; the penguins' race; the slide in under 21 seconds
@@ -344,7 +364,7 @@ def names():
     """the stars' names from Mario 64's own text"""
     t = (SRC / 'text/us/courses.h').read_text(encoding='utf8'); g = lambda a: [title(x) for x in re.findall(r'_\("([^"]*)"\)', a)]
     d = {m[1].lower(): g(m[2])[1:] for m in re.finditer(r'COURSE_ACTS\(COURSE_(\w+),(.*?\))\)', t.replace('\n', ' ') + '))', re.S)}
-    d.update((m[1].lower(), [title(m[2])] * 2) for m in re.finditer(r'SECRET_STAR\(COURSE_(\w+), _\("([^"]*)"', t)); d['bitdw'] = ["Bowser in the Dark World: Red Coins"]; d['bowser_1'] = ['Bowser in the Dark World']; d['bitfs'] = ['Bowser in the Fire Sea: Red Coins']; d['bowser_2'] = ['Bowser in the Fire Sea']; return d
+    d.update((m[1].lower(), [title(m[2])] * 2) for m in re.finditer(r'SECRET_STAR\(COURSE_(\w+), _\("([^"]*)"', t)); d['bitdw'] = ["Bowser in the Dark World: Red Coins"]; d['bowser_1'] = ['Bowser in the Dark World']; d['bitfs'] = ['Bowser in the Fire Sea: Red Coins']; d['bits'] = ['Bowser in the Sky: Red Coins']; d['bowser_2'] = ['Bowser in the Fire Sea']; d['castle_inside'] = ["Castle Secret Star: " + x for x in ('The Toad in the Basement', 'The Toad Upstairs', 'The Toad on the Top Floor', 'Catch MIPS!', 'Catch MIPS Again!')]; return d
 def title(x): w = re.sub(r"[A-Za-z][A-Za-z']*", lambda m: m[0].capitalize(), x.strip()); return re.sub(r'(?<=[ ])(The|On|To|In|Of|With|For|At|By|Into|Onto|Out)(?= )', lambda m: m[0].lower(), w)
 def star(st, pos, out=None, name='', unit='Shine', link=''):
     """a star; out: the way it throws Mario out of the level (as Mario 64 does), a warp [level, area, node]; link: how the thing that gives it is linked to it"""
@@ -395,6 +415,7 @@ def words():
             for n in list(w.files):
                 d = bytes(w.files[n])
                 for a, b in (('Power Moon', 'Power Star'), ('POWER MOON', 'POWER STAR')): d = d.replace(a.encode('utf-16le'), b.encode('utf-16le'))
+                if n == 'PlayGuideMenu.msbt': h, S = msbt.read(d); k = 'PlayGuideMenu_Guide'; v = msbt.texts(S)[msbt.labels(S)[k]].decode('utf-16le', 'surrogatepass')[:-1]; assert v.endswith(' Map'); d = msbt.write(h, S, {k: v[:-3] + 'Settings'})          # (what the minus button opens: hook.h)
                 w.files[n] = d
             f.write_bytes(oead.yaz0.compress(w.write()[1]))
 def project():
@@ -478,6 +499,8 @@ def objects(st, course, area, d):
         b, p, yaw = o['beh'], o['pos'], o['rot'][1]; x, y, z = p
         if CORE_ and (course, area) in PIECES and (b in ALIVE or b == 'bhvExclamationBox' and act(o) != 4 and 'box_star' not in o.get('preset', '')): continue
         if CORE_ and (course, area) in PIECES and b in LIVE: continue
+        if CORE_ and course == 'totwc' and b == 'bhvStaticObject': continue          # (clouds that turn to the camera: Mario 64's code moves them)
+        if CORE_ and b == 'bhvBowser' and course == 'bowser_3': continue          # (no key and no star of the other game's: the great star is Mario 64's, and the end begins)
         if CORE_ and b == 'bhvBowser':            # Mario 64's own; the star comes out of hiding when Mario has the key (director.c)
             WATCH[0] += 1; at = (0., -27000. - 40 * WATCH[0], 0.); star(st, at, out, called(0)); POOL.append(f'stage {st.name} 0 0'); POOL.append('here 0 %g %g %g %g %g %g' % (at[0], at[1] + 75, at[2], 0, 307 + 35, 0))
         elif b == 'bhvBowser':
@@ -548,28 +571,44 @@ def falls(st, course, area):
                 t = '\n'.join(p.read_text() for w in ('movtext', 'model') for p in sorted((SRC / f'levels/{course}').glob(f'**/{w}.inc.c'))); own_ = re.search(tris + r'\[\] = \{(.*?)\n\};', t, re.S).group(1); P = [tuple(map(int, x.split(','))) for x in re.findall(r'MOV_TEX_(?:ROT_|LIGHT_)?TRIS\(([^)]*)\)', own_)]; spd = re.search(r'MOV_TEX_SPD\(\s*(-?\d+)', own_)
                 own = re.search(begin + r'\[\] = \{(.*?)\n\};', t, re.S); e = own and re.search(r'SetEnvColor\(\d+, \d+, \d+, (\d+)\)', own.group(1)); al = int(e.group(1)) if e else int(al, 16)
                 b = re.search(dl + r'\[\] = \{(.*?)\n\};', t, re.S).group(1); k = [int(v) for l in re.findall(r'gsSP[12]Triangles?\(([^)]*)\)', b) for i, v in enumerate(l.split(',')) if i % 4 != 3]
-                k = [v for i in range(0, len(k), 3) for v in (*k[i:i + 3], *k[i:i + 3][::-1])]; im = Image.open(SRC / next((p for w, p in PIC.items() if w in pic), f"textures/segment2/segment2.{WET['jrb' if 'JRB' in pic else 'lava' if 'LAVA' in pic else '']}.rgba16.png")).convert('RGBA')
+                k = [v for i in range(0, len(k), 3) for v in (*k[i:i + 3], *k[i:i + 3][::-1])]; im = picture(SRC / next((p for w, p in PIC.items() if w in pic), f"textures/segment2/segment2.{WET['jrb' if 'JRB' in pic else 'lava' if 'LAVA' in pic else '']}.rgba16.png"))
                 if name == 'MOVTEX_LLL_LAVA_FLOOR': im = Image.blend(Image.new('RGBA', im.size, (60, 0, 0, 255)), im, al / 255); al = 255          # (behind it the original has the sky's dark red foot, here there would be Odyssey's sky)
                 nor = np.array([P[i][3:6] if len(P[i]) == 8 else (0, 1, 0) for i in k], float); nor /= np.linalg.norm(nor, axis=1)[:, None]; lit = np.ones(len(k)) if kind == 'nocolor' else level.light(nor)
                 at = [(0, 0, 0)] if kind != 'colored_2' else [o['pos'] for o in every if o['geo'] and o['geo'] in re.findall(r'GeoLayout (\w+)\[', text)]          # (the pits lie about as things of their own)
                 for p in at: G.append({'glass': al < 255, 'image': im, 'wrap': ('wrap', 'wrap'), 'pos': np.array([P[i][:3] for i in k], float) + np.array(p, float), 'nor': np.tile([0., 1., 0.], (len(k), 1)), 'col': np.column_stack([255 * lit] * 3 + [np.full(len(k), float(al))]), 'uv': np.array([P[i][-2:] for i in k], float), 'name': 'falls', 'order': ORDER, 'runs': spd and int(spd.group(1)) and ('s', int(spd.group(1)))})
                 print('   runs', name, len(k) // 6, 'x', len(at))
     for i, g in enumerate(G): n = name21(f'SM64Falls{i}{course}{area}'); save(n, [g], clip=40000, shadow=False); st.part(n)
+def secrets(st, area):
+    """the Toads' stars and the rabbit's: each waits far below until Mario 64's code has it out (director.c, S->h)"""
+    for i in {2: (1, 2), 3: (0, 3, 4)}.get(area, ()):
+        WATCH[0] += 1; at = (0., -27000. - 40 * WATCH[0], 0.); star(st, at, None, names()['castle_inside'][i]); POOL.append(f'stage {st.name} 0 0'); POOL.append('here %d %g %g %g 0 0 0' % (i, at[0], at[1] + 75, at[2]))
+def hundred(st):
+    """the star for a hundred coins: it waits far below until Mario 64's code has it out, over his head; he stays in the level (no way out)"""
+    WATCH[0] += 1; at = (0., -27000. - 40 * WATCH[0], 0.); star(st, at, None, COINS100); POOL.append(f'stage {st.name} 0 0'); POOL.append('here 6 %g %g %g 0 0 0' % (at[0], at[1] + 75, at[2]))
 def paintings(st, course, area):
     """the pictures on the walls, a hair in front of them"""
-    here = {1: ('bob', 'ccm', 'wf', 'jrb'), 3: ('lll', 'ssl', 'hmc', 'ddd')}.get(area) if course == 'castle_inside' else None
+    here = {1: ('bob', 'ccm', 'wf', 'jrb'), 2: ('wdw', 'thi_tiny', 'ttm', 'ttc', 'sl', 'thi_huge'), 3: ('lll', 'ssl', 'hmc', 'ddd')}.get(area) if course == 'castle_inside' else None
     if (course, area) == ('hmc', 1):                                     # (the silver pool that leads to the metal cap)
         b = (SRC / 'levels/hmc/areas/1/painting.inc.c').read_text(); b = b[b.index('Painting cotmc_painting'):]; x, y, z = [float(v) for v in re.findall(r'(-?[\d.]+)f', re.search(r'Position \*/([^\n]*)', b).group(1))]; s = float(re.search(r'Size \*/\s*([\d.]+)f', b).group(1))
         k = re.search(r'hmc_seg7_texture_07024CE0\[\] = \{\s*#include "([^"]+)\.inc\.c"', ''.join(p.read_text() for p in (SRC / 'levels/hmc').glob('**/*.inc.c'))).group(1)
-        n = name21('SM64PoolHmc'); save(n, [quad((x, y + 4, z), (s, 0, 0), (0, 0, -s), Image.open(SRC / (k + '.png')).convert('RGBA'), (1, 1))], clip=40000); st.part(n)
+        n = name21('SM64PoolHmc'); save(n, [quad((x, y + 4, z), (s, 0, 0), (0, 0, -s), picture(SRC / (k + '.png')), (1, 1))], clip=40000); st.part(n)
+    if (course, area) == ('ttm', 1):                                     # (a piece of the mountain's wall: behind it the slide)
+        b = (SRC / 'levels/ttm/areas/1/painting.inc.c').read_text(); x, y, z = [float(v) for v in re.findall(r'(-?[\d.]+)f', re.search(r'Position \*/([^\n]*)', b).group(1))]; s = float(re.search(r'Size \*/\s*([\d.]+)f', b).group(1))
+        F = [SRC / (re.search(k + r'\[\] = \{\s*#include "([^"]+)\.inc\.c"', (SRC / 'levels/ttm/texture.inc.c').read_text()).group(1) + '.png') for k in re.findall(r'(ttm_seg7_texture_\w+)', re.search(r'ttm_seg7_painting_textures_\w+\[\] = \{(.*?)\}', b, re.S).group(1))]
+        k, F = together(F); im = Image.new('RGBA', (64 * k, 64 * k)); [im.paste(q, (0, 32 * k * (len(F) - 1 - i))) for i, q in enumerate(F)]
+        n = name21('SM64PaintingTtm'); save(n, [quad((x + 4, y, z), (0, 0, -s), (0, s, 0), im, (1, 1))], clip=40000); st.part(n)
     if not here: return
+    if CORE_: secrets(st, area)
+    if area == 1 and CORE_ and (SM / 'castle_inside/light.json').exists():          # (the light in the hall that shows where to look up, from ten stars until the wing cap is his)
+        n = name21('SM64WingLight'); MOVE.add(n); save(n, list(level.parts_of(json.loads((SM / 'castle_inside/light.json').read_text())['materials'])), clip=40000, shadow=False); at = park(st, None); st.path([n], [(at, (0, 0, 0), 0, -1, (1., 1., 1.))], 0, 0.); POOL.append(f'stage {st.name} 0 0'); POOL.append('part light %g %g %g' % at)
     t = (SRC / 'levels/castle_inside/painting.inc.c').read_text(); G = []; tex = (SRC / 'levels/castle_inside/texture.inc.c').read_text()
     for k in here:
         b = re.search(r'struct Painting %s_painting = \{(.*?)\n\};' % k, t, re.S).group(1); num = lambda n: [float(x) for x in re.findall(r'(-?[\d.]+)f', re.search(n + r' \*/([^\n]*)', b).group(1))]
         yaw, pos, size = num('Rotation')[1], np.array(num('Position')), num('Size')[0]; arr = re.search(r'Textures \*/\s+(\w+)', b).group(1)
-        names = re.findall(r'(\w*texture_\w+)', re.search(arr + r'\[\] = \{(.*?)\}', t, re.S).group(1)); im = Image.new('RGBA', (64, 64) if len(names) > 1 else (32, 32))
-        for i, n in enumerate(names):
-            f = SRC / (re.search(n + r'\[\] = \{\s*#include "([^"]+)\.inc\.c"', tex).group(1) + '.png'); f = f if f.exists() else f.with_name(f.name.replace('.', '_us.', 1)); im.paste(Image.open(f).convert("RGBA"), (0, 32 * (len(names) - 1 - i)))
+        names = re.findall(r'(\w*texture_\w+)', re.search(arr + r'\[\] = \{(.*?)\}', t, re.S).group(1)); F = []
+        for n in names:
+            f = SRC / (re.search(n + r'\[\] = \{\s*#include "([^"]+)\.inc\.c"', tex).group(1) + '.png'); f = f if f.exists() else f.with_name(f.name.replace('.', '_us.', 1)); F.append(f)
+        z, F = together(F); im = Image.new('RGBA', (64 * z, 64 * z) if len(names) > 1 else (32 * z, 32 * z)); [im.paste(q, (0, 32 * z * (len(names) - 1 - i))) for i, q in enumerate(F)]
         a = math.radians(yaw); u = np.array([math.cos(a), 0, -math.sin(a)]) * size; f = np.array([math.sin(a), 0, math.cos(a)])
         if k == 'hmc': G.append(quad(pos + np.array([0, 4, 0]), u, (0, 0, -size), im, (1, 1))); continue          # (the silver pool lies on the floor)
         if k == 'ddd' and CORE_:                                         # (it goes back once Bowser's submarine is beaten: a piece of its own)
@@ -588,40 +627,47 @@ def wet(course, mist=False):
                     q = [(int(x) + 8192 * ('area2' in n), int(z)) for x, z in re.findall(r'MOV_TEX_4_BOX_TRIS\(\s*(-?\d+),\s*(-?\d+)\)', c)]
                     if not mist and not any(q[0] == w[0][0] for w in out): out.append((q, int(re.findall(r'ROT_S\w+\(\s*(\d+)', c)[-1]), 0xA0, False, n, 'TEXTURE_WATER'))
                 continue
-            q = [tuple(map(int, x)) for x in re.findall(r'MOV_TEX_4_BOX_TRIS\(\s*(-?\d+),\s*(-?\d+)\)', b)]
+            q = [(int(x) + 12288 * ('wdw_movtex_area2' in n), int(z)) for x, z in re.findall(r'MOV_TEX_4_BOX_TRIS\(\s*(-?\d+),\s*(-?\d+)\)', b)]
             if len(q) == 4 and ('mist' in n) == mist: out.append((q, int(re.search(r'ROT_SCALE\(\s*(\d+)', b).group(1)), int(re.search(r'ALPHA\(\s*(\w+)', b).group(1), 0), 'COUNTER' in b, n, re.search(r'DEFINE\(\s*(\w+)', b).group(1)))
     return out
 def water(st, course, area, boxes, low):
-    im = Image.open(SRC / f"textures/segment2/segment2.{WET.get(course, '11C58')}.rgba16.png").convert('RGBA'); G = []; runs = {('jrb', 2): (0,), ('castle_inside', 3): (0, 2), ('castle_grounds', 1): (0, 1)}.get((course, area), ()) if CORE_ else (); R = {}; M = []          # (runs: waters that can run out: the ship's once the chests are open, the moat's under the castle)
+    im = picture(SRC / f"textures/segment2/segment2.{WET.get(course, '11C58')}.rgba16.png"); G = []; runs = {('jrb', 2): (0,), ('castle_inside', 3): (0, 2), ('castle_grounds', 1): (0, 1), ('bbh', 1): (0, 1), ('wdw', 1): (0, 1), ('thi', 1): (2,), ('thi', 2): (2,)}.get((course, area), ()) if CORE_ else (); R = {}; M = []          # (runs: waters that can run out: the ship's once the chests are open, the moat's under the castle)
     for nth, (_, x0, z0, x1, z1, y) in enumerate(boxes):
         if y <= low: continue
         if _ >= 50:                                         # (haze: nothing to swim in)
             for w in wet(course, True) if _ == 50 else [w for w in wet(course, True) if {51: 'large', 52: 'short'}.get(_, '-') in w[4]]:
                 c, scale, al, ccw, *_n = w; t = [(scale * math.sin(k), scale * math.cos(k)) for k in (math.pi / 2 * i * (-1 if ccw else 1) for i in range(4))]; k = [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]; h = y + (0 if ccw else -3)
-                M.append({'glass': True, 'image': Image.open(SRC / 'textures/segment2/segment2.13458.ia16.png').convert('RGBA'), 'wrap': ('wrap', 'wrap'), 'pos': np.array([[c[i][0], h, c[i][1]] for i in k], float), 'nor': np.tile([0., 1., 0.], (12, 1)), 'col': np.tile([255., 255, 0, al], (12, 1)), 'uv': np.array([t[i] for i in k]), 'name': 'mist', 'order': ORDER})
+                M.append({'glass': True, 'image': picture(SRC / 'textures/segment2/segment2.13458.ia16.png'), 'wrap': ('wrap', 'wrap'), 'pos': np.array([[c[i][0], h, c[i][1]] for i in k], float), 'nor': np.tile([0., 1., 0.], (12, 1)), 'col': np.tile([255., 255, 0, al], (12, 1)), 'uv': np.array([t[i] for i in k]), 'name': 'mist', 'order': ORDER})
                 if course == 'ssl': M[-1]['image'] = im; M[-1]['col'] = np.tile([255., 0, 0, 255 * (1 - (1 - al / 255) ** 1.8)], (12, 1))          # (red, over the quicksand round the Tox Boxes: dark over bright, so thicker as light)
                 else: level.thinner(M[-1])
             continue
-        x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1); st.put('WaterArea', ((x0 + x1) / 2, y, (z0 + z1) / 2), scale=((x1 - x0) / 1000, (y - low + 200) / 1000, (z1 - z0) / 1000), ModelName='AreaCubeTop', IsIceWater=False)
+        x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1); st.put('WaterArea', ((x0 + x1) / 2, y, (z0 + z1) / 2), scale=((x1 - x0) / 1000, ((2816 if course == 'wdw' else y) - low + 200) / 1000, (z1 - z0) / 1000), ModelName='AreaCubeTop', IsIceWater=False)
         q = quad((x0, y, z1), (x1 - x0, 0, 0), (0, 0, z0 - z1), im, ((x1 - x0) / 600, (z1 - z0) / 600), .7, True, 'wrap'); (R.setdefault(nth, []) if nth in runs else G).append(q)
         own = [w for w in wet(course) if abs(sum(a for a, _ in w[0]) / 4 - (x0 + x1) / 2) < (x1 - x0) / 3 and abs(sum(b for _, b in w[0]) / 4 - (z0 + z1) / 2) < (z1 - z0) / 3 and ('boat' in w[4]) == ((course, area) == ('jrb', 2))]
         if own:
-            c, scale, al, ccw, _, pic = own[0]; q['image'] = Image.open(SRC / f"textures/segment2/segment2.{WET['jrb' if 'JRB' in pic else 'lava' if 'LAVA' in pic else '']}.rgba16.png").convert('RGBA'); t = [(scale * math.sin(k), scale * math.cos(k)) for k in (math.pi / 2 * i * (-1 if ccw else 1) for i in range(4))]; k = [0, 1, 2, 0, 2, 3]
+            c, scale, al, ccw, _, pic = own[0]; q['image'] = picture(SRC / f"textures/segment2/segment2.{WET['jrb' if 'JRB' in pic else 'lava' if 'LAVA' in pic else '']}.rgba16.png"); t = [(scale * math.sin(k), scale * math.cos(k)) for k in (math.pi / 2 * i * (-1 if ccw else 1) for i in range(4))]; k = [0, 1, 2, 0, 2, 3]
             q['pos'] = np.array([[c[i][0], y, c[i][1]] for i in k], float); q['uv'] = np.array([t[i] for i in k]); q['col'][:, 3] = 255 * (1 - (1 - al / 255) ** 2.5) if 'LAVA' in pic or course == 'ssl' else al          # (dark lava over bright rock: mixed as light the rock shone through)
-        elif course == 'cotmc': G.remove(q); continue          # (what is seen of it is the stream: falls)
+        elif course == 'cotmc' or course == 'ttm' and nth: G.pop(); continue          # (what is seen of it is the stream: falls)
         else: print('   water by hand', course, area, (x0, x1, z0, z1))
         for k in ('pos', 'nor', 'col', 'uv'): q[k] = np.concatenate([q[k], q[k].reshape(2, 3, -1)[:, ::-1].reshape(6, -1)])          # seen from below too
     t_ = ''.join(f.read_text() for f in sorted((SRC / f'levels/{course}').glob(f'areas/{area}/**/movtext.inc.c')) or sorted((SRC / f'levels/{course}').glob('**/movtext.inc.c'))); turn = next((int(v) for v in re.findall(r'MOV_TEX_ROT_SPEED\(\s*(-?\d+)', t_) if int(v)), 0)
     one = lambda G: {k: (np.concatenate([q[k] for q in G]) if isinstance(G[0][k], np.ndarray) else G[0][k]) for k in G[0]} | {'order': ORDER, 'runs': turn and ('turn', turn)}
     for nth, q in R.items():          # (a piece of its own, as high as Mario 64's water stands)
-        n = name21(f'SM64Water{nth}{course}{area}'); g = one(q); at = park(st, None); g['pos'] = g['pos'] - np.array([0, float(boxes[nth][5]), 0]); MOVE.add(n); save(n, [g], clip=40000); st.path([n], [(at, (0, 0, 0), 0, -1, (1., 1., 1.))], 0, 0.); POOL.append(f'stage {st.name} 0 0'); POOL.append(f'part sea{6 * nth + 6} ' + '%g %g %g' % at)
+        n = name21(f'SM64Water{nth}{course}{area}'); g = one(q); at = park(st, None); g['pos'] = g['pos'] if course == 'bbh' else g['pos'] - np.array([0, float(boxes[nth][5]), 0]); MOVE.add(n); save(n, [g], clip=40000); st.path([n], [(at, (0, 0, 0), 0, -1, (1., 1., 1.))], 0, 0.); POOL.append(f'stage {st.name} 0 0'); POOL.append((f'room {sum(1 << r - 1 for r in ((10, 11, 12, 24, 27, 30, 31, 32), (10, 24, 27, 30))[nth]):x} ' if course == 'bbh' else f'part sea{6 * nth + 6} ') + '%g %g %g' % at)          # (the haunted cellar's: only drawn in its rooms, geo.inc.c)
     if M: n = name21(f'SM64Mist{course}{area}'); save(n, [one(M)], clip=40000, shadow=False); st.part(n)
     if G: n = name21(f'SM64Water{course}{area}'); save(n, [one(G)], clip=40000); st.part(n)
 def node(d, n):
     """where a warp node stands: (pos, yaw)"""
     for o in d['objects']:
-        if isinstance(o['param'], int) and 'Warp' in o['beh'] and o['beh'] != 'bhvDddWarp' and ((o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']) == n: return o['pos'], o['rot'][1], o['beh']
+        if isinstance(o['param'], int) and 'Warp' in o['beh'] and o['beh'] not in ('bhvDddWarp', 'bhvExitPodiumWarp') and ((o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']) == n: return o['pos'], o['rot'][1], o['beh']
 def box(st, unit, lo, hi, **k): lo, hi = np.array(lo, float), np.array(hi, float); c = (lo + hi) / 2; return st.put(unit, (c[0], lo[1], c[2]), scale=tuple((hi - lo) / 1000), ModelName='AreaCubeBase', **k)
+# the original's walk through its levels at the end (level_update.c): where Mario stands in each, and which way he looks
+CREDITS = [('castle_grounds', 1, (0, 906, -1200), -128), ('bob', 1, (713, 3918, -3889), 117), ('wf', 1, (347, 5376, 326), 46), ('jrb', 1, (3800, -4840, 2727), 22), ('ccm', 2, (-5464, 6656, -6575), 25), ('bbh', 1, (257, 1922, 2580), 60), ('hmc', 1, (-6469, 1616, -6054), 123), ('thi', 3, (508, 1024, 1942), -32), ('lll', 2, (-73, 82, -1467), 124), ('ssl', 1, (-5906, 1024, -2576), 98), ('ddd', 1, (-4884, -4607, -272), 47),
+           ('sl', 1, (1925, 3328, 563), -34), ('wdw', 1, (-537, 1850, 1818), 105), ('ttm', 1, (2613, 313, 1074), -33), ('thi', 1, (-2609, 512, 856), 54), ('ttc', 1, (-1304, -71, -967), -72), ('rr', 1, (1565, 1024, -148), 64), ('sa', 1, (-1050, -1330, -1559), 24), ('cotmc', 1, (-254, 415, -6045), -16), ('ddd', 1, None, 0), ('ccm', 1, (3169, -4607, 5240), 31), ('castle_grounds', 1, None, 0)]
+def cake(st):
+    """the original's last picture, far above the castle: director.c looks at it when all is over"""
+    im = Image.open(SRC / 'levels/ending/cake.png').convert('RGBA').resize((512, 512), Image.LANCZOS); T = lambda w, h, z: np.array([[-w, 40000 - h, z], [w, 40000 - h, z], [w, 40000 + h, z], [-w, 40000 - h, z], [w, 40000 + h, z], [-w, 40000 + h, z]], float); uv = np.array([[0, 1], [1, 1], [1, 0], [0, 1], [1, 0], [0, 0]], float); q = lambda im, p: {'glass': False, 'image': im, 'wrap': ('clamp', 'clamp'), 'pos': p, 'nor': np.tile([0., 1., 0.], (6, 1)), 'col': np.full((6, 4), 255.), 'uv': uv, 'name': 'sky'}
+    n = name21('SM64TheEnd'); save(n, [q(true(im), T(1600, 1200, 0)), q(Image.new('RGBA', (16, 16), (0, 0, 0, 255)), T(20000, 12000, -20))], clip=0, shadow=False); st.part(n)
 def ways(st, course, area, d, col, V):
     here = (course, area)
     def go(lo, hi, to):
@@ -629,16 +675,21 @@ def ways(st, course, area, d, col, V):
         if (lv, ar) not in STAGE: return print('   closed:', course, to)
         a = box(st, 'ChangeStageArea', lo, hi, ChangeStageName=STAGE[lv, ar], ChangeStageId=f'n{nd}', ShineObjId=None, ShineStageName=None)
     for o in d['objects']:
+        if o['beh'] == 'bhvExitPodiumWarp': x, y, z = o['pos']; go((x - 101, y - 10, z - 101), (x + 102, y + 150, z + 102), ['ttm', 1, 20]); continue          # (down in the hole on the stand at the slide's end)
         if o['beh'] in ('bhvDoorWarp', 'bhvWarp', 'bhvWarpPipe') and o['from'] in ('special', 'script'):
             n = (o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']; w = d['warps'].get(str(n)); r = 135 if o['beh'] == 'bhvDoorWarp' else max(((o['param'] >> 24) & 255) * 10 if o['from'] == 'script' else 60, 60); x, y, z = o['pos']
-            if o['beh'] == 'bhvDoorWarp' and CORE_ and course in ('castle_inside', 'castle_grounds'):          # (Mario 64's own door: told to be shut, unlocked, opened; once he is through, director.c puts him into a zone far above)
+            if o['beh'] == 'bhvDoorWarp' and CORE_ and course in ('castle_inside', 'castle_grounds', 'castle_courtyard'):          # (Mario 64's own door: told to be shut, unlocked, opened; once he is through, director.c puts him into a zone far above)
                 if w and (LEVEL.get(w[0], w[0]), w[1]) in STAGE: go((16000 + 5000 * n - 2000, 25000, -2000), (16000 + 5000 * n + 2000, 29000, 2000), w); POOL.append(f'stage {st.name} 0 0'); POOL.append(f'door {n}')
                 else: print('   closed:', course, w)
                 continue
             if o['beh'] == 'bhvWarpPipe': go((x - 95, y + 175, z - 95), (x + 95, y + 330, z + 95), w); continue          # (standing on it)
             if o['pos'] == [2013, 768, -2014]: go((1760, 750, -2190), (2080, 950, -1950), w); continue            # (the slide's alcove is a little low for this Mario: its mouth is enough)
             if w and (LEVEL.get(w[0], w[0]), w[1]) != here: go((x - r, y - 10, z - r), (x + r, y + (220 if r < 400 else 120), z + r), w)      # (a hole's: only down in it)
-    if course not in ('castle_grounds', 'castle_inside'):             # no pipe: the original has none. Ways out far above everything, where director.c puts Mario: "exit course" (the castle's hall), a lost life (out of the painting), and falling out of a cap's course (alive, into the castle's moat)
+    if (course, area) == ('castle_inside', 1) and ('totwc', 1) in STAGE: go((16000 + 45000 - 2000, 25000, -2000), (16000 + 45000 + 2000, 29000, 2000), ('totwc', 1, 10))          # (way 9: up into the light)
+    for ar, n, lv in ((3, 12, 'ddd'), (2, 13, 'ttc')):          # (core.c says when he is in these two pictures)
+        if (course, area) == ('castle_inside', ar) and (lv, 1) in STAGE: go((16000 + 5000 * n - 2000, 25000, -2000), (16000 + 5000 * n + 2000, 29000, 2000), (lv, 1, 10))
+    if course == 'castle_courtyard' and ('bbh', 1) in STAGE: go((16000 + 25000 - 2000, 25000, -2000), (16000 + 25000 + 2000, 29000, 2000), ('bbh', 1, 10))          # (way 5: into the ghost's cage)
+    if course not in ('castle_grounds', 'castle_inside', 'castle_courtyard'):             # no pipe: the original has none. Ways out far above everything, where director.c puts Mario: "exit course" (the castle's hall), a lost life (out of the painting), and falling out of a cap's course (alive, into the castle's moat)
         for x, to in ((0, ('castle_inside', 1, 31)), (8000, d['warps'].get('241')), (-8000, d['warps'].get('243'))):
             if to: go((x - 2000, 25000, -2000), (x + 2000, 29000, 2000), to)
             elif x > 0: print('   no way out for a lost life', course, area)
@@ -654,7 +705,10 @@ def ways(st, course, area, d, col, V):
     for k, ts in paint.items():
         v = np.concatenate(ts); lo, hi = v.min(0), v.max(0); lo -= 40 * (hi - lo < 80); hi += 40 * (hi - lo < 80)
         if k in P and k == 14: go(v.min(0) - (0, 200, 0), v.max(0) + (0, 60, 0), P[k]); continue          # (the silver pool: into it from above)
-        if k in P: hi[1] = lo[1] + 1000; ax = 0 if hi[2] - lo[2] > hi[0] - lo[0] else 2; lo[ax] -= 60; hi[ax] += 60; lo[1] += 90; go(lo, hi, P[k])       # (from the picture's lower edge up, reaching a little out of the wall)
+        if k in P: hi[1] = lo[1] + 1000; ax = 0 if hi[2] - lo[2] > hi[0] - lo[0] else 2; lo[ax] -= 60; hi[ax] += 60; lo[1] += 90 * (course == 'castle_inside'); hi[1] = under(st.tri, lo, hi); go(lo, hi, P[k])       # (from the picture's lower edge up, reaching a little out of the wall)
+    walk = [i for i, c in enumerate(CREDITS) if c[:2] == here and i + 1 < len(CREDITS)]          # (director.c puts him into these while the names go by)
+    for j, i in enumerate([-1] if course == 'bowser_3' else walk): go((-22000 - 8000 * j, 25000, -2000), (-18000 - 8000 * j, 29000, 2000), (*CREDITS[i + 1][:2], 'c'))
+    if walk: p, w = CREDITS[walk[0]][2:]; st.put('PlayerStartObjNoLink', (p[0], p[1] + 5, p[2]), (0, w * 360 / 256, 0), ChangeStageId='nc')
     ids = set()
     for lv in {c for c, _ in STAGE}:                                 # every way in: the nodes others lead to
         for f in SM.glob(f'{lv}/area_*_objects.json'):
@@ -670,14 +724,24 @@ def ways(st, course, area, d, col, V):
         else:
             if 'Launch' in b: y += 250
             if 'Painting' in b or 'Launch' in b: yaw += 180                      # (thrown back out into the room)
-            zones = [([float(o['Translate'][k]) for k in 'XYZ'], [float(o['Scale'][k]) * 1000 for k in 'XYZ']) for o in st.lists.get('AreaList', []) if o['UnitConfigName'] == 'ChangeStageArea']
+            zones = [([float(o['Translate'][k]) for k in 'XYZ'], [float(o['Scale'][k]) * 1000 for k in 'XYZ']) for o in st.lists.get('AreaList', []) if o['UnitConfigName'] == 'ChangeStageArea'] + {('castle_inside', 2): [((-205, 2600, 7480), (410, 900, 440))], ('castle_inside', 3): [((3640, -1090, 1996), (460, 900, 820)), ((5710, -1090, 1996), (460, 900, 820))]}.get(here, [])          # (and not in the two pictures core.c looks after)
             def free(px, pz, py): return not any(abs(px - t[0]) < c[0] / 2 + 110 and abs(pz - t[2]) < c[2] / 2 + 110 and t[1] - 200 < py < t[1] + c[1] + (1000 if 'Launch' in b else 50) for t, c in zones)          # (not over the hole he is thrown out of, he would fall in again)
             spots = [(r, t) for t in (0, 180, 90, 270, 45, 135, 225, 315) for r in (0, 150, 300, 450, 600, 750, 900, 1050, 1200, 1400, 1600)]; spots.sort(key=lambda k: (k[0] > 900, k[0] > 0, k[1] % 90 > 0, k[1], k[0]))
             for r, t in spots:
                 dx, dz = spin(yaw + t, 0, r); g = ground(V, col, x + dx, z + dz, y)
-                if floor_near(V, col, x + dx, z + dz, y) and free(x + dx, z + dz, g): x, z, y = x + dx, z + dz, g if 'Airborne' not in b or here[0] == 'castle_inside' else y; break
+                if floor_near(V, col, x + dx, z + dz, y) and free(x + dx, z + dz, g): x, z, y = x + dx, z + dz, g if 'Airborne' not in b and 'Swimming' not in b or here[0] == 'castle_inside' else y; break
             else: print('   no free place', course, area, n)
         st.put('PlayerStartObjNoLink', (x, y + 5, z), (0, yaw, 0), ChangeStageId=f'n{n}')
+def under(T, lo, hi):
+    """a way in ends below the next floor over it: who walks above the picture stays out (the path over the slide's picture in Tall, Tall Mountain)"""
+    top = hi[1]
+    for x in np.linspace(lo[0], hi[0], 12):
+        for z in np.linspace(lo[2], hi[2], 12):
+            n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); p, q, r = T[:, 0], T[:, 1], T[:, 2]; c = lambda u, v: (v[:, 0] - u[:, 0]) * (z - u[:, 2]) - (v[:, 2] - u[:, 2]) * (x - u[:, 0]); e = np.stack([c(p, q), c(q, r), c(r, p)])
+            i = (e <= 0).all(0) | (e >= 0).all(0); i &= n[:, 1] > 1; h = p[i, 1] - (n[i, 0] * (x - p[i, 0]) + n[i, 2] * (z - p[i, 2])) / n[i, 1]; h = h[h > lo[1] + 200]
+            if len(h): top = min(top, h.min() - 60)
+    if top < hi[1]: print('   a way in ends at', round(top), 'instead of', round(hi[1]))
+    return top
 def ground(V, col, x, z, y):
     best = None
     for t in col['triangles']:
@@ -692,9 +756,19 @@ def inward(d, p, v, V, col):
     s = [sum(bool(floor_near(V, col, p[0] + k * r * v[0], p[2] + k * r * v[1], p[1])) and abs(ground(V, col, p[0] + k * r * v[0], p[2] + k * r * v[1], p[1]) - p[1]) < 150 for r in range(150, 2100, 150)) for k in (1, -1)]; return 1 if s[0] >= s[1] else -1
 def floor_near(V, col, x, z, y): T = V[[t['v'] for t in col['triangles'] if surface(t['surface']) is not None]]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); T = T[n[:, 1] > 1]; return limits.floor_at(T, x, z, y + 80)
 def build(course, area):
-    name = HERE[0] = STAGE[course, area]; st = Stage(name); d = json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text()); col = json.loads((SM / f'{course}/area_{level.of(course, area)}_collision.json').read_text()); V = np.array(col['vertices'], float)
-    tri, at, kinds = coll(col['triangles'], course, V); edge = limits.walls(V[[t['v'] for t in col['triangles']]]); tri = np.concatenate([tri, edge]); at = at + [0] * len(edge)
-    for i, g in enumerate(groups(list(level.parts(course, area)))): n = name21(f'SM64{course}{area}') [:18] + f'{i:03d}'; save(n, g, tri if i == 0 else None, at, kinds, 40000); st.part(n)
+    smomodel.WIDE[0] = float(os.environ.get('WIDE', '0')); PARKED[0] = 0; name = HERE[0] = STAGE[course, area]; st = Stage(name); d = json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text()); col = json.loads((SM / f'{course}/area_{level.of(course, area)}_collision.json').read_text())
+    if (course, area) == ('castle_inside', 3):          # (the floor under the moving picture is an object's in the original, bhvDddWarp: without it an unseen wall stood before the picture and before the hole to Bowser in the Fire Sea)
+        for x0, x1 in ((3456, 3866), (5530, 5939)): i = len(col['vertices']); col['vertices'] += [[x0, -1074, 1587], [x1, -1074, 1587], [x1, -1074, 2406], [x0, -1074, 2406]]; col['triangles'] += [dict(col['triangles'][0], v=[i, i + 2, i + 1], surface='SURFACE_DEFAULT'), dict(col['triangles'][0], v=[i, i + 3, i + 2], surface='SURFACE_DEFAULT')]
+    V = np.array(col['vertices'], float)
+    tri, at, kinds = coll(col['triangles'], course, V, (course, area) in level.SLIDES); edge = limits.walls(V[[t['v'] for t in col['triangles'] if t['surface'] != 'SURFACE_CAMERA_BOUNDARY']]); tri = np.concatenate([tri, edge]); at = at_ = at + [0] * len(edge)
+    mats = json.loads((SM / f'{course}/area_{level.of(course, area)}_model.json').read_text()); R_ = sorted({m.get('rooms', 0) for m in mats} - {0})
+    for r in R_:          # (rooms only seen from some others: pieces director.c puts there while Mario is in one of those)
+        for j, g in enumerate(groups(list(level.parts_of([m for m in mats if m.get('rooms') == r])))):
+            n = name21(f'SM64R{code((course, area, r))}{j}{course}'); MOVE.add(n); save(n, g, clip=40000, shadow=course == 'wdw'); at = park(st, n); POOL.append(f'stage {st.name} 0 0'); POOL.append(f'room {r:x} ' + '%g %g %g' % at)
+    if R_ and all(m.get('rooms') for m in mats): save(name21(f'SM64{course}{area}')[:18] + '000', [{'glass': False, 'image': Image.new('RGBA', (4, 4), (0, 0, 0, 255)), 'wrap': ('clamp', 'clamp'), 'pos': np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float), 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}], tri, at_, kinds, 40000); st.part(name21(f'SM64{course}{area}')[:18] + '000')
+    for i, g in enumerate(groups(list(level.parts_of([m for m in mats if not m.get('rooms')])))): n = name21(f'SM64{course}{area}') [:18] + f'{i:03d}'; save(n, g, tri if i == 0 else None, at_, kinds, 40000); st.part(n)
+    if course == 'wdw':          # (the original's town has a black sky: a box around it, only there while he is in it)
+        n = name21('SM64DarkTown'); MOVE.add(n); T = np.concatenate([np.array(m['corners'], float)[:, :3] for m in mats if m.get('rooms') == 2]); save(n, block(T.max(0) + 1500, T.min(0) - 1500, Image.new('RGBA', (16, 16), (0, 0, 0, 255))), clip=60000, shadow=False); at = park(st, n); POOL.append(f'stage {st.name} 0 0'); POOL.append('room 2 %g %g %g' % at)
     if os.environ.get('CHART2'):
         G = []
         for row in range(2):
@@ -703,13 +777,15 @@ def build(course, area):
                 G.append({'glass': False, 'image': Image.new('RGBA', (16, 16), (255, 255, 255, 255) if row == 0 else (v, v, v, 255)), 'wrap': ('clamp', 'clamp'), 'pos': e, 'nor': np.tile([0., 1., 0.], (6, 1)), 'col': np.array([[v, v, v, 255.] if row == 0 else [255.] * 4] * 6), 'uv': np.zeros((6, 2)), 'name': 'chart'})
         for j, g in enumerate(groups(G)): n = name21(f'SM64Chart{j}'); save(n, g, clip=60000); st.part(n)
     if name in DARK and (course, area) not in SKY:   # indoors: black all around, seen from inside
-        n = name21('SM64Dark' + course + str(area)); save(n, block(V.max(0) + 2500, V.min(0) - 2500, Image.new('RGBA', (16, 16), (0, 0, 0, 255))), clip=60000); st.part(n)
+        n = name21('SM64Dark' + course + str(area)); save(n, block(V.max(0) + 2500, V.min(0) - 2500, Image.new('RGBA', (16, 16), (198, 255, 255, 255) if course == 'ttc' else (0, 0, 0, 255))), clip=60000); st.part(n)
     F = V[[t['v'] for t in col['triangles'] if surface(t['surface']) is not None and t['surface'] != 'SURFACE_DEATH_PLANE']]; nn = np.cross(F[:, 1] - F[:, 0], F[:, 2] - F[:, 0]); st.tri = F[nn[:, 1] > .3 * np.linalg.norm(nn, axis=1)]
-    objects(st, course, area, d); CORE_ and pool(st, course, area); ways(st, course, area, d, col, V)
+    objects(st, course, area, d); CORE_ and (course, area) in HUNDRED and hundred(st); CORE_ and pool(st, course, area); course == 'castle_grounds' and cake(st); ways(st, course, area, d, col, V)
     low = V[:, 1].min(); dead = {}
     for t in col['triangles']:
         if t['surface'] == 'SURFACE_DEATH_PLANE': dead.setdefault(V[t['v']][:, 1].max(), []).append(V[t['v']])
-    for y, T in dead.items():                        # (a floor under everything reaches far; one in a hole only as far as the hole, and thin: there may be rooms below it, as in the cave of the maze)
+    if CORE_ and not course.startswith('castle'):          # Mario 64's own rule has him (a life lost, out of the painting) some way above its floor of no return, but waits 20 steps: Odyssey's Mario falls so fast that Odyssey's rule, which only starts the level anew, came first. So that one lies far below, for the worst case only
+        st.put('DeathArea', (0, min([low, *dead]) - 6000, 0), scale=(60, 3, 60), ModelName='AreaCubeTop'); dead = {0: True}
+    for y, T in [] if CORE_ and not course.startswith('castle') else dead.items():                        # (a floor under everything reaches far; one in a hole only as far as the hole, and thin: there may be rooms below it, as in the cave of the maze)
         T = np.concatenate(T); (x0, _, z0), (x1, _, z1) = T.min(0), T.max(0); wide = min(x1 - x0, z1 - z0) > 14000 or len(dead) == 1 and y <= low + 1 and min(x1 - x0, z1 - z0) > 4000
         st.put('DeathArea', (0, y + 60, 0) if wide else ((x0 + x1) / 2, y + 60, (z0 + z1) / 2), scale=(60, 3, 60) if wide else ((x1 - x0) / 1000, .3, (z1 - z0) / 1000), ModelName='AreaCubeTop'); dead[y] = wide
     if not any(dead.values()): st.put('DeathArea', (0, low - 2500, 0), scale=(60, 3, 60), ModelName='AreaCubeTop')
@@ -731,7 +807,9 @@ def cameras(st, yaw):
 def write(st, pos, yaw):
     st.lists.get('ObjectList', []).sort(key=lambda o: not str(o.get('ModelName') or o['UnitConfigName']).startswith('SM64Falls'))          # (Odyssey draws see-through things in the order of this list: running lava first, or it covers its bubbles)
     out = OUT / 'StageData'; out.mkdir(parents=True, exist_ok=True); w = oead.SarcWriter.from_sarc(szs(ROM / f'StageData/{BASE}Map.szs')); by = By.from_binary(w.files[f'{BASE}Map.byml']); del w.files[f'{BASE}Map.byml']
-    look = LOOK.get(st.name, 'PeachWorldHomeStage'); sky = By.from_binary(szs(ROM / f'StageData/{look}Map.szs').get_file(f'{look}Map.byml').data)[0]; st.lists['SkyList'] = [st.placed(o) for o in (sky['SkyList'] if 'SkyList' in sky else []) if not str(o['UnitConfigName']).startswith('Distant') or 'Sun' in str(o['UnitConfigName']) or 'Capture' in str(o['UnitConfigName'])]
+    look = LOOK.get(st.name, 'PeachWorldHomeStage'); sky = By.from_binary(szs(ROM / f'StageData/{look}Map.szs').get_file(f'{look}Map.byml').data)[0]; st.lists['SkyList'] = [st.placed(o) for o in (sky['SkyList'] if 'SkyList' in sky else []) if not str(o['UnitConfigName']).startswith('Distant') or 'Sun' in str(o['UnitConfigName']) or 'Capture' in str(o['UnitConfigName']) or st.name in HILLS and 'PeachCastleMountain' in str(o['UnitConfigName'])]
+    for o in st.lists['SkyList']:
+        if 'PeachCastleMountain' in str(o['UnitConfigName']): o['Translate'] = vec(*st.hills)
     if st.name in DARK: st.lists['SkyList'] = []              # indoors: nothing outside
     for s in by:
         for k in list(s.keys()):
@@ -762,7 +840,8 @@ def write(st, pos, yaw):
             if st.name in CLEAR:
                 n = 'GraphicsArea.byml'; e = By.from_binary(d.files[n])
                 for q in e['GraphicsAreaParamArray']:
-                    if q['PresetName']: q['PresetName'] = AIR.setdefault(str(q['PresetName']), SLOT.get(str(q['PresetName']), str(q['PresetName'])))
+                    if q['PresetName'] and st.name in SKYOF: NEWSKY.setdefault(SKYOF[st.name][1], (str(q['PresetName']), SKYOF[st.name][0])); q['PresetName'] = SKYOF[st.name][1]
+                    elif q['PresetName']: q['PresetName'] = AIR.setdefault(str(q['PresetName']), SLOT.get(str(q['PresetName']), str(q['PresetName'])))
                 d.files[n] = By.to_binary(e, False, 3)
         (out / f'{st.name}{part}.szs').write_bytes(oead.yaz0.compress(d.write()[1]))
     q = oead.SarcWriter.from_sarc(szs(ROM / f'ObjectData/CubeMap{look}.szs'))                  # the light from around
@@ -773,18 +852,25 @@ def write(st, pos, yaw):
     if i: w.files['ScenarioInfo.byml'] = bytes(i.data)
     w.files['CameraParam.byml'] = cameras(st, yaw)
     w.files[f'{st.name}Map.byml'] = By.to_binary(by, False, 3); (out / f'{st.name}Map.szs').write_bytes(oead.yaz0.compress(w.write()[1]))
-CLEAR = {'PeachWorldHomeStage', 'SM64BobStage', 'SM64WfStage', 'SM64CcmStage', 'SM64LllStage', 'SM64SslStage'}; AIR = {}; SLOT = {'雪曇り空(サーキット)': 'ピーチワールド(屋外コンプリート用)'}                # outdoors in Mario 64 the air is clear
+CLEAR = {'SM64RrStage', 'SM64SaStage', 'SM64WmotrStage', 'SM64ThiStage', 'SM64ThiTinyStage', 'SM64TtmStage', 'SM64SlStage', 'SM64BbhStage', 'PeachWorldHomeStage', 'SM64CourtyardStage', 'SM64TotwcStage', 'SM64BobStage', 'SM64WfStage', 'SM64CcmStage', 'SM64LllStage', 'SM64SslStage'}; AIR = {}; NEWSKY = {}; SLOT = {'雪曇り空(サーキット)': 'ピーチワールド(屋外コンプリート用)'}                # outdoors in Mario 64 the air is clear
 MURK = {'SM64JrbStage': ('海青空Rsv', (5, 80, 75))}                    # the original's fog (it grows from about 900 away); the look is only used by the place we borrow it from
 CAVE = {'SM64HmcStage': ('ピーチワールド(ピーチ城広間)', 2105, .5), 'SM64CotmcStage': ('ピーチワールド(小部屋ボス入口)', 3617, .35), 'SM64LllVolcanoStage': ('ピーチ城コスチューム部屋', 1485, .5), 'SM64SslPyramidStage': ('ピーチEX福笑い', 2350, .4)}          # the original's black fog in its caves: the free look it goes in, where it starts, how fast it grows
 def airs():
     """the looks used, without haze, in the places of the looks of the castle kingdom, which is ours now (the game has no room for more)"""
     w = oead.SarcWriter.from_sarc(szs(ROM / 'SystemData/GraphicsPreset.szs')); old = {n: bytes(k) for n, k in w.files.items()}
-    for a, to in AIR.items():
+    for n in sorted(CLEAR):                                              # of every level, also when only some are built, or the others would get their haze back
+        look = LIGHT.get(n) or LOOK.get(n, 'PeachWorldHomeStage')
+        for q in By.from_binary(szs(ROM / f'StageData/{look}Design.szs').get_file('GraphicsArea.byml').data)['GraphicsAreaParamArray']:
+            a = str(q['PresetName'])
+            if a and n in SKYOF: NEWSKY.setdefault(SKYOF[n][1], (a, SKYOF[n][0]))
+            elif a: AIR.setdefault(a, SLOT.get(a, a))
+    for a, to, sky in [(a, to, None) for a, to in AIR.items()] + [(a, to, sky) for to, (a, sky) in NEWSKY.items()]:
         for e in ('byml', 'baglpreset', 'baglcc', 'baglshpp', 'baglssao'):
             if f'{a}.{e}' not in old: continue
             k = old[f'{a}.{e}']
             if e == 'byml':
                 b = By.from_binary(k); b['Name']['Name'] = to
+                if sky: b['Sky']['Name'] = sky
                 for q in ('Fog', 'YFog'): b[q]['IsEnable'] = False; b[q]['IsApplySky'] = False
                 b['Vignetting']['IsColorEnable'] = False; b['GodRay']['IsEnable'] = False; k = By.to_binary(b, False, 3)
             if e == 'baglpreset':
@@ -817,7 +903,9 @@ def worlds():
     w.files['WorldResource.byml'] = By.to_binary(b, False, 3)
     (OUT / 'SystemData/WorldList.szs').write_bytes(oead.yaz0.compress(w.write()[1]))
 if __name__ == '__main__':
-    want = sys.argv[1:]; worlds()
+    want = sys.argv[1:]; no = set(want) - {f'{c}{a}' for c, a in STAGE}
+    if no: raise SystemExit(f'no such level: {no}; there are {[c + str(a) for c, a in STAGE]}')
+    worlds()
     for c, a in STAGE:
         if not want or f'{c}{a}' in want: build(c, a)
     direct()

@@ -17,7 +17,7 @@ You bring both games yourself. Nothing from either game is in this download.
 1. Download `Castle-of-Stars-Setup.exe` and put it in a folder of its own.
 2. Double-click it.
 3. Pick your Mario 64 ROM, then the folder that holds `SuperOdysseyRecomp.exe`.
-4. Press **Build** and wait. It took about 13 minutes on our test PC.
+4. Press **Build** and wait. It took about 10 minutes on our test PC, and about 10 more with the Render96 textures.
 5. Start **Play Castle of Stars**.
 
 To update from an older beta, put the new setup into the same folder, start it and press **Build** again. Your save and your choices stay.
@@ -28,17 +28,18 @@ Windows may warn you because the program is new and not signed. The source is he
 
 ## What is in this beta
 
-Everything up to the second Bowser fight:
+The whole game, from the castle grounds to the third Bowser fight and the ending:
 
-- The castle grounds and the first floor of the castle, with doors that count your stars
-- Bob-omb Battlefield, Whomp's Fortress, Jolly Roger Bay, Cool, Cool Mountain and the Princess's Secret Slide
-- Bowser in the Dark World and the fight with Bowser
-- The castle's basement, with Hazy Maze Cave, Lethal Lava Land, Shifting Sand Land and Dire, Dire Docks
-- The caps' own courses: Metal Cap and Vanish Cap
-- Bowser in the Fire Sea and the second fight with Bowser
+- The castle with all its floors, the courtyard, and doors that count your stars
+- All 15 courses, their second parts (slides, the sunken ship, the volcano, the pyramid, the igloo) and Bowser's three levels
+- The secret courses and the three caps
+- All three fights with Bowser, and the ending
+- 120 stars, with the ones for 100 coins, the Toads' and the rabbit's
 - Mario 64's own moves and rules: eight health, coins, lives, red coins, races, bosses
 - Mario 64's music and sound effects
-- Lava, water, waterfalls and quicksand that move as in Mario 64
+- Lava, water, wind and quicksand that work as in Mario 64
+
+**How far it is tested:** every star was taken in a test and counted. In most of those tests Mario started close to the star, so the ways there are only partly tried. Expect rough spots, above all with Odyssey's moves, and please report them.
 
 ## Controls
 
@@ -69,12 +70,12 @@ Where both games have their own version of something, you can pick. So far:
 - Speech on screen or skipped
 - Sound effects from Mario 64, Odyssey or both
 - The star's name when a course starts
+- Textures: Mario 64's, or the [Render96 HD texture pack](https://github.com/pokeheadroom/RENDER96-HD-TEXTURE-PACK) if you download it yourself and pick its ZIP file in the setup
 
 A window asks you before the first start. Open `Choices.exe` to change your mind later, also while you play. Everything starts out Mario 64's way.
 
 ## What is still missing
 
-- Everything after the second Bowser: the upper floors and their courses. The courtyard too.
 - The game over screen, and Mario falling out of a painting. He is simply back in the castle, with four new lives after the last one.
 - Mario 64's own star dance. You see Odyssey's.
 - A choice of shadows and Mario's look, and pictures in the choices window.
@@ -83,7 +84,8 @@ Known problems:
 
 - The very first start can stay black for about a minute.
 - Odyssey's Mario can show for a moment when you arrive in a level.
-- With Odyssey's moves, Jolly Roger Bay has hardly been tested.
+- The ending has no fades between its scenes yet.
+- With Odyssey's moves, the camera got stuck under the ground once after a star. We could not make it happen again; leaving the level helps.
 - The map (the - button) shows Odyssey's own Mushroom Kingdom.
 
 ## Something is wrong?

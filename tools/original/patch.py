@@ -21,3 +21,8 @@ edit('src/game/level_update.c', ('area_get_warp_node(sWarpDest.nodeId);\n    u32
 edit('src/engine/level_script.c',
      ('static void level_cmd_init_level(void) {', 'static struct GraphNode *models_were[4][256]; static int models_deep;\nstatic void level_cmd_init_level(void) {\n    if (models_deep < 4) memcpy(models_were[models_deep], gLoadedGraphNodes, sizeof models_were[0]);\n    models_deep++;'),
      ('static void level_cmd_clear_level(void) {', 'static void level_cmd_clear_level(void) {\n    if (models_deep > 0 && --models_deep < 4) memcpy(gLoadedGraphNodes, models_were[models_deep], sizeof models_were[0]);'))
+edit('src/audio/external.c', ('void play_sound(s32 soundBits, f32 *pos) {\n', 'extern s32 core_mute(u32, f32 *);\nvoid play_sound(s32 soundBits, f32 *pos) {\n    if (core_mute(soundBits, pos)) return;\n'))
+# (a mole hit before it has found a hole: a crash in the original too, its own remark says so)
+edit('src/game/behaviors/monty_mole.inc.c', ('    o->oMontyMoleCurrentHole->oMontyMoleHoleCooldown = 30;', '    if (o->oMontyMoleCurrentHole) o->oMontyMoleCurrentHole->oMontyMoleHoleCooldown = 30;'))
+# (the amps come out before the camera: before the one that is looked through)
+edit('src/game/behaviors/amp.inc.c', ('    f32 relativeTargetX = gLakituState.goalPos[0] - o->oPosX;\n    f32 relativeTargetZ = gLakituState.goalPos[2] - o->oPosZ;', '    extern f32 core_eye_at[3]; extern s32 core_eye_on;\n    f32 relativeTargetX = (core_eye_on ? core_eye_at[0] : gLakituState.goalPos[0]) - o->oPosX;\n    f32 relativeTargetZ = (core_eye_on ? core_eye_at[2] : gLakituState.goalPos[2]) - o->oPosZ;'))

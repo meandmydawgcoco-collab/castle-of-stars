@@ -1,11 +1,12 @@
-"""window.py: the builder's window. Two things to choose, one button, then Play."""
+"""window.py: the builder's window. Two things to choose (and one more if wanted), one button, then Play."""
 import json, os, re, subprocess, sys, threading, queue
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 HERE = Path(__file__).resolve().parent; HOME = Path(os.environ.get('CASTLE_HOME') or HERE.parents[1]); KEEP = HOME / 'builder.json'
 ASK = [('rom', 'Super Mario 64 ROM (USA)', 'The game file you own: .z64, .n64 or .v64', 'file'),
-       ('port', 'Super Odyssey PC Recomp folder', 'Version 1.6.0, set up and started once: the folder with SuperOdysseyRecomp.exe', 'dir')]
+       ('port', 'Super Odyssey PC Recomp folder', 'Version 1.6.0, set up and started once: the folder with SuperOdysseyRecomp.exe', 'dir'),
+       ('pack', 'Render96 HD texture pack (not needed)', 'If you have its ZIP: sharper pictures, switched on and off under Choices. Leave it empty otherwise', 'zip')]
 class App:
     def __init__(s):
         s.t = tk.Tk(); s.t.title('Castle of Stars'); s.t.resizable(False, False); f = ttk.Frame(s.t, padding=18); f.grid(); s.v = {}; s.q = queue.Queue(); s.p = None
@@ -20,14 +21,14 @@ class App:
     def choices(s): subprocess.Popen([sys.executable, str(HERE / 'choices.py')], cwd=HOME, env=dict(os.environ, CASTLE_HOME=str(HOME)))
     def state(s): s.pick['state'] = 'normal' if (HOME / 'port').is_dir() and not s.p else 'disabled'; s.play['state'] = 'normal' if (HOME / 'Play Castle of Stars.exe').is_file() and not s.p else 'disabled'; s.make['state'] = 'disabled' if s.p else 'normal'
     def choose(s, k, n, kind):
-        x = filedialog.askopenfilename(title=n, filetypes=[('Nintendo 64 ROM', '*.z64 *.n64 *.v64'), ('All files', '*.*')]) if kind == 'file' else filedialog.askdirectory(title=n)
+        x = filedialog.askopenfilename(title=n, filetypes=[('ZIP file', '*.zip')] if kind == 'zip' else [('Nintendo 64 ROM', '*.z64 *.n64 *.v64'), ('All files', '*.*')]) if kind != 'dir' else filedialog.askdirectory(title=n)
         if x:
             s.v[k].set(os.path.normpath(x))
     def build(s):
         for k, name, _, _ in ASK:
-            if not s.v[k].get().strip(): return messagebox.showinfo('Castle of Stars', f'Please choose this first:\n{name}')
+            if k != 'pack' and not s.v[k].get().strip(): return messagebox.showinfo('Castle of Stars', f'Please choose this first:\n{name}')
         KEEP.write_text(json.dumps({k: v.get() for k, v in s.v.items()}), encoding='utf8'); s.bar['value'] = 0; s.now.set('Checking your files ...'); s.last = []
-        s.p = subprocess.Popen([str(Path(sys.executable).with_name('python.exe')), '-u', str(HERE / 'build.py'), str(HOME), *(s.v[k].get().strip() for k in ('rom', 'port'))], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=0x08000000, env=dict(os.environ, PYTHONUTF8='1')); s.state()
+        s.p = subprocess.Popen([str(Path(sys.executable).with_name('python.exe')), '-u', str(HERE / 'build.py'), str(HOME), *(s.v[k].get().strip() for k in ('rom', 'port')), *(['--pack', s.v['pack'].get().strip()] if s.v['pack'].get().strip() else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=0x08000000, env=dict(os.environ, PYTHONUTF8='1')); s.state()
         threading.Thread(target=lambda: ([s.q.put(l.decode('utf8', 'replace').rstrip()) for l in s.p.stdout], s.q.put(None)), daemon=True).start(); s.t.after(100, s.look)
     def look(s):
         while not s.q.empty():

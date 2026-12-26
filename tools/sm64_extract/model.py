@@ -77,14 +77,26 @@ class Course:
             nor = [c - 256 if c > 127 else c for c in (r, g, b)] if st['lit'] and (r, g, b) != (255, 255, 255) else None          # (all white is a colour, no direction: pictures without light)
             if st.get('gen') and tex and nor: u, v = (nor[0] / 254 + .5) * 32 * st['size'][0] / st.get('uv', (1, 1))[0], (.5 - nor[1] / 254) * 32 * st['size'][1] / st.get('uv', (1, 1))[1]      # (a mirror: seen from the front)
             if st['comb'] == 'G_CC_FADEA' and tex: r, g, b = st.get('envc', (255, 255, 255))          # (the picture in the colour that is set, not the corners': flames, the glow of torches)
+            if 'DECAL' in st['comb'] and tex: r = g = b = 255; nor = nor if st.get('gen') else None          # (the bare picture: what stands at the corners is not looked at. The wings of the cap have black there; metal is a mirror and stays round)
             row.append([x, y, z, u / 32 * st.get('uv', (1, 1))[0] / st['size'][0], v / 32 * st.get('uv', (1, 1))[1] / st['size'][1], *(st['col'] if nor and st['comb'] != 'G_CC_FADEA' else (r, g, b)), al, *(nor or (0, 0, 0))])
         m['corners'] += row + (row[::-1] if st.get('two') else [])
 
+def rooms(geo):
+    """which rooms each list is drawn from: Mario 64 only draws the room he is in and what can be seen from there"""
+    t = us(strip(geo.read_text())); L = {m[1]: m[2] for m in re.finditer(r'const GeoLayout (\w+)\[\] = \{(.*?)\n\};', t, re.S)}; where = {}
+    for b in L.values():
+        if 'geo_switch_area' in b:
+            for i, k in enumerate(re.findall(r'GEO_BRANCH\(\s*1\s*,\s*(\w+)', b[b.index('geo_switch_area'):])):
+                for dl in re.findall(r'GEO_DISPLAY_LIST\(\s*\w+\s*,\s*(\w+)', L[k]): where[dl] = where.get(dl, 0) | 1 << i
+    return where
 def area(c, course, n):
     out, geo = {}, SRC / 'levels' / course / 'areas' / n / 'geo.inc.c'
     lists = re.findall(r'GEO_DISPLAY_LIST\(\s*(\w+)\s*,\s*(\w+)\s*\)', us(strip(geo.read_text())))
-    for layer, dl in lists:
-        if dl in c.dl: c.run(dl, layer, out)
+    where = rooms(geo) if course == 'bbh' else {}
+    for layer, dl in dict.fromkeys(lists) if where else lists:
+        if dl in c.dl:
+            L = {}; c.run(dl, layer, L)
+            for k, m in L.items(): out.setdefault((*k, where.get(dl, 0)), {'corners': []})['corners'] += m['corners']
         else: print('  no list', dl)
     return out
 
@@ -92,10 +104,12 @@ if __name__ == '__main__':
     course = sys.argv[1]; c = Course(course); O = ROOT / 'external/extracted/sm64' / course; O.mkdir(parents=True, exist_ok=True)
     for n in sys.argv[2:] or sorted(p.name for p in (SRC / 'levels' / course / 'areas').iterdir()):
         mats = []
-        for (layer, tex, cm, fade), m in area(c, course, n).items():
+        for (layer, tex, cm, fade, seen), m in area(c, course, n).items():
             f = textures().get(tex) if tex else None
             if tex and not (f and (SRC / f).exists()): print('  texture missing', tex, f)
-            mats.append({'layer': layer, 'texture': tex, 'file': f, 'wrap': cm, 'over': fade == 'over', 'corners': m['corners']})
+            mats.append({'layer': layer, 'texture': tex, 'file': f, 'wrap': cm, 'over': fade == 'over', 'fade': fade is True, 'rooms': seen, 'corners': m['corners']})
         (O / f'area_{n}_model.json').write_text(json.dumps(mats))
         xs = [v for m in mats for v in m['corners']]; print(course, 'area', n, len(mats), 'materials', len(xs) // 3, 'triangles', [(min(v[i] for v in xs), max(v[i] for v in xs)) for i in range(3)] if xs else '')
+        if (course, n) == ('castle_inside', '1'):          # (the light that shows where to look up is drawn by a function: apart)
+            L = {}; c.run('dl_castle_lobby_wing_cap_light', 'LAYER_TRANSPARENT', L); (O / 'light.json').write_text(json.dumps({'materials': [{'layer': l, 'texture': t, 'file': textures().get(t), 'wrap': w, 'over': f == 'over', 'corners': m['corners']} for (l, t, w, f), m in L.items()]}))
         if '-v' in sys.argv or course == 'bob': [print('   ', m['layer'], m['texture'], m['file'], m['wrap'], len(m['corners']) // 3) for m in mats]

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'tools/sm64_extract')); from model import SRC
+sys.path.insert(0, str(Path(__file__).parent)); from level import picture, together
 CELL = 256; SIZE = (2048, 1024); GOLD, BLUE = 17, 9; AT = {'sign': 1, 'gold': 2, 'blue': 2 + GOLD}          # (cell 0: Mario's face and the plain white, title.atlas())
 def cell(i, edge=0):
     """where cell i lies: x0, y0, x1, y1 in dots"""
@@ -23,7 +24,7 @@ def look(im, u, v): a = np.asarray(im.convert('RGBA')).astype(float); h, w = a.s
 def star(name, turn, n=CELL, fine=3):
     """the star from the front, turned by so many degrees"""
     N = n * fine; col = np.zeros((N, N, 4)); deep = np.full((N, N), -1e9); c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn)); R = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]); k = N * .47 / 260; gold = name == 'star'; L = np.array([1, 1, 1]) / 3 ** .5
-    if gold: skin, eye = (Image.open(SRC / f'actors/star/{x}.rgba16.png') for x in ('star_surface', 'star_eye'))
+    if gold: skin, eye = (picture(SRC / f'actors/star/{x}.rgba16.png') for x in ('star_surface', 'star_eye'))
     for part, (P, T, M, F) in enumerate(shapes(name)):
         P, M = P @ R.T, M @ R.T; X, Y = N / 2 + P[:, 0] * k, N / 2 - (P[:, 1] - 22) * k
         for f in F:
@@ -37,7 +38,7 @@ def star(name, turn, n=CELL, fine=3):
             col[y0:y1, x0:x1][at] = q[at]; deep[y0:y1, x0:x1][at] = z[at] + part
     a = col[..., 3:] / 255; p = np.concatenate([np.minimum(col[..., :3], 255) * a, a], -1).reshape(n, fine, n, fine, 4).mean((1, 3)); p[..., :3] /= np.maximum(p[..., 3:], 1e-6); p[..., 3] *= 255; return Image.fromarray(np.clip(p, 0, 255).astype(np.uint8), 'RGBA')
 def sign():
-    im = Image.new('RGBA', (64, 64)); [im.paste(Image.open(SRC / f'levels/menu/main_menu_seg7.{n}.rgba16.png').convert('RGBA'), (0, y)) for n, y in (('0D1A8', 0), ('0E1A8', 32))]; return im.resize((CELL - 4, CELL - 4), Image.BICUBIC)
+    k, two = together([SRC / f'levels/menu/main_menu_seg7.{n}.rgba16.png' for n in ('0D1A8', '0E1A8')]); im = Image.new('RGBA', (64 * k, 64 * k)); [im.paste(t, (0, 32 * k * i)) for i, t in enumerate(two)]; return im.resize((CELL - 4, CELL - 4), Image.BICUBIC)
 def sheet(first):
     """all of it; first: what goes in cell 0"""
     im = Image.new('RGBA', SIZE); im.paste(first, (0, 0)); im.paste(sign(), cell(AT['sign'], 2)[:2])

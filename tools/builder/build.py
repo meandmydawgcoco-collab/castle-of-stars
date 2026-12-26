@@ -6,12 +6,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COMMIT = '48da5c491c8abfb2f5192b59278c1c269411e533'; SOURCE = f'https://github.com/Render96/Render96ex/archive/{COMMIT}.zip'
 NEED = set((HERE / 'needs.txt').read_text().split())          # what is read of Odyssey's ObjectData, EffectData and so on
-COURSES = ['castle_grounds', 'castle_inside', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1', 'hmc', 'cotmc', 'lll', 'ssl', 'ddd', 'bitfs', 'bowser_2', 'vcutm']
+COURSES = ['castle_grounds', 'castle_inside', 'castle_courtyard', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1', 'hmc', 'cotmc', 'lll', 'ssl', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'ttm', 'thi', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3']
 PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--from', dest='begin', default=''); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); o = a.parse_args()
     W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
     o.rom = str(Path(o.rom).resolve()); cc = [str(Path(o.cc).resolve())] if o.cc else [str(W / 'compiler/bin/gcc.exe')]; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).resolve().parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
     log = open(W / 'build-log.txt', 'a', encoding='utf8') if W.is_dir() else None
@@ -25,6 +25,11 @@ def main():
     if not Path(o.rom).is_file(): raise Stop('The Super Mario 64 ROM was not found: ' + o.rom)
     try: prep.rom(o.rom)
     except SystemExit as x: raise Stop(str(x))
+    if o.pack:
+        o.pack = str(Path(o.pack).resolve())
+        try: good = sum('/gfx/' in n and n.lower().endswith('.png') for n in zipfile.ZipFile(o.pack).namelist())
+        except (OSError, zipfile.BadZipFile): good = 0
+        if good < 500: raise Stop(f'This is not the Render96 HD texture pack as a ZIP file: {o.pack}. Choose the ZIP from its GitHub page as it is, or leave that line empty.')
     if not (port / 'SuperOdysseyRecomp.exe').is_file(): raise Stop(f'SuperOdysseyRecomp.exe was not found in {port}. Set up Super Odyssey PC Recomp 1.6.0 first and start it once.')
     if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop('This is another version of Super Odyssey PC Recomp. Castle of Stars needs exactly 1.6.0 for now (the Windows release).')
     big = port / 'extracted/romfs.bin'
@@ -72,13 +77,14 @@ def main():
         with ThreadPoolExecutor(4) as P: list(P.map(one, COURSES))
         (W / 'external/extracted/sm64/things').mkdir(parents=True, exist_ok=True)
         for c in COURSES: run(py, X / 'things.py', c)
-        run(py, X / 'join.py')
+        run(py, X / 'join.py'); run(py, X / 'join_wdw.py'); run(py, X / 'join_ttm.py')
         run(py, X / 'puppets.py'); d = W / 'external/extracted/sm64/sky'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(tree / 'textures/skyboxes', d, ignore=lambda p, n: [x for x in n if not x.endswith('.png')])
     def survey():
-        run(py, T / 'original/survey.py'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'castle3', 'grounds', 'hmc', 'cotmc', 'lll', 'lll2', 'ssl', 'ssl2', 'ssl3', 'ddd', 'bitfs', 'bowser_2', 'vcutm'}
+        run(py, T / 'original/survey.py'); run(py, T / 'original/audit.py', '--more'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'castle2', 'castle3', 'courtyard', 'grounds', 'hmc', 'cotmc', 'lll', 'lll2', 'ssl', 'ssl2', 'ssl3', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'sl2', 'ttm', 'ttm2', 'thi', 'thi2', 'thi3', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3'}
         if need - set(P): raise Stop('Mario 64\'s levels could not all be read: ' + ', '.join(sorted(need - set(P))))
         run(py, X / 'drawn.py'); run(py, X / 'mario.py')
     def world(): shutil.rmtree(W / 'build/world', ignore_errors=True); run(py, T / 'converters/world.py')
+    def textures(): run(py, T / 'converters/textures.py', o.pack)
     def install():
         run(*cc, '-O2', '-w', '-shared', '-static', T / 'play/director.c', T / 'play/winmm.def', '-o', W / 'build/winmm.dll', '-lpsapi', '-lmfplat', '-lmfreadwrite', '-lmfuuid', '-lole32', '-luser32')
         G = W / 'port'          # (their own Odyssey stays as it is: the game gets a second one; the big files are only named twice, that takes no room)
@@ -95,9 +101,12 @@ def main():
             top = lambda d, n: [x for x in n if Path(d).resolve() == port and x in ('mods', 'build', 'external', 'winmm.dll', 'sm64core.dll', 'mario64-options.txt', 'sm64_save_file.bin') or x.startswith('save')]
             shutil.copytree(port, G, ignore=top, copy_function=give, dirs_exist_ok=True)
         m = G / 'mods/SM64InOdyssey'; shutil.rmtree(m, ignore_errors=True); shutil.copytree(W / 'build/world/romfs', m / 'romfs'); shutil.copy(W / 'build/winmm.dll', G); shutil.copy(W / 'external/core/sm64core.dll', G)
+        for n in ('SM64-Render96', '.SM64-Render96'): shutil.rmtree(G / 'mods' / n, ignore_errors=True)
+        if o.pack: shutil.copytree(W / 'build/pack/romfs', G / 'mods/.SM64-Render96/romfs')          # (switched off; the setting Textures turns it on)
         run(py, T / 'builder/start.py', T / 'play/start'); shutil.copy(T / 'play/start/File1.bin', G / 'mario64-start.bin')
         run(*cc, '-O2', '-w', '-static', '-municode', '-mwindows', T / 'play/play.c', '-o', W / 'Play Castle of Stars.exe'); shutil.copy(W / 'Play Castle of Stars.exe', W / 'Choices.exe')
     S = [('tools', 'Getting ready', tools), ('source', "Fetching Mario 64's code from GitHub", source), ('core', 'Reading your ROM and building Mario 64', core), ('units', 'Reading your Odyssey files', units), ('models', 'Taking the levels out of the ROM', models), ('survey', "Walking through Mario 64's levels", survey), ('music', 'Playing the music in', music), ('world', 'Building the levels for Odyssey', world), ('install', 'Putting it into the game', install)]
+    if o.pack: S.insert(-1, ('textures', 'Building the levels with your Render96 textures', textures))
     names = [s[0] for s in S]; i0 = names.index(o.begin) if o.begin else 0; t0 = time.time()
     for i, (n, text, f) in enumerate(S[i0:], i0 + 1): step = text; t = time.time(); say(f'[{i}/{len(S)}] {text} ...'); f(); say(f'      done, {time.time() - t:.0f} s')
     say(f'Finished in {(time.time() - t0) / 60:.1f} minutes.')

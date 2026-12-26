@@ -1,0 +1,3016 @@
+bbh part bbh_seg7_dl_0701F2E8 3 1 bhvHiddenStaircaseStep
+bbh part bbh_seg7_dl_0701F5F8 1 1 bhvBbhTiltingTrapPlatform
+bbh part bbh_seg7_dl_0701F7E8 1 1 bhvBbhTumblingBridge
+bbh part bbh_seg7_dl_0701FAB0 9 1 bhvTumblingBridgePlatform
+bbh part bbh_seg7_dl_0701FD28 1 1 bhvHauntedBookshelf
+bbh part bbh_seg7_dl_0701FFE8 1 4 bhvMeshElevator
+bbh part bbh_seg7_dl_070202F0 1 1 bhvMerryGoRound
+bbh part bbh_seg7_dl_070206F0 6 1 bhvCoffin
+bbh part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+bbh part boo_seg5_dl_0500C1B0 6 5 bhvBalconyBigBoo bhvBoo bhvGhostHuntBoo bhvMerryGoRoundBoo
+bbh part book_seg5_dl_05002FB0 7 1 bhvBookSwitch bhvFlyingBookend
+bbh part bookend_seg5_dl_05001978 2 1 bhvFlyingBookend
+bbh part bookend_seg5_dl_05001B20 2 1 bhvFlyingBookend
+bbh part bookend_seg5_dl_05001D68 2 1 bhvFlyingBookend
+bbh part bookend_seg5_dl_05001F98 2 1 bhvFlyingBookend
+bbh part bookend_seg5_dl_05002140 2 1 bhvFlyingBookend
+bbh part bookend_seg5_dl_050022E0 2 1 bhvFlyingBookend
+bbh part breakable_box_seg8_dl_08012D20 1 1 bhvJumpingBox
+bbh part breakable_box_seg8_dl_08012D48 2 1 bhvBreakableBox
+bbh part chair_seg5_dl_05004EE8 3 1 bhvHauntedChair
+bbh part chair_seg5_dl_05005190 3 1 bhvHauntedChair
+bbh part chair_seg5_dl_05005408 3 1 bhvHauntedChair
+bbh part chair_seg5_dl_05005680 3 1 bhvHauntedChair
+bbh part coin_seg3_dl_03007800 13 4 bhvYellowCoin
+bbh part coin_seg3_dl_03007828 11 4 bhvYellowCoin
+bbh part coin_seg3_dl_03007850 11 4 bhvYellowCoin
+bbh part coin_seg3_dl_03007878 11 4 bhvYellowCoin
+bbh part coin_seg3_dl_030078A0 6 4 bhvCoinInsideBoo bhvYellowCoin
+bbh part coin_seg3_dl_030078C8 3 4 bhvCoinInsideBoo bhvYellowCoin
+bbh part coin_seg3_dl_030078F0 3 4 bhvCoinInsideBoo bhvYellowCoin
+bbh part coin_seg3_dl_03007918 3 4 bhvCoinInsideBoo bhvYellowCoin
+bbh part coin_seg3_dl_03007940 8 4 bhvRedCoin
+bbh part coin_seg3_dl_03007968 3 4 bhvRedCoin
+bbh part coin_seg3_dl_03007990 3 4 bhvRedCoin
+bbh part coin_seg3_dl_030079B8 3 4 bhvRedCoin
+bbh part dirt_seg3_dl_0302C2D8 20 1 bhvBreakBoxTriangle
+bbh part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+bbh part dirt_seg3_dl_0302C420 60 1 bhvBreakBoxTriangle
+bbh part dirt_seg3_dl_0302C458 18 1 bhvPunchTinyTriangle
+bbh part door_seg3_dl_03014D40 25 1 bhvDoor
+bbh part exclamation_box_outline_seg8_dl_08024FC8 3 5 bhvExclamationBox
+bbh part exclamation_box_outline_seg8_dl_080259F8 3 4 bhvExclamationBox
+bbh part exclamation_box_outline_seg8_dl_08025F08 3 4 bhvRotatingExclamationMark
+bbh part exclamation_box_seg8_dl_080193D8 3 1 bhvExclamationBox
+bbh part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+bbh part flame_seg3_dl_0301B3B0 8 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B3C8 6 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B3E0 6 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B3F8 5 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B410 5 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B428 5 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B440 5 5 bhvFlame bhvFlamethrowerFlame
+bbh part flame_seg3_dl_0301B458 6 5 bhvFlame bhvFlamethrowerFlame
+bbh part mad_piano_seg5_dl_05008CB0 1 1 bhvMadPiano
+bbh part mad_piano_seg5_dl_050098E8 1 1 bhvMadPiano
+bbh part mario_cap_seg3_dl_03022F48 1 5 bhvVanishCap
+bbh part mist_seg3_dl_03000880 70 5 bhvWhitePuff1 bhvWhitePuffExplosion
+bbh part mr_i_eyeball_seg6_dl_06002080 4 4 bhvMrI
+bbh part mr_i_iris_seg6_dl_060041D8 4 4 bhvMrIBody
+bbh part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+bbh part scuttlebug_seg6_dl_060139F8 3 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06013AE8 3 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06013BD0 3 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06013CB8 3 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06013DA0 3 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_060140F0 3 1 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06014188 12 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06014270 12 4 bhvScuttlebug
+bbh part scuttlebug_seg6_dl_06014378 12 4 bhvScuttlebug
+bbh part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+bbh part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+bbh part sparkles_seg4_dl_0402A528 7 4 bhvCoinSparkles
+bbh part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+bbh part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+bbh part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+bbh part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+bbh part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+bbh part transparent_star_seg3_dl_0302C620 4 5 bhvRedCoinStarMarker bhvStar
+bbh part wooden_signpost_seg3_dl_0302DA48 4 1 bhvMessagePanel
+bbh part wooden_signpost_seg3_dl_0302DD08 4 1 bhvMessagePanel
+bbh solid bbh_seg7_collision_07026B1C 1.00 9
+bbh solid bbh_seg7_collision_coffin 1.00 6
+bbh solid bbh_seg7_collision_haunted_bookshelf 1.00 1
+bbh solid bbh_seg7_collision_merry_go_round 1.00 1
+bbh solid bbh_seg7_collision_mesh_elevator 1.00 1
+bbh solid bbh_seg7_collision_staircase_step 1.00 3
+bbh solid bbh_seg7_collision_tilt_floor_platform 1.00 1
+bbh solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+bbh solid breakable_box_seg8_collision_08012D70 1.00 2
+bbh solid door_seg3_collision_0301CE78 1.00 21
+bbh solid exclamation_box_outline_seg8_collision_08025F78 2.00 5
+bbh solid wooden_signpost_seg3_collision_0302DD80 1.00 4
+bitdw part amp_seg8_dl_08002BA0 20 4 bhvCirclingAmp
+bitdw part amp_seg8_dl_08002C88 5 4 bhvCirclingAmp
+bitdw part amp_seg8_dl_08002D70 5 4 bhvCirclingAmp
+bitdw part amp_seg8_dl_08002E58 5 4 bhvCirclingAmp
+bitdw part bitdw_seg7_dl_0700AFA0 1 1 bhvSlidingPlatform2
+bitdw part bitdw_seg7_dl_0700B220 2 1 bhvSeesawPlatform
+bitdw part bitdw_seg7_dl_0700B480 4 1 bhvSquarishPathMoving
+bitdw part bitdw_seg7_dl_0700B8D8 1 1 bhvFerrisWheelAxle
+bitdw part bitdw_seg7_dl_0700BB58 4 1 bhvFerrisWheelPlatform
+bitdw part bitdw_seg7_dl_0700C0E0 1 1 bhvAnimatesOnFloorSwitchPress
+bitdw part bitdw_seg7_dl_0700C670 1 1 bhvAnimatesOnFloorSwitchPress
+bitdw part bitdw_seg7_dl_0700CC00 1 1 bhvAnimatesOnFloorSwitchPress
+bitdw part bitdw_seg7_dl_0700D190 1 1 bhvAnimatesOnFloorSwitchPress
+bitdw part bitdw_seg7_dl_0700D3E8 1 1 bhvAnimatesOnFloorSwitchPress
+bitdw part breakable_box_seg8_dl_08012D48 4 1 bhvHiddenObject
+bitdw part burn_smoke_seg4_dl_04022070 2 5 bhvBlackSmokeMario
+bitdw part coin_seg3_dl_03007800 26 4 bhvYellowCoin
+bitdw part coin_seg3_dl_03007828 26 4 bhvYellowCoin
+bitdw part coin_seg3_dl_03007850 26 4 bhvYellowCoin
+bitdw part coin_seg3_dl_03007878 26 4 bhvYellowCoin
+bitdw part coin_seg3_dl_03007940 8 4 bhvRedCoin
+bitdw part coin_seg3_dl_03007968 8 4 bhvRedCoin
+bitdw part coin_seg3_dl_03007990 8 4 bhvRedCoin
+bitdw part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+bitdw part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+bitdw part exclamation_box_outline_seg8_dl_08024FA8 1 5 bhvExclamationBox
+bitdw part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+bitdw part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+bitdw part exclamation_box_seg8_dl_08019378 1 1 bhvExclamationBox
+bitdw part exclamation_box_seg8_dl_08019438 3 1 bhvExclamationBox
+bitdw part flame_seg3_dl_0301B3B0 11 5 bhvFireParticleSpawner bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B3C8 10 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B3E0 9 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B3F8 9 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B410 9 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B428 9 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B440 9 5 bhvFlamethrowerFlame
+bitdw part flame_seg3_dl_0301B458 9 5 bhvFlamethrowerFlame
+bitdw part goomba_seg8_dl_0801B5C8 4 1 bhvGoomba
+bitdw part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+bitdw part goomba_seg8_dl_0801B690 4 4 bhvGoomba
+bitdw part goomba_seg8_dl_0801CE20 4 1 bhvGoomba
+bitdw part goomba_seg8_dl_0801CF78 4 1 bhvGoomba
+bitdw part goomba_seg8_dl_0801D760 4 1 bhvGoomba
+bitdw part mist_seg3_dl_03000880 20 5 bhvWhitePuffExplosion
+bitdw part mushroom_1up_seg3_dl_0302A660 4 4 bhv1Up
+bitdw part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchAnimatesObject bhvFloorSwitchHiddenObjects
+bitdw part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+bitdw part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+bitdw part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+bitdw part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+bitdw part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+bitdw part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+bitdw part transparent_star_seg3_dl_0302C620 1 5 bhvStarSpawnCoordinates
+bitdw part wooden_signpost_seg3_dl_0302DA48 1 1 bhvMessagePanel
+bitdw part wooden_signpost_seg3_dl_0302DD08 1 1 bhvMessagePanel
+bitdw solid bitdw_seg7_collision_0700F688 1.00 1
+bitdw solid bitdw_seg7_collision_0700F70C 1.00 2
+bitdw solid bitdw_seg7_collision_0700F7F0 1.00 1
+bitdw solid bitdw_seg7_collision_0700F898 1.00 4
+bitdw solid bitdw_seg7_collision_0700F91C 1.00 1
+bitdw solid bitdw_seg7_collision_0700FA3C 1.00 1
+bitdw solid bitdw_seg7_collision_0700FB5C 1.00 1
+bitdw solid bitdw_seg7_collision_0700FC7C 1.00 1
+bitdw solid bitdw_seg7_collision_0700FD9C 1.00 1
+bitdw solid bitdw_seg7_collision_moving_pyramid 1.00 4
+bitdw solid breakable_box_seg8_collision_08012D70 1.00 3
+bitdw solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+bitdw solid purple_switch_seg8_collision_0800C7A8 1.50 1
+bitdw solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+bitfs part amp_seg8_dl_08002BA0 4 4 bhvCirclingAmp
+bitfs part amp_seg8_dl_08002C88 1 4 bhvCirclingAmp
+bitfs part amp_seg8_dl_08002D70 1 4 bhvCirclingAmp
+bitfs part amp_seg8_dl_08002E58 1 4 bhvCirclingAmp
+bitfs part bitfs_seg7_dl_0700F508 1 1 bhvActivatedBackAndForthPlatform
+bitfs part bitfs_seg7_dl_0700F6A8 3 4 bhvBitfsSinkingCagePlatform
+bitfs part bitfs_seg7_dl_0700FB38 4 1 bhvDddMovingPole
+bitfs part bitfs_seg7_dl_0700FD08 2 1 bhvBitfsTiltingInvertedPyramid
+bitfs part bitfs_seg7_dl_07010168 1 1 bhvWfTumblingBridge
+bitfs part bitfs_seg7_dl_07010340 1 4 bhvSquishablePlatform
+bitfs part bitfs_seg7_dl_07011138 1 1 bhvSquishablePlatform
+bitfs part bitfs_seg7_dl_07011318 2 1 bhvSlidingPlatform2
+bitfs part bitfs_seg7_dl_07011568 1 1 bhvSlidingPlatform2
+bitfs part bitfs_seg7_dl_07011798 1 4 bhvPlatformOnTrack
+bitfs part bitfs_seg7_dl_07011BA0 2 1 bhvBitfsSinkingPlatforms
+bitfs part bitfs_seg7_dl_07011E28 2 1 bhvSeesawPlatform
+bitfs part bobomb_seg8_dl_08022B58 1 4 bhvBobomb
+bitfs part bobomb_seg8_dl_08022B88 1 4 bhvBobomb
+bitfs part bobomb_seg8_dl_08022D08 2 4 bhvBobomb bhvFireSpitter
+bitfs part bobomb_seg8_dl_08023270 1 1 bhvBobomb
+bitfs part bobomb_seg8_dl_08023378 1 1 bhvBobomb
+bitfs part bobomb_seg8_dl_08023480 1 1 bhvBobomb
+bitfs part bully_seg5_dl_05000398 3 1 bhvSmallBully
+bitfs part bully_seg5_dl_05003708 3 1 bhvSmallBully
+bitfs part bully_seg5_dl_050037A0 3 1 bhvSmallBully
+bitfs part bully_seg5_dl_05003D40 3 4 bhvSmallBully
+bitfs part bully_seg5_dl_05003FC8 3 4 bhvSmallBully
+bitfs part burn_smoke_seg4_dl_04022070 4 5 bhvBlackSmokeMario
+bitfs part coin_seg3_dl_03007800 23 4 bhvYellowCoin
+bitfs part coin_seg3_dl_03007828 15 4 bhvYellowCoin
+bitfs part coin_seg3_dl_03007850 15 4 bhvYellowCoin
+bitfs part coin_seg3_dl_03007878 15 4 bhvYellowCoin
+bitfs part coin_seg3_dl_03007940 8 4 bhvRedCoin
+bitfs part coin_seg3_dl_03007968 8 4 bhvRedCoin
+bitfs part coin_seg3_dl_03007990 8 4 bhvRedCoin
+bitfs part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+bitfs part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+bitfs part env_lava_0 5 4 ? envfx
+bitfs part env_lava_1 5 4 ? envfx
+bitfs part env_lava_2 5 4 ? envfx
+bitfs part env_lava_3 5 4 ? envfx
+bitfs part env_lava_4 5 4 ? envfx
+bitfs part env_lava_5 5 4 ? envfx
+bitfs part env_lava_6 5 4 ? envfx
+bitfs part env_lava_7 5 4 ? envfx
+bitfs part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+bitfs part explosion_seg3_dl_03004298 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_030042B0 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_030042C8 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_030042E0 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_030042F8 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_03004310 1 5 bhvExplosion
+bitfs part explosion_seg3_dl_03004328 1 5 bhvExplosion
+bitfs part flame_seg3_dl_0301B3B0 16 5 bhvFireParticleSpawner bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bitfs part flame_seg3_dl_0301B3C8 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bitfs part flame_seg3_dl_0301B3E0 11 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part flame_seg3_dl_0301B3F8 11 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part flame_seg3_dl_0301B410 11 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part flame_seg3_dl_0301B428 11 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part flame_seg3_dl_0301B440 10 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part flame_seg3_dl_0301B458 10 5 bhvFlamethrowerFlame bhvFlyguyFlame
+bitfs part goomba_seg8_dl_0801B5C8 3 1 bhvGoomba
+bitfs part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+bitfs part goomba_seg8_dl_0801B690 3 4 bhvGoomba
+bitfs part goomba_seg8_dl_0801CE20 3 1 bhvGoomba
+bitfs part goomba_seg8_dl_0801CF78 3 1 bhvGoomba
+bitfs part goomba_seg8_dl_0801D760 3 1 bhvGoomba
+bitfs part heart_seg8_dl_0800DFE0 2 5 bhvRecoveryHeart
+bitfs part mist_seg3_dl_03000880 20 5 bhvWhitePuffExplosion
+bitfs part mushroom_1up_seg3_dl_0302A660 3 4 bhv1Up bhvHidden1up
+bitfs part smoke_seg4_dl_04021718 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_04021730 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_04021748 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_04021760 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_04021778 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_04021790 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part smoke_seg4_dl_040217A8 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke
+bitfs part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+bitfs part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+bitfs part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+bitfs part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+bitfs part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+bitfs part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+bitfs part transparent_star_seg3_dl_0302C620 1 5 bhvStarSpawnCoordinates
+bitfs solid bitfs_seg7_collision_07015124 1.00 1
+bitfs solid bitfs_seg7_collision_07015714 1.00 2
+bitfs solid bitfs_seg7_collision_07015768 1.00 1
+bitfs solid bitfs_seg7_collision_070157E0 1.00 1
+bitfs solid bitfs_seg7_collision_07015928 1.00 2
+bitfs solid bitfs_seg7_collision_inverted_pyramid 1.00 2
+bitfs solid bitfs_seg7_collision_sinking_cage_platform 1.00 3
+bitfs solid bitfs_seg7_collision_sinking_platform 1.00 2
+bitfs solid bitfs_seg7_collision_squishable_platform 1.00 1
+bitfs solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+bits part amp_seg8_dl_08002BA0 8 4 bhvCirclingAmp
+bits part amp_seg8_dl_08002C88 2 4 bhvCirclingAmp
+bits part amp_seg8_dl_08002D70 2 4 bhvCirclingAmp
+bits part amp_seg8_dl_08002E58 2 4 bhvCirclingAmp
+bits part bits_seg7_dl_07012B10 1 1 bhvSlidingPlatform2
+bits part bits_seg7_dl_07012D40 2 1 bhvSlidingPlatform2
+bits part bits_seg7_dl_070135A0 2 1 bhvOctagonalPlatformRotating
+bits part bits_seg7_dl_07013820 8 1 bhvFerrisWheelPlatform
+bits part bits_seg7_dl_07013C78 2 1 bhvFerrisWheelAxle
+bits part bits_seg7_dl_07013EF8 1 1 bhvActivatedBackAndForthPlatform
+bits part bits_seg7_dl_07014178 1 1 bhvSeesawPlatform
+bits part bits_seg7_dl_07014C28 1 1 bhvSeesawPlatform
+bits part bits_seg7_dl_070153C0 1 1 bhvAnimatesOnFloorSwitchPress
+bits part bits_seg7_dl_07015B60 1 1 bhvAnimatesOnFloorSwitchPress
+bits part bits_seg7_dl_07016300 1 1 bhvAnimatesOnFloorSwitchPress
+bits part bits_seg7_dl_07016AA0 1 1 bhvAnimatesOnFloorSwitchPress
+bits part bits_seg7_dl_07016DA0 1 1 bhvAnimatesOnFloorSwitchPress
+bits part bobomb_seg8_dl_08022B58 4 4 bhvBobomb
+bits part bobomb_seg8_dl_08022B88 2 4 bhvBobomb
+bits part bobomb_seg8_dl_08022D08 6 4 bhvBobomb bhvFireSpitter
+bits part bobomb_seg8_dl_08023270 4 1 bhvBobomb
+bits part bobomb_seg8_dl_08023378 4 1 bhvBobomb
+bits part bobomb_seg8_dl_08023480 4 1 bhvBobomb
+bits part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+bits part chuckya_seg8_dl_0800A068 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A1D0 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A338 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A428 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A510 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A5F8 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A758 1 4 bhvChuckya
+bits part chuckya_seg8_dl_0800A8D0 1 1 bhvChuckya
+bits part chuckya_seg8_dl_0800A998 1 1 bhvChuckya
+bits part chuckya_seg8_dl_0800ABE8 1 1 bhvChuckya
+bits part coin_seg3_dl_03007800 13 4 bhvMovingYellowCoin bhvYellowCoin
+bits part coin_seg3_dl_03007828 13 4 bhvMovingYellowCoin bhvYellowCoin
+bits part coin_seg3_dl_03007850 13 4 bhvMovingYellowCoin bhvYellowCoin
+bits part coin_seg3_dl_03007878 13 4 bhvMovingYellowCoin bhvYellowCoin
+bits part coin_seg3_dl_03007940 8 4 bhvRedCoin
+bits part coin_seg3_dl_03007968 8 4 bhvRedCoin
+bits part coin_seg3_dl_03007990 8 4 bhvRedCoin
+bits part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+bits part dirt_seg3_dl_0302C458 12 1 bhvPunchTinyTriangle
+bits part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+bits part explosion_seg3_dl_03004298 2 5 bhvExplosion
+bits part explosion_seg3_dl_030042B0 2 5 bhvExplosion
+bits part explosion_seg3_dl_030042C8 2 5 bhvExplosion
+bits part explosion_seg3_dl_030042E0 2 5 bhvExplosion
+bits part explosion_seg3_dl_030042F8 2 5 bhvExplosion
+bits part explosion_seg3_dl_03004310 2 5 bhvExplosion
+bits part explosion_seg3_dl_03004328 2 5 bhvExplosion
+bits part flame_seg3_dl_0301B3B0 16 5 bhvFireParticleSpawner bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B3C8 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B3E0 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B3F8 13 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B410 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B428 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B440 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part flame_seg3_dl_0301B458 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+bits part goomba_seg8_dl_0801B5C8 3 1 bhvGoomba
+bits part goomba_seg8_dl_0801B5F0 2 1 bhvGoomba
+bits part goomba_seg8_dl_0801B690 3 4 bhvGoomba
+bits part goomba_seg8_dl_0801CE20 3 1 bhvGoomba
+bits part goomba_seg8_dl_0801CF78 3 1 bhvGoomba
+bits part goomba_seg8_dl_0801D760 3 1 bhvGoomba
+bits part heart_seg8_dl_0800DFE0 2 5 bhvRecoveryHeart
+bits part metal_box_dl 1 1 bhvPushableMetalBox
+bits part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion bhvWind
+bits part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+bits part piranha_plant_seg6_dl_06015480 1 4 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06015578 1 4 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06015850 1 1 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_060160B0 1 1 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06016120 1 4 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_060169E8 1 1 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06016A78 1 4 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06016C10 1 1 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06016D98 1 1 bhvFirePiranhaPlant
+bits part piranha_plant_seg6_dl_06016F20 1 1 bhvFirePiranhaPlant
+bits part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchAnimatesObject
+bits part smoke_seg4_dl_04021718 3 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_04021730 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_04021748 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_04021760 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_04021778 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_04021790 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part smoke_seg4_dl_040217A8 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bits part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+bits part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+bits part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+bits part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+bits part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+bits part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+bits part transparent_star_seg3_dl_0302C620 1 5 bhvStarSpawnCoordinates
+bits part whomp_seg6_dl_0601F5E0 1 1 bhvSmallWhomp
+bits part whomp_seg6_dl_0601F880 1 1 bhvSmallWhomp
+bits part whomp_seg6_dl_0601FAE8 1 1 bhvSmallWhomp
+bits part whomp_seg6_dl_0601FBC0 1 4 bhvSmallWhomp
+bits part whomp_seg6_dl_0601FCA8 1 4 bhvSmallWhomp
+bits part whomp_seg6_dl_0601FEA8 1 1 bhvSmallWhomp
+bits part whomp_seg6_dl_06020038 1 1 bhvSmallWhomp
+bits solid bits_seg7_collision_0701A9A0 1.00 1
+bits solid bits_seg7_collision_0701AA0C 1.00 2
+bits solid bits_seg7_collision_0701AA84 1.00 2
+bits solid bits_seg7_collision_0701AC28 1.00 8
+bits solid bits_seg7_collision_0701ACAC 1.00 2
+bits solid bits_seg7_collision_0701AD54 1.00 1
+bits solid bits_seg7_collision_0701ADD8 1.00 1
+bits solid bits_seg7_collision_0701AE5C 1.00 1
+bits solid bits_seg7_collision_0701B0D4 1.00 1
+bits solid bits_seg7_collision_0701B26C 1.00 1
+bits solid bits_seg7_collision_0701B404 1.00 1
+bits solid bits_seg7_collision_0701B59C 1.00 1
+bits solid bits_seg7_collision_0701B734 1.00 1
+bits solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+bits solid metal_box_seg8_collision_08024C28 1.00 1
+bits solid purple_switch_seg8_collision_0800C7A8 1.50 1
+bits solid whomp_seg6_collision_06020A0C 1.00 1
+bob part bob_seg7_dl_0700E458 1 4 bhvChainChompGate
+bob part bob_seg7_dl_0700E768 1 1 bhvSeesawPlatform
+bob part bob_seg7_dl_0700E8A0 2 4 bhvOpenableCageDoor
+bob part bobomb_seg8_dl_08022B58 12 4 bhvBobomb bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part bobomb_seg8_dl_08022B88 5 4 bhvBobomb bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part bobomb_seg8_dl_08022D08 12 4 bhvBobomb bhvBowlingBall bhvPitBowlingBall
+bob part bobomb_seg8_dl_08022D78 2 4 bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part bobomb_seg8_dl_08023270 12 1 bhvBobomb bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part bobomb_seg8_dl_08023378 12 1 bhvBobomb bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part bobomb_seg8_dl_08023480 12 1 bhvBobomb bhvBobombBuddy bhvBobombBuddyOpensCannon
+bob part breakable_box_seg8_dl_08012D48 3 1 bhvBreakableBox bhvBreakableBoxSmall
+bob part bubble_seg4_dl_0401DD60 20 4 bhvWhitePuffExplosion
+bob part cannon_barrel_seg8_dl_08006660 7 1 bhvCannonBarrel bhvCannonBarrelBubbles
+bob part cannon_base_seg8_dl_080057F8 7 1 bhvCannon bhvWaterBombCannon
+bob part cannon_lid_seg8_dl_080048E0 3 1 bhvCannonClosed
+bob part chain_ball_seg6_dl_060212E8 4 4 bhvChainChompChainPart
+bob part chain_chomp_seg6_dl_06024240 1 1 bhvChainChomp
+bob part chain_chomp_seg6_dl_06024940 1 1 bhvChainChomp
+bob part chain_chomp_seg6_dl_06024B00 1 4 bhvChainChomp
+bob part chain_chomp_seg6_dl_06024D60 1 1 bhvChainChomp
+bob part chain_chomp_seg6_dl_06024FC0 1 1 bhvChainChomp
+bob part checkerboard_platform_seg8_dl_0800D680 2 1 bhvCheckerboardElevatorGroup bhvCheckerboardPlatformSub
+bob part coin_seg3_dl_03007800 33 4 bhvMovingYellowCoin bhvYellowCoin
+bob part coin_seg3_dl_03007828 33 4 bhvMovingYellowCoin bhvYellowCoin
+bob part coin_seg3_dl_03007850 33 4 bhvMovingYellowCoin bhvYellowCoin
+bob part coin_seg3_dl_03007878 33 4 bhvMovingYellowCoin bhvYellowCoin
+bob part coin_seg3_dl_03007940 8 4 bhvRedCoin
+bob part coin_seg3_dl_03007968 8 4 bhvRedCoin
+bob part coin_seg3_dl_03007990 8 4 bhvRedCoin
+bob part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+bob part dirt_seg3_dl_0302C298 20 1 bhvBreakBoxTriangle
+bob part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+bob part dirt_seg3_dl_0302C420 60 1 bhvBreakBoxTriangle
+bob part dirt_seg3_dl_0302C458 12 1 bhvPunchTinyTriangle
+bob part exclamation_box_outline_seg8_dl_08024F88 3 5 bhvExclamationBox
+bob part exclamation_box_outline_seg8_dl_080259F8 3 4 bhvExclamationBox
+bob part exclamation_box_outline_seg8_dl_08025F08 3 4 bhvRotatingExclamationMark
+bob part exclamation_box_seg8_dl_08019318 3 1 bhvExclamationBox
+bob part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+bob part explosion_seg3_dl_03004298 2 5 bhvExplosion
+bob part explosion_seg3_dl_030042B0 2 5 bhvExplosion
+bob part explosion_seg3_dl_030042C8 2 5 bhvExplosion
+bob part explosion_seg3_dl_030042E0 2 5 bhvExplosion
+bob part explosion_seg3_dl_030042F8 2 5 bhvExplosion
+bob part explosion_seg3_dl_03004310 2 5 bhvExplosion
+bob part explosion_seg3_dl_03004328 2 5 bhvExplosion
+bob part goomba_seg8_dl_0801B5C8 6 1 bhvGoomba
+bob part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+bob part goomba_seg8_dl_0801B690 6 4 bhvGoomba
+bob part goomba_seg8_dl_0801CE20 6 1 bhvGoomba
+bob part goomba_seg8_dl_0801CF78 6 1 bhvGoomba
+bob part goomba_seg8_dl_0801D760 6 1 bhvGoomba
+bob part heart_seg8_dl_0800DFE0 1 5 bhvRecoveryHeart
+bob part king_bobomb_seg5_dl_0500A4F0 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500A5D8 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500A6C0 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500A7A8 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500A890 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500A978 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500AD08 1 1 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500B068 1 1 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500B188 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500B2D0 1 4 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500B418 1 1 bhvKingBobomb
+bob part king_bobomb_seg5_dl_0500B6C0 1 1 bhvKingBobomb
+bob part koopa_flag_seg6_dl_06000A08 1 1 bhvKoopaFlag
+bob part koopa_flag_seg6_dl_06000B08 1 1 bhvKoopaFlag
+bob part koopa_flag_seg6_dl_06000BF8 1 1 bhvKoopaFlag
+bob part koopa_flag_seg6_dl_06000CE0 1 1 bhvKoopaFlag
+bob part koopa_flag_seg6_dl_06000DB0 1 1 bhvKoopaFlag
+bob part koopa_flag_seg6_dl_06000E38 1 1 bhvKoopaFlag
+bob part koopa_seg6_dl_06007AF8 1 1 bhvKoopa
+bob part koopa_seg6_dl_06007B20 1 1 bhvKoopa
+bob part koopa_seg6_dl_06008250 1 1 bhvKoopa
+bob part koopa_seg6_dl_060086D0 1 1 bhvKoopa
+bob part koopa_seg6_dl_06008B50 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600B838 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600BA10 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600BA90 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600BC18 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600BC88 1 1 bhvKoopa
+bob part koopa_seg6_dl_0600BE10 1 1 bhvKoopa
+bob part mario_cap_seg3_dl_03022F48 1 1 bhvWingCap
+bob part mario_cap_seg3_dl_030230B0 1 4 bhvWingCap
+bob part mist_seg3_dl_03000880 50 5 bhvWhitePuff1 bhvWhitePuffExplosion
+bob part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+bob part poundable_pole_seg6_dl_06002410 5 1 bhvWoodenPost
+bob part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchGrills
+bob part smoke_seg4_dl_04021718 8 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_04021730 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_04021748 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_04021760 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_04021778 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_04021790 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part smoke_seg4_dl_040217A8 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+bob part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+bob part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+bob part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+bob part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+bob part star_seg3_dl_0302B870 2 1 bhvStarSpawnCoordinates
+bob part star_seg3_dl_0302BA18 2 4 bhvStarSpawnCoordinates
+bob part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+bob part tree_seg3_dl_0302FEE8 17 4 bhvTree
+bob part water_bubble_seg5_dl_05011000 3 5 bhvWaterBomb
+bob part wooden_signpost_seg3_dl_0302DA48 6 1 bhvMessagePanel
+bob part wooden_signpost_seg3_dl_0302DD08 6 1 bhvMessagePanel
+bob solid bob_seg7_collision_bridge 1.00 1
+bob solid bob_seg7_collision_chain_chomp_gate 1.00 1
+bob solid bob_seg7_collision_gate 1.00 2
+bob solid breakable_box_seg8_collision_08012D70 1.00 2
+bob solid cannon_lid_seg8_collision_08004950 1.00 2
+bob solid checkerboard_platform_seg8_collision_0800D710 0.70 2
+bob solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+bob solid poundable_pole_collision_06002490 0.50 4
+bob solid purple_switch_seg8_collision_0800C7A8 1.50 1
+bob solid wooden_signpost_seg3_collision_0302DD80 1.00 4
+bowser_1 part bomb_seg6_dl_0605A830 4 4 bhvBowserBomb
+bowser_1 part bomb_seg6_dl_0605A9C0 4 1 bhvBowserBomb
+bowser_1 part bowser_key_dl 1 1 bhvBowserKey
+bowser_1 part bowser_seg6_dl_060392E0 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_060399D8 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603A4E8 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603B208 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603B8D0 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_0603B948 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603BFC8 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603C6D0 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603D200 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603DFB0 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_0603E6B8 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_06040210 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_06040358 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_06042348 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_060423A0 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_060423F8 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_06042450 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_060424A8 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_06042500 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_06042558 1 1 bhvBowser
+bowser_1 part bowser_seg6_dl_060431F0 1 5 bhvBowser
+bowser_1 part bowser_seg6_dl_06043698 1 5 bhvBowser
+bowser_1 part burn_smoke_seg4_dl_04022070 24 5 bhvBlackSmokeBowser
+bowser_1 part coin_seg3_dl_03007800 21 4 bhvBreakBoxTriangle bhvYellowCoin
+bowser_1 part coin_seg3_dl_03007828 3 4 bhvYellowCoin
+bowser_1 part coin_seg3_dl_03007850 3 4 bhvYellowCoin
+bowser_1 part coin_seg3_dl_03007878 3 4 bhvYellowCoin
+bowser_1 part flame_seg3_dl_0301B3B0 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B3C8 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B3E0 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B3F8 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B410 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B428 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B440 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg3_dl_0301B458 8 5 bhvFlameBowser bhvFlameMovingForwardGrowing
+bowser_1 part flame_seg6_dl_0601C108 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C1A8 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C248 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C2E8 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C388 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C428 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C4C8 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C568 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C608 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C6A8 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C748 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C7E8 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C888 1 5 bhvBowserBombExplosion
+bowser_1 part flame_seg6_dl_0601C928 1 5 bhvBowserBombExplosion
+bowser_1 part impact_smoke_seg6_dl_06062BD8 5 5 bhvBowserBombSmoke
+bowser_1 part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion
+bowser_1 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+bowser_1 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+bowser_2 part bomb_seg6_dl_0605A830 4 4 bhvBowserBomb
+bowser_2 part bomb_seg6_dl_0605A9C0 4 1 bhvBowserBomb
+bowser_2 part bowser_2_seg7_dl_07000FE0 1 1 bhvTiltingBowserLavaPlatform
+bowser_2 part bowser_key_dl 1 1 bhvBowserKey
+bowser_2 part bowser_seg6_dl_060392E0 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_060399D8 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603A4E8 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603B208 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603B8D0 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_0603B948 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603BFC8 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603C6D0 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603D200 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603DFB0 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_0603E6B8 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_06040210 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_06040358 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_06042348 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_060423A0 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_060423F8 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_06042450 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_060424A8 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_06042500 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_06042558 1 1 bhvBowser
+bowser_2 part bowser_seg6_dl_060431F0 1 5 bhvBowser
+bowser_2 part bowser_seg6_dl_06043698 1 5 bhvBowser
+bowser_2 part burn_smoke_seg4_dl_04022070 3 5 bhvBlackSmokeMario
+bowser_2 part coin_seg3_dl_03007800 20 4 bhvBreakBoxTriangle
+bowser_2 part env_lava_0 4 4 envfx
+bowser_2 part env_lava_1 4 4 envfx
+bowser_2 part env_lava_2 4 4 envfx
+bowser_2 part env_lava_3 4 4 envfx
+bowser_2 part env_lava_4 4 4 envfx
+bowser_2 part env_lava_5 4 4 envfx
+bowser_2 part env_lava_6 4 4 envfx
+bowser_2 part env_lava_7 4 4 envfx
+bowser_2 part flame_seg3_dl_0301B3B0 2 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B3C8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B3E0 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B3F8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B410 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B428 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B440 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg3_dl_0301B458 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_2 part flame_seg6_dl_0601C108 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C1A8 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C248 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C2E8 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C388 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C428 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C4C8 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C568 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C608 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C6A8 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C748 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C7E8 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C888 1 5 bhvBowserBombExplosion
+bowser_2 part flame_seg6_dl_0601C928 1 5 bhvBowserBombExplosion
+bowser_2 part impact_smoke_seg6_dl_06062BD8 5 5 bhvBowserBombSmoke
+bowser_2 part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion
+bowser_2 part smoke_seg4_dl_04021718 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_04021730 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_04021748 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_04021760 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_04021778 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_04021790 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 part smoke_seg4_dl_040217A8 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+bowser_2 solid bowser_2_seg7_collision_tilting_platform 1.00 1
+bowser_3 part bomb_seg6_dl_0605A830 5 4 bhvBowserBomb
+bowser_3 part bomb_seg6_dl_0605A9C0 5 1 bhvBowserBomb
+bowser_3 part bowser_3_seg7_dl_070022A8 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_070025E0 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07002918 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07002C50 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07002F88 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_070032C0 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_070035F8 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07003930 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07003C68 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_3_seg7_dl_07003FA0 1 1 bhvFallingBowserPlatform
+bowser_3 part bowser_seg6_dl_060392E0 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_060399D8 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603A4E8 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603B208 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603B8D0 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_0603B948 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603BFC8 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603C6D0 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603D200 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603DFB0 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_0603E6B8 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_06040210 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_06040358 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_06042348 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_060423A0 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_060423F8 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_06042450 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_060424A8 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_06042500 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_06042558 1 1 bhvBowser
+bowser_3 part bowser_seg6_dl_060431F0 1 5 bhvBowser
+bowser_3 part bowser_seg6_dl_06043698 1 5 bhvBowser
+bowser_3 part burn_smoke_seg4_dl_04022070 12 5 bhvBlackSmokeBowser bhvBlackSmokeMario
+bowser_3 part coin_seg3_dl_03007800 1 4 bhvYellowCoin
+bowser_3 part coin_seg3_dl_03007828 1 4 bhvYellowCoin
+bowser_3 part coin_seg3_dl_03007850 1 4 bhvYellowCoin
+bowser_3 part coin_seg3_dl_03007878 1 4 bhvYellowCoin
+bowser_3 part explosion_seg3_dl_03004298 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_030042B0 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_030042C8 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_030042E0 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_030042F8 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_03004310 1 5 bhvExplosion
+bowser_3 part explosion_seg3_dl_03004328 1 5 bhvExplosion
+bowser_3 part flame_seg3_dl_0301B3B0 6 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B3C8 6 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B3E0 5 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B3F8 5 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B410 4 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B428 4 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B440 4 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg3_dl_0301B458 5 5 bhvFireParticleSpawner bhvFlameBowser bhvFlameMovingForwardGrowing bhvFlyguyFlame bhvSmallPiranhaFlame
+bowser_3 part flame_seg6_dl_0601C108 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C1A8 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C248 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C2E8 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C388 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C428 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C4C8 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C568 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C608 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C6A8 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C748 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C7E8 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C888 1 5 bhvBowserBombExplosion
+bowser_3 part flame_seg6_dl_0601C928 1 5 bhvBowserBombExplosion
+bowser_3 part impact_ring_seg6_dl_0601EAC0 1 6 bhvBowserShockWave
+bowser_3 part impact_smoke_seg6_dl_06062BD8 5 5 bhvBowserBombSmoke
+bowser_3 part mist_seg3_dl_03000880 53 5 bhvWhitePuff1 bhvWhitePuffExplosion
+bowser_3 part smoke_seg4_dl_04021718 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_04021730 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_04021748 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_04021760 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_04021778 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_04021790 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part smoke_seg4_dl_040217A8 1 5 bhvBobombBullyDeathSmoke bhvWhitePuff2
+bowser_3 part sparkles_animation_seg4_dl_04035300 18 5 bhvSparkle
+bowser_3 part sparkles_animation_seg4_dl_04035318 18 5 bhvSparkle
+bowser_3 part sparkles_animation_seg4_dl_04035330 18 5 bhvSparkle
+bowser_3 part sparkles_animation_seg4_dl_04035348 18 5 bhvSparkle
+bowser_3 part sparkles_animation_seg4_dl_04035360 9 5 bhvSparkle
+bowser_3 part sparkles_seg4_dl_0402A4F8 2 4 bhvSparkleParticleSpawner
+bowser_3 part sparkles_seg4_dl_0402A510 2 4 bhvSparkleParticleSpawner
+bowser_3 part sparkles_seg4_dl_0402A528 2 4 bhvSparkleParticleSpawner
+bowser_3 part sparkles_seg4_dl_0402A540 2 4 bhvSparkleParticleSpawner
+bowser_3 part sparkles_seg4_dl_0402A558 2 4 bhvSparkleParticleSpawner
+bowser_3 part sparkles_seg4_dl_0402A570 2 4 bhvSparkleParticleSpawner
+bowser_3 part star_seg3_dl_0302B870 1 1 bhvGrandStar
+bowser_3 part star_seg3_dl_0302BA18 1 4 bhvGrandStar
+bowser_3 solid bowser_3_seg7_collision_07004B94 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004C18 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004C9C 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004D20 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004DA4 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004E28 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004EAC 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004F30 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07004FB4 1.00 1
+bowser_3 solid bowser_3_seg7_collision_07005038 1.00 1
+castle1 part blue_fish_seg3_dl_0301BFB8 60 1 bhvBlueFish
+castle1 part blue_fish_seg3_dl_0301C150 60 1 bhvBlueFish
+castle1 part boo_castle_seg6_dl_06017CE0 1 5 bhvBooInCastle
+castle1 part bowser_key_dl 1 1 bhvBowserKeyUnlockDoor
+castle1 part coin_seg3_dl_03007800 4 4 bhvYellowCoin
+castle1 part coin_seg3_dl_03007828 4 4 bhvYellowCoin
+castle1 part coin_seg3_dl_03007850 4 4 bhvYellowCoin
+castle1 part coin_seg3_dl_03007878 4 4 bhvYellowCoin
+castle1 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+castle1 part door_seg3_dl_03013E28 11 1 bhvDoor bhvDoorWarp
+castle1 part door_seg3_dl_03014250 1 5 bhvDoor
+castle1 part door_seg3_dl_030142B0 2 5 bhvDoor
+castle1 part door_seg3_dl_03014310 2 5 bhvDoor
+castle1 part door_seg3_dl_03014540 4 1 bhvDoorWarp
+castle1 part door_seg3_dl_03014A80 3 1 bhvDoor bhvDoorWarp
+castle1 part inside_castle_seg7_dl_0703BCB8 2 1 bhvFloorTrapInCastle
+castle1 part inside_castle_seg7_dl_0703BFA8 2 1 bhvStarDoor
+castle1 part mist_seg3_dl_03000880 5 5 bhvWhitePuff1
+castle1 part mushroom_1up_seg3_dl_0302A660 1 4 bhvHidden1up
+castle1 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+castle1 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+castle1 part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+castle1 part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+castle1 part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+castle1 part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+castle1 part star_seg3_dl_0302B870 1 1 bhvUnlockDoorStar
+castle1 part star_seg3_dl_0302BA18 1 4 bhvUnlockDoorStar
+castle1 part toad_seg6_dl_06007710 1 1 bhvToadMessage
+castle1 part toad_seg6_dl_06007A48 1 1 bhvToadMessage
+castle1 part toad_seg6_dl_06007EB0 2 5 bhvToadMessage
+castle1 part toad_seg6_dl_060081F8 2 5 bhvToadMessage
+castle1 part toad_seg6_dl_06008520 1 1 bhvToadMessage
+castle1 part toad_seg6_dl_06008890 2 5 bhvToadMessage
+castle1 part toad_seg6_dl_06008BD8 2 5 bhvToadMessage
+castle1 part toad_seg6_us_dl_06007788 2 5 bhvToadMessage
+castle1 part toad_seg6_us_dl_06007B00 2 5 bhvToadMessage
+castle1 part toad_seg6_us_dl_06008608 2 5 bhvToadMessage
+castle1 part white_particle_small_dl 35 4 bhvSmallParticleBubbles
+castle1 solid door_seg3_collision_0301CE78 1.00 13
+castle1 solid inside_castle_seg7_collision_floor_trap 1.00 2
+castle1 solid inside_castle_seg7_collision_star_door 1.00 2
+castle2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+castle2 part door_seg3_dl_03013E28 4 1 bhvDoor bhvDoorWarp
+castle2 part door_seg3_dl_03014250 2 5 bhvDoor
+castle2 part door_seg3_dl_03014540 2 1 bhvDoorWarp
+castle2 part door_seg3_dl_03014A80 1 1 bhvDoor
+castle2 part inside_castle_seg7_dl_0703BFA8 4 1 bhvStarDoor
+castle2 part inside_castle_seg7_dl_070512F8 1 1 bhvDecorativePendulum
+castle2 part inside_castle_seg7_dl_07058950 1 1 bhvClockMinuteHand
+castle2 part inside_castle_seg7_dl_07059190 1 1 bhvClockHourHand
+castle2 part mist_seg3_dl_03000880 11 5 bhvCloud bhvCloudPart bhvWhitePuff1
+castle2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+castle2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+castle2 part star_seg3_dl_0302B870 1 1 bhvUnlockDoorStar
+castle2 part star_seg3_dl_0302BA18 1 4 bhvUnlockDoorStar
+castle2 part toad_seg6_dl_06007710 1 1 bhvToadMessage
+castle2 part toad_seg6_dl_06007A48 1 1 bhvToadMessage
+castle2 part toad_seg6_dl_06007EB0 3 5 bhvToadMessage
+castle2 part toad_seg6_dl_060081F8 3 5 bhvToadMessage
+castle2 part toad_seg6_dl_06008520 1 1 bhvToadMessage
+castle2 part toad_seg6_dl_06008890 3 5 bhvToadMessage
+castle2 part toad_seg6_dl_06008BD8 3 5 bhvToadMessage
+castle2 part toad_seg6_us_dl_06007788 3 5 bhvToadMessage
+castle2 part toad_seg6_us_dl_06007B00 3 5 bhvToadMessage
+castle2 part toad_seg6_us_dl_06008608 3 5 bhvToadMessage
+castle2 solid door_seg3_collision_0301CE78 1.00 5
+castle2 solid inside_castle_seg7_collision_star_door 1.00 4
+castle3 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+castle3 part door_seg3_dl_03013E28 3 1 bhvDoor bhvDoorWarp
+castle3 part door_seg3_dl_03014250 1 5 bhvDoor
+castle3 part door_seg3_dl_03014540 2 1 bhvDoorWarp
+castle3 part door_seg3_dl_03014A80 3 1 bhvDoor
+castle3 part door_seg3_dl_03014BE0 1 1 bhvDoorWarp
+castle3 part flame_seg3_dl_0301B3B0 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B3C8 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B3E0 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B3F8 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B410 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B428 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B440 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B458 10 5 bhvFlame
+castle3 part flame_seg3_dl_0301B500 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B518 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B530 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B548 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B560 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B578 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B590 3 5 bhvFlame
+castle3 part flame_seg3_dl_0301B5A8 3 5 bhvFlame
+castle3 part inside_castle_seg7_dl_0703BFA8 2 1 bhvStarDoor
+castle3 part inside_castle_seg7_dl_07068B10 2 1 bhvWaterLevelPillar
+castle3 part mips_seg6_dl_060107B8 1 1 bhvMips
+castle3 part mips_seg6_dl_06010C40 1 1 bhvMips
+castle3 part mips_seg6_dl_06010E60 1 1 bhvMips
+castle3 part mips_seg6_dl_060110B0 1 1 bhvMips
+castle3 part mips_seg6_dl_06011310 1 1 bhvMips
+castle3 part mips_seg6_dl_06011520 1 1 bhvMips
+castle3 part mips_seg6_dl_06011780 1 1 bhvMips
+castle3 part mips_seg6_dl_06011990 1 1 bhvMips
+castle3 part mips_seg6_dl_06011BB0 1 1 bhvMips
+castle3 part mips_seg6_dl_06011DB0 1 1 bhvMips
+castle3 part mips_seg6_dl_06011ED8 1 1 bhvMips
+castle3 part mips_seg6_dl_06011FC0 1 1 bhvMips
+castle3 part mist_seg3_dl_03000880 5 5 bhvWhitePuff1
+castle3 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+castle3 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+castle3 part star_seg3_dl_0302B870 1 1 bhvUnlockDoorStar
+castle3 part star_seg3_dl_0302BA18 1 4 bhvUnlockDoorStar
+castle3 part stomp_smoke_seg4_dl_040251F8 7 5 bhvWaterDropletSplash
+castle3 part stomp_smoke_seg4_dl_04025210 5 5 bhvWaterDropletSplash
+castle3 part stomp_smoke_seg4_dl_04025228 5 5 bhvWaterDropletSplash
+castle3 part stomp_smoke_seg4_dl_04025240 5 5 bhvWaterDropletSplash
+castle3 part stomp_smoke_seg4_dl_04025258 5 5 bhvWaterDropletSplash
+castle3 part stomp_smoke_seg4_dl_04025270 5 5 bhvWaterDropletSplash
+castle3 part toad_seg6_dl_06007710 1 1 bhvToadMessage
+castle3 part toad_seg6_dl_06007A48 1 1 bhvToadMessage
+castle3 part toad_seg6_dl_06007EB0 2 5 bhvToadMessage
+castle3 part toad_seg6_dl_060081F8 2 5 bhvToadMessage
+castle3 part toad_seg6_dl_06008520 1 1 bhvToadMessage
+castle3 part toad_seg6_dl_06008890 2 5 bhvToadMessage
+castle3 part toad_seg6_dl_06008BD8 2 5 bhvToadMessage
+castle3 part toad_seg6_us_dl_06007788 2 5 bhvToadMessage
+castle3 part toad_seg6_us_dl_06007B00 2 5 bhvToadMessage
+castle3 part toad_seg6_us_dl_06008608 2 5 bhvToadMessage
+castle3 part water_wave_seg4_dl_040273F0 6 5 bhvObjectWaterWave
+castle3 part water_wave_seg4_dl_04027408 7 5 bhvObjectWaterWave
+castle3 part water_wave_seg4_dl_04027420 8 5 bhvObjectWaterWave
+castle3 part water_wave_seg4_dl_04027438 1 5 bhvObjectWaterWave
+castle3 part white_particle_small_dl 19 4 bhvObjectBubble bhvWaterDroplet
+castle3 solid door_seg3_collision_0301CE78 1.00 5
+castle3 solid inside_castle_seg7_collision_ddd_warp 1.00 1
+castle3 solid inside_castle_seg7_collision_ddd_warp_2 1.00 1
+castle3 solid inside_castle_seg7_collision_star_door 1.00 2
+castle3 solid inside_castle_seg7_collision_water_level_pillar 1.00 2
+ccm part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+ccm part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+ccm part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+ccm part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+ccm part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+ccm part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+ccm part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+ccm part cannon_barrel_seg8_dl_08006660 3 1 bhvCannonBarrel
+ccm part cannon_base_seg8_dl_080057F8 3 1 bhvCannon
+ccm part cannon_lid_seg8_dl_080048E0 2 1 bhvCannonClosed
+ccm part ccm_seg7_dl_07010F28 1 4 bhvPlatformOnTrack
+ccm part ccm_seg7_dl_070118B0 1 1 bhvPlatformOnTrack
+ccm part ccm_seg7_dl_07012BD8 1 1 bhvBigSnowmanWhole
+ccm part ccm_seg7_dl_070136D0 1 1 bhvSnowmansHead
+ccm part ccm_seg7_dl_07013870 1 4 bhvSnowmansHead
+ccm part coin_seg3_dl_03007800 19 4 bhvYellowCoin
+ccm part coin_seg3_dl_03007828 10 4 bhvYellowCoin
+ccm part coin_seg3_dl_03007850 10 4 bhvYellowCoin
+ccm part coin_seg3_dl_03007878 10 4 bhvYellowCoin
+ccm part coin_seg3_dl_03007940 8 4 bhvRedCoin
+ccm part coin_seg3_dl_03007968 8 4 bhvRedCoin
+ccm part coin_seg3_dl_03007990 8 4 bhvRedCoin
+ccm part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+ccm part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+ccm part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+ccm part door_seg3_dl_03013EA8 1 1 bhvDoorWarp
+ccm part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+ccm part heart_seg8_dl_0800DFE0 1 5 bhvRecoveryHeart
+ccm part mist_seg3_dl_03000880 25 5 bhvWhitePuff1 bhvWhitePuffExplosion
+ccm part mushroom_1up_seg3_dl_0302A660 1 4 bhv1upRunningAway
+ccm part penguin_seg5_dl_05006428 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_05006458 2 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_05006488 2 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_05007198 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_050071E8 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_05007238 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_050072C8 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part penguin_seg5_dl_05007540 3 1 bhvSmallPenguin bhvTuxiesMother
+ccm part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ccm part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ccm part snowman_seg5_dl_0500C500 3 1 bhvMrBlizzard
+ccm part snowman_seg5_dl_0500C620 3 4 bhvMrBlizzard
+ccm part snowman_seg5_dl_0500C760 3 4 bhvMrBlizzard
+ccm part snowman_seg5_dl_0500CAA8 3 1 bhvMrBlizzard
+ccm part snowman_seg5_dl_0500CBF8 3 4 bhvMrBlizzard
+ccm part snowman_seg5_dl_0500CCE8 3 4 bhvMrBlizzard
+ccm part sparkles_seg4_dl_0402A528 12 4 bhvCoinSparkles
+ccm part sparkles_seg4_dl_0402A540 6 4 bhvCoinSparkles
+ccm part sparkles_seg4_dl_0402A558 6 4 bhvCoinSparkles
+ccm part sparkles_seg4_dl_0402A570 6 4 bhvCoinSparkles
+ccm part spindrift_seg5_dl_050002A0 5 1 bhvSpindrift
+ccm part spindrift_seg5_dl_05000328 5 1 bhvSpindrift
+ccm part spindrift_seg5_dl_05002748 5 4 bhvSpindrift
+ccm part spindrift_seg5_dl_05002830 5 4 bhvSpindrift
+ccm part spindrift_seg5_dl_05002900 5 4 bhvSpindrift
+ccm part spindrift_seg5_dl_05002A20 5 4 bhvSpindrift
+ccm part spindrift_seg5_dl_05002B30 5 4 bhvSpindrift
+ccm part spindrift_seg5_dl_05002D08 5 4 bhvSpindrift
+ccm part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+ccm part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+ccm part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+ccm part tree_seg3_dl_03032088 13 4 bhvTree
+ccm part white_particle_dl 17 4 bhvMrBlizzardSnowball bhvWhitePuffExplosion
+ccm part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+ccm part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+ccm solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+ccm solid cannon_lid_seg8_collision_08004950 1.00 2
+ccm solid ccm_seg7_collision_070163F8 1.00 1
+ccm solid door_seg3_collision_0301CE78 1.00 1
+ccm solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+ccm solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+ccm2 part coin_seg3_dl_03007800 27 4 bhvYellowCoin
+ccm2 part coin_seg3_dl_03007828 15 4 bhvYellowCoin
+ccm2 part coin_seg3_dl_03007850 15 4 bhvYellowCoin
+ccm2 part coin_seg3_dl_03007878 15 4 bhvYellowCoin
+ccm2 part coin_seg3_dl_030078A0 1 4 bhvMovingBlueCoin
+ccm2 part coin_seg3_dl_030078C8 1 4 bhvMovingBlueCoin
+ccm2 part coin_seg3_dl_030078F0 1 4 bhvMovingBlueCoin
+ccm2 part coin_seg3_dl_03007918 1 4 bhvMovingBlueCoin
+ccm2 part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+ccm2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+ccm2 part door_seg3_dl_03013EA8 1 1 bhvDoorWarp
+ccm2 part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+ccm2 part mist_seg3_dl_03000880 20 5 bhvWhitePuff1
+ccm2 part mushroom_1up_seg3_dl_0302A660 1 4 bhv1upSliding
+ccm2 part penguin_seg5_dl_05006428 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_05006458 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_05006488 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_05007198 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_050071E8 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_05007238 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_050072C8 1 1 bhvRacingPenguin
+ccm2 part penguin_seg5_dl_05007540 1 1 bhvRacingPenguin
+ccm2 part smoke_seg4_dl_04021718 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_04021730 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_04021748 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_04021760 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_04021778 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_04021790 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part smoke_seg4_dl_040217A8 2 5 bhvWhitePuff2 bhvWhitePuffSmoke2
+ccm2 part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+ccm2 part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+ccm2 part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+ccm2 part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+ccm2 part wooden_signpost_seg3_dl_0302DA48 1 1 bhvMessagePanel
+ccm2 part wooden_signpost_seg3_dl_0302DD08 1 1 bhvMessagePanel
+ccm2 solid door_seg3_collision_0301CE78 1.00 1
+ccm2 solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+ccm2 solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+cotmc part cap_switch_base_seg5_dl_05003120 1 1 bhvCapSwitchBase
+cotmc part cap_switch_exclamation_seg5_dl_05002E00 1 6 bhvCapSwitch
+cotmc part capswitch_seg5_dl_05003370 1 1 bhvCapSwitch
+cotmc part coin_seg3_dl_03007800 21 4 bhvYellowCoin
+cotmc part coin_seg3_dl_03007828 20 4 bhvYellowCoin
+cotmc part coin_seg3_dl_03007850 20 4 bhvYellowCoin
+cotmc part coin_seg3_dl_03007878 20 4 bhvYellowCoin
+cotmc part coin_seg3_dl_03007940 8 4 bhvRedCoin
+cotmc part coin_seg3_dl_03007968 8 4 bhvRedCoin
+cotmc part coin_seg3_dl_03007990 8 4 bhvRedCoin
+cotmc part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+cotmc part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+cotmc part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+cotmc part exclamation_box_outline_seg8_dl_08024FA8 2 5 bhvExclamationBox
+cotmc part exclamation_box_outline_seg8_dl_080259F8 2 4 bhvExclamationBox
+cotmc part exclamation_box_outline_seg8_dl_08025F08 2 4 bhvRotatingExclamationMark
+cotmc part exclamation_box_seg8_dl_08019378 2 1 bhvExclamationBox
+cotmc part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+cotmc part mist_seg3_dl_03000880 20 5 bhvWhitePuff1
+cotmc part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+cotmc part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+cotmc part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+cotmc part snufit_seg6_dl_06009498 4 1 bhvSnufit
+cotmc part snufit_seg6_dl_06009748 4 1 bhvSnufit
+cotmc part snufit_seg6_dl_06009938 4 1 bhvSnufit
+cotmc part snufit_seg6_dl_06009A10 4 4 bhvSnufit
+cotmc part snufit_seg6_dl_06009B68 4 1 bhvSnufit
+cotmc part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+cotmc part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+cotmc part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+cotmc part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+cotmc part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+cotmc part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+cotmc part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+cotmc part water_wave_seg4_dl_040273F0 1 5 bhvObjectWaterWave
+cotmc part water_wave_seg4_dl_04027408 1 5 bhvObjectWaterWave
+cotmc part water_wave_seg4_dl_04027420 1 5 bhvObjectWaterWave
+cotmc part water_wave_seg4_dl_04027438 1 5 bhvObjectWaterWave
+cotmc part white_particle_small_dl 2 4 bhvObjectBubble
+cotmc part wooden_signpost_seg3_dl_0302DA48 1 1 bhvMessagePanel
+cotmc part wooden_signpost_seg3_dl_0302DD08 1 1 bhvMessagePanel
+cotmc solid capswitch_collision_050033D0 0.50 1
+cotmc solid capswitch_collision_05003448 0.50 1
+cotmc solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+cotmc solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+courtyard part boo_seg5_dl_0500C1B0 10 1 bhvBooWithCage bhvGhostHuntBoo
+courtyard part coin_seg3_dl_03007800 9 4 bhvCoinInsideBoo
+courtyard part coin_seg3_dl_03007828 9 4 bhvCoinInsideBoo
+courtyard part coin_seg3_dl_03007850 9 4 bhvCoinInsideBoo
+courtyard part coin_seg3_dl_03007878 9 4 bhvCoinInsideBoo
+courtyard part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+courtyard part door_seg3_dl_03014A80 1 1 bhvDoorWarp
+courtyard part haunted_cage_seg5_dl_0500F7D8 1 1 bhvBooCage
+courtyard part haunted_cage_seg5_dl_0500FC28 1 1 bhvBooCage
+courtyard part haunted_cage_seg5_dl_05010100 1 4 bhvBooCage
+courtyard part mist_seg3_dl_03000880 20 5 bhvWhitePuff1
+courtyard part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+courtyard part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+courtyard part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+courtyard part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+courtyard part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+courtyard part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+courtyard part tree_seg3_dl_03030FA0 16 4 bhvTree
+courtyard part wooden_signpost_seg3_dl_0302DA48 4 1 bhvMessagePanel
+courtyard part wooden_signpost_seg3_dl_0302DD08 4 1 bhvMessagePanel
+courtyard solid door_seg3_collision_0301CE78 1.00 1
+courtyard solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+ddd part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+ddd part blue_fish_seg3_dl_0301BFB8 35 1 bhvFish
+ddd part blue_fish_seg3_dl_0301C150 35 1 bhvFish
+ddd part bobomb_seg8_dl_08022D08 1 4 bhvFireSpitter
+ddd part breakable_box_seg8_dl_08012D48 14 1 bhvHiddenObject
+ddd part bub_seg6_dl_06011B28 2 1 bhvBub
+ddd part bub_seg6_dl_06011CF0 2 1 bhvBub
+ddd part bub_seg6_dl_06011E48 2 1 bhvBub
+ddd part bub_seg6_dl_06011FA0 2 1 bhvBub
+ddd part bubble_seg4_dl_0401DD60 1 4 bhvWaterAirBubble
+ddd part clam_shell_seg5_dl_050012B8 3 1 bhvClamShell
+ddd part clam_shell_seg5_dl_05001568 3 1 bhvClamShell
+ddd part coin_seg3_dl_03007800 29 4 bhvYellowCoin
+ddd part coin_seg3_dl_03007828 29 4 bhvYellowCoin
+ddd part coin_seg3_dl_03007850 29 4 bhvYellowCoin
+ddd part coin_seg3_dl_03007878 29 4 bhvYellowCoin
+ddd part coin_seg3_dl_03007940 8 4 bhvRedCoin
+ddd part coin_seg3_dl_03007968 8 4 bhvRedCoin
+ddd part coin_seg3_dl_03007990 8 4 bhvRedCoin
+ddd part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+ddd part cyan_fish_seg6_dl_0600DDD8 5 1 bhvFish
+ddd part cyan_fish_seg6_dl_0600DED8 5 1 bhvFish
+ddd part cyan_fish_seg6_dl_0600E038 5 1 bhvFish
+ddd part ddd_seg7_dl_07009030 1 5 bhvBowserSubDoor
+ddd part ddd_seg7_dl_07009120 1 1 bhvBowserSubDoor
+ddd part ddd_seg7_dl_07009208 1 5 bhvBowserSubDoor
+ddd part ddd_seg7_dl_0700AF10 1 1 bhvBowsersSub
+ddd part ddd_seg7_dl_0700B068 1 4 bhvBowsersSub
+ddd part ddd_seg7_dl_0700D2A0 9 1 bhvDDDPole
+ddd part env_bubble 60 4 envfx
+ddd part exclamation_box_outline_seg8_dl_08024FA8 1 5 bhvExclamationBox
+ddd part exclamation_box_outline_seg8_dl_08024FC8 1 5 bhvExclamationBox
+ddd part exclamation_box_outline_seg8_dl_080259F8 2 4 bhvExclamationBox
+ddd part exclamation_box_outline_seg8_dl_08025F08 2 4 bhvRotatingExclamationMark
+ddd part exclamation_box_seg8_dl_08019378 1 1 bhvExclamationBox
+ddd part exclamation_box_seg8_dl_080193D8 1 1 bhvExclamationBox
+ddd part flame_seg3_dl_0301B3B0 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ddd part flame_seg3_dl_0301B3C8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ddd part flame_seg3_dl_0301B3E0 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ddd part flame_seg3_dl_0301B3F8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ddd part flame_seg3_dl_0301B410 1 5 bhvFlyguyFlame
+ddd part flame_seg3_dl_0301B428 1 5 bhvFlyguyFlame
+ddd part flame_seg3_dl_0301B440 1 5 bhvFlyguyFlame
+ddd part flame_seg3_dl_0301B458 1 5 bhvFlyguyFlame
+ddd part koopa_shell_seg8_dl_08028B78 1 1 bhvKoopaShellUnderwater
+ddd part manta_seg5_dl_05004A70 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05004DB8 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05004E90 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005038 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005358 1 1 bhvMantaRay
+ddd part manta_seg5_dl_050055A8 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005768 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005918 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005C38 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05005E88 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05006048 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05006750 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05006B08 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05006B70 1 1 bhvMantaRay
+ddd part manta_seg5_dl_05006C08 1 1 bhvMantaRay
+ddd part mist_seg3_dl_03000880 60 5 bhvWhitePuffExplosion
+ddd part mushroom_1up_seg3_dl_0302A660 1 4 bhvHidden1up
+ddd part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchHiddenObjects
+ddd part seaweed_seg6_dl_06009E98 12 4 bhvSeaweed
+ddd part seaweed_seg6_dl_06009F90 12 4 bhvSeaweed
+ddd part seaweed_seg6_dl_0600A088 12 4 bhvSeaweed
+ddd part seaweed_seg6_dl_0600A180 12 4 bhvSeaweed
+ddd part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+ddd part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+ddd part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+ddd part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+ddd part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+ddd part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+ddd part stomp_smoke_seg4_dl_040251F8 4 5 bhvObjectWaterSplash
+ddd part stomp_smoke_seg4_dl_04025210 4 5 bhvObjectWaterSplash
+ddd part stomp_smoke_seg4_dl_04025228 4 5 bhvObjectWaterSplash
+ddd part stomp_smoke_seg4_dl_04025240 4 5 bhvObjectWaterSplash
+ddd part stomp_smoke_seg4_dl_04025258 4 5 bhvObjectWaterSplash
+ddd part stomp_smoke_seg4_dl_04025270 4 5 bhvObjectWaterSplash
+ddd part sushi_seg5_dl_05009DD0 2 1 bhvSushiShark
+ddd part sushi_seg5_dl_0500A008 2 1 bhvSushiShark
+ddd part sushi_seg5_dl_0500A160 2 1 bhvSushiShark
+ddd part sushi_seg5_dl_0500A768 2 1 bhvSushiShark
+ddd part sushi_seg5_dl_0500A8A8 2 4 bhvSushiShark
+ddd part sushi_seg5_dl_0500A990 2 4 bhvSushiShark
+ddd part transparent_star_seg3_dl_0302C620 1 5 bhvRedCoinStarMarker
+ddd part treasure_chest_seg6_dl_06016F90 4 1 bhvTreasureChestBottom
+ddd part treasure_chest_seg6_dl_060178C0 4 1 bhvTreasureChestTop
+ddd part water_ring_seg6_dl_06013AC0 5 5 bhvJetStreamWaterRing bhvMantaRayWaterRing
+ddd part whirlpool_seg5_dl_05013CB8 1 5 bhvWhirlpool
+ddd part white_particle_small_dl 54 4 bhvObjectBubble bhvSmallParticle
+ddd part wooden_signpost_seg3_dl_0302DA48 1 1 bhvMessagePanel
+ddd part wooden_signpost_seg3_dl_0302DD08 1 1 bhvMessagePanel
+ddd solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+ddd solid breakable_box_seg8_collision_08012D70 1.00 14
+ddd solid ddd_seg7_collision_bowser_sub_door 1.00 1
+ddd solid ddd_seg7_collision_submarine 1.00 1
+ddd solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+ddd solid purple_switch_seg8_collision_0800C7A8 1.50 1
+ddd solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+grounds part birds_seg5_dl_05000528 20 1 bhvBird bhvEndBirds1 bhvEndBirds2
+grounds part birds_seg5_dl_05000598 20 1 bhvBird bhvEndBirds1 bhvEndBirds2
+grounds part birds_seg5_dl_05000600 20 1 bhvBird bhvEndBirds1 bhvEndBirds2
+grounds part birds_seg5_dl_05000670 20 1 bhvBird bhvEndBirds1 bhvEndBirds2
+grounds part butterfly_seg3_dl_03005408 5 4 bhvButterfly
+grounds part butterfly_seg3_dl_030054A0 5 4 bhvButterfly
+grounds part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+grounds part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+grounds part castle_grounds_seg7_dl_0700BB80 1 4 bhvMoatGrills
+grounds part coin_seg3_dl_03007800 2 4 bhvYellowCoin
+grounds part coin_seg3_dl_03007828 2 4 bhvYellowCoin
+grounds part coin_seg3_dl_03007850 2 4 bhvYellowCoin
+grounds part coin_seg3_dl_03007878 2 4 bhvYellowCoin
+grounds part door_seg3_dl_03013E28 2 1 bhvDoorWarp
+grounds part door_seg3_dl_03014BE0 1 1 bhvDoorWarp
+grounds part exclamation_box_outline_seg8_dl_08024F88 1 5 bhvExclamationBox
+grounds part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+grounds part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+grounds part exclamation_box_seg8_dl_08019318 1 1 bhvExclamationBox
+grounds part lakitu_seg6_dl_06003E30 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_06004680 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_060047E8 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_060049E0 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_06004C60 1 4 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_06005360 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_06005598 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_060055E8 1 1 bhvBeginningLakitu
+grounds part lakitu_seg6_dl_06005610 1 1 bhvBeginningLakitu
+grounds part mist_seg3_dl_03000880 6 5 bhvCloud bhvCloudPart bhvWhitePuff1
+grounds part mushroom_1up_seg3_dl_0302A660 4 4 bhv1Up bhvHidden1up
+grounds part peach_seg5_dl_05005CE0 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005D38 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005D90 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005DE8 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005E40 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005E98 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005EF0 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05005F48 1 1 bhvEndPeach
+grounds part peach_seg5_dl_050060E0 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05006A18 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05007230 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05007AB8 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05007E58 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05008228 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05008560 1 1 bhvEndPeach
+grounds part peach_seg5_dl_050087A8 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05008AB0 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05008CF8 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05008F20 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05009148 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05009500 1 1 bhvEndPeach
+grounds part peach_seg5_dl_05009940 1 1 bhvEndPeach
+grounds part peach_seg5_dl_0500A0A8 1 1 bhvEndPeach
+grounds part peach_seg5_us_dl_05007288 1 5 bhvEndPeach
+grounds part peach_seg5_us_dl_0500A188 1 5 bhvEndPeach
+grounds part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+grounds part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+grounds part sparkles_animation_seg4_dl_04035300 12 5 bhvSparkle
+grounds part sparkles_animation_seg4_dl_04035318 12 5 bhvSparkle
+grounds part sparkles_animation_seg4_dl_04035330 12 5 bhvSparkle
+grounds part sparkles_animation_seg4_dl_04035348 12 5 bhvSparkle
+grounds part sparkles_animation_seg4_dl_04035360 6 5 bhvSparkle
+grounds part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+grounds part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+grounds part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+grounds part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+grounds part star_seg3_dl_0302B870 1 1 bhvStaticObject
+grounds part star_seg3_dl_0302BA18 1 4 bhvStaticObject
+grounds part stomp_smoke_seg4_dl_040251F8 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part stomp_smoke_seg4_dl_04025210 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part stomp_smoke_seg4_dl_04025228 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part stomp_smoke_seg4_dl_04025240 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part stomp_smoke_seg4_dl_04025258 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part stomp_smoke_seg4_dl_04025270 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+grounds part toad_seg6_dl_06007710 2 1 bhvEndToad
+grounds part toad_seg6_dl_06007A48 2 1 bhvEndToad
+grounds part toad_seg6_dl_06007EB0 2 1 bhvEndToad
+grounds part toad_seg6_dl_060081F8 2 1 bhvEndToad
+grounds part toad_seg6_dl_06008520 2 1 bhvEndToad
+grounds part toad_seg6_dl_06008890 2 1 bhvEndToad
+grounds part toad_seg6_dl_06008BD8 2 1 bhvEndToad
+grounds part tree_seg3_dl_0302FEE8 26 4 bhvTree
+grounds part water_splash_seg4_dl_04032640 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_04032658 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_04032670 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_04032688 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_040326A0 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_040326B8 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_040326D0 1 4 bhvWaterSplash
+grounds part water_splash_seg4_dl_040326E8 1 4 bhvWaterSplash
+grounds part white_particle_small_dl 53 4 bhvObjectBubble bhvSmallParticle bhvWaterDroplet
+grounds part wooden_signpost_seg3_dl_0302DA48 3 1 bhvMessagePanel
+grounds part wooden_signpost_seg3_dl_0302DD08 3 1 bhvMessagePanel
+grounds part yoshi_seg5_dl_0501D970 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_0501D998 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_050212B0 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021490 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_050215D8 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021678 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021718 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021860 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021900 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_050219A0 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021B90 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021CD8 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021E38 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05021F70 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05022160 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_050222A8 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05022408 1 1 bhvYoshi
+grounds part yoshi_seg5_dl_05022608 1 1 bhvYoshi
+grounds solid castle_grounds_seg7_collision_moat_grills 1.00 1
+grounds solid door_seg3_collision_0301CE78 1.00 2
+grounds solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+grounds solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+hmc part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+hmc part bobomb_seg8_dl_08022D08 6 4 bhvFireSpitter bhvSnufitBalls bhvTrackBall
+hmc part breakable_box_seg8_dl_08012D48 5 1 bhvBreakableBox
+hmc part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+hmc part checkerboard_platform_seg8_dl_0800D680 1 1 bhvPlatformOnTrack
+hmc part coin_seg3_dl_03007800 16 4 bhvYellowCoin
+hmc part coin_seg3_dl_03007828 8 4 bhvYellowCoin
+hmc part coin_seg3_dl_03007850 8 4 bhvYellowCoin
+hmc part coin_seg3_dl_03007878 8 4 bhvYellowCoin
+hmc part coin_seg3_dl_03007940 8 4 bhvRedCoin
+hmc part coin_seg3_dl_03007968 8 4 bhvRedCoin
+hmc part coin_seg3_dl_03007990 8 4 bhvRedCoin
+hmc part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+hmc part dirt_seg3_dl_0302C2B8 20 1 bhvBreakBoxTriangle
+hmc part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+hmc part dirt_seg3_dl_0302C420 30 1 bhvBreakBoxTriangle
+hmc part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+hmc part door_seg3_dl_03014A80 4 1 bhvDoor
+hmc part door_seg3_dl_03014BE0 6 1 bhvDoor
+hmc part door_seg3_dl_03014C90 2 1 bhvDoor
+hmc part dorrie_seg6_dl_0600BAF8 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600C030 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600C468 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600C8B8 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600CFD0 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600D440 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600D6D8 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600D8B0 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600DA88 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600DC60 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600DE38 1 1 bhvDorrie
+hmc part dorrie_seg6_dl_0600DFA8 1 4 bhvDorrie
+hmc part exclamation_box_outline_seg8_dl_08024FA8 5 5 bhvExclamationBox
+hmc part exclamation_box_outline_seg8_dl_080259F8 5 4 bhvExclamationBox
+hmc part exclamation_box_outline_seg8_dl_08025F08 5 4 bhvRotatingExclamationMark
+hmc part exclamation_box_seg8_dl_08019378 5 1 bhvExclamationBox
+hmc part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+hmc part flame_seg3_dl_0301B3B0 31 5 bhvFireParticleSpawner bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B3C8 27 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B3E0 25 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B3F8 23 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B410 21 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B428 19 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B440 17 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part flame_seg3_dl_0301B458 17 5 bhvFlame bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+hmc part heart_seg8_dl_0800DFE0 1 5 bhvRecoveryHeart
+hmc part hmc_seg7_dl_0701FFF8 2 4 bhvOpenableCageDoor
+hmc part hmc_seg7_dl_07022AA0 2 1 bhvHmcElevatorPlatform
+hmc part hmc_seg7_dl_07022DA0 1 1 bhvControllablePlatform
+hmc part hmc_seg7_dl_07023090 4 1 bhvControllablePlatformSub
+hmc part hmc_seg7_dl_07023BC8 3 1 bhvBigBoulder
+hmc part mario_cap_seg3_dl_03022FF8 1 1 bhvMetalCap
+hmc part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion
+hmc part monty_mole_hole_seg5_dl_05000840 3 6 bhvMontyMoleHole
+hmc part monty_mole_seg5_dl_050032A0 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05003518 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05003820 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_050039D0 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05003C48 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05003F50 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_050044B0 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05004C00 1 1 bhvMontyMole
+hmc part monty_mole_seg5_dl_05004D30 1 4 bhvMontyMole
+hmc part mr_i_eyeball_seg6_dl_06002080 2 4 bhvMrI
+hmc part mr_i_iris_seg6_dl_060041D8 2 4 bhvMrIBody
+hmc part mushroom_1up_seg3_dl_0302A660 1 4 bhv1upRunningAway bhv1upWalking
+hmc part pebble_seg3_dl_0301CB00 2 4 bhvMontyMoleRock bhvWhitePuffExplosion
+hmc part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchGrills
+hmc part sand_seg3_dl_0302BCD0 6 4 bhvWhitePuffExplosion
+hmc part scuttlebug_seg6_dl_060139F8 4 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06013AE8 4 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06013BD0 4 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06013CB8 4 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06013DA0 4 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_060140F0 4 1 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06014188 16 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06014270 16 4 bhvScuttlebug
+hmc part scuttlebug_seg6_dl_06014378 16 4 bhvScuttlebug
+hmc part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+hmc part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+hmc part snufit_seg6_dl_06009498 4 1 bhvSnufit
+hmc part snufit_seg6_dl_06009748 4 1 bhvSnufit
+hmc part snufit_seg6_dl_06009938 4 1 bhvSnufit
+hmc part snufit_seg6_dl_06009A10 4 4 bhvSnufit
+hmc part snufit_seg6_dl_06009B68 4 1 bhvSnufit
+hmc part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+hmc part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+hmc part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+hmc part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+hmc part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+hmc part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+hmc part swoop_seg6_dl_06006758 11 1 bhvSwoop
+hmc part swoop_seg6_dl_06006880 11 4 bhvSwoop
+hmc part swoop_seg6_dl_06006A88 11 1 bhvSwoop
+hmc part swoop_seg6_dl_06006BD0 11 4 bhvSwoop
+hmc part swoop_seg6_dl_06006D00 11 4 bhvSwoop
+hmc part transparent_star_seg3_dl_0302C620 5 5 bhvRedCoinStarMarker bhvStar
+hmc part wooden_signpost_seg3_dl_0302DA48 7 1 bhvMessagePanel
+hmc part wooden_signpost_seg3_dl_0302DD08 7 1 bhvMessagePanel
+hmc solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+hmc solid breakable_box_seg8_collision_08012D70 1.00 4
+hmc solid checkerboard_platform_seg8_collision_0800D710 1.00 1
+hmc solid door_seg3_collision_0301CE78 1.00 2
+hmc solid dorrie_seg6_collision_0600F644 1.00 1
+hmc solid exclamation_box_outline_seg8_collision_08025F78 2.00 3
+hmc solid hmc_seg7_collision_0702B65C 1.00 2
+hmc solid hmc_seg7_collision_controllable_platform 1.00 1
+hmc solid hmc_seg7_collision_controllable_platform_sub 1.00 4
+hmc solid hmc_seg7_collision_elevator 1.00 2
+hmc solid purple_switch_seg8_collision_0800C7A8 1.50 1
+hmc solid wooden_signpost_seg3_collision_0302DD80 1.00 5
+jrb part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+jrb part blue_fish_seg3_dl_0301BFB8 5 1 bhvFish
+jrb part blue_fish_seg3_dl_0301C150 5 1 bhvFish
+jrb part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+jrb part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+jrb part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+jrb part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+jrb part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+jrb part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+jrb part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+jrb part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+jrb part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+jrb part clam_shell_seg5_dl_050012B8 5 1 bhvClamShell
+jrb part clam_shell_seg5_dl_05001568 5 1 bhvClamShell
+jrb part coin_seg3_dl_03007800 16 4 bhvYellowCoin
+jrb part coin_seg3_dl_03007828 16 4 bhvYellowCoin
+jrb part coin_seg3_dl_03007850 16 4 bhvYellowCoin
+jrb part coin_seg3_dl_03007878 16 4 bhvYellowCoin
+jrb part coin_seg3_dl_03007940 8 4 bhvRedCoin
+jrb part coin_seg3_dl_03007968 8 4 bhvRedCoin
+jrb part coin_seg3_dl_03007990 8 4 bhvRedCoin
+jrb part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+jrb part cyan_fish_seg6_dl_0600DDD8 5 1 bhvFish
+jrb part cyan_fish_seg6_dl_0600DED8 5 1 bhvFish
+jrb part cyan_fish_seg6_dl_0600E038 5 1 bhvFish
+jrb part dirt_seg3_dl_0302C2B8 20 1 bhvBreakBoxTriangle
+jrb part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+jrb part env_bubble 60 4 envfx
+jrb part exclamation_box_outline_seg8_dl_08024FA8 3 5 bhvExclamationBox
+jrb part exclamation_box_outline_seg8_dl_080259F8 3 4 bhvExclamationBox
+jrb part exclamation_box_outline_seg8_dl_08025F08 3 4 bhvRotatingExclamationMark
+jrb part exclamation_box_seg8_dl_08019378 3 1 bhvExclamationBox
+jrb part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+jrb part goomba_seg8_dl_0801B5C8 3 1 bhvGoomba
+jrb part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+jrb part goomba_seg8_dl_0801B690 3 4 bhvGoomba
+jrb part goomba_seg8_dl_0801CE20 3 1 bhvGoomba
+jrb part goomba_seg8_dl_0801CF78 3 1 bhvGoomba
+jrb part goomba_seg8_dl_0801D760 3 1 bhvGoomba
+jrb part jrb_seg7_dl_07007DC8 1 1 bhvJrbFloatingPlatform
+jrb part jrb_seg7_dl_070080F8 1 1 bhvJrbSlidingBox
+jrb part jrb_seg7_dl_07008FD8 1 1 bhvShipPart3 bhvSunkenShipPart2
+jrb part jrb_seg7_dl_07009A58 1 1 bhvShipPart3
+jrb part jrb_seg7_dl_0700A608 1 1 bhvShipPart3 bhvSunkenShipPart2
+jrb part jrb_seg7_dl_0700AC68 1 1 bhvShipPart3
+jrb part jrb_seg7_dl_0700AE48 6 1 bhvFallingPillar
+jrb part koopa_shell_seg8_dl_08028B78 1 1 bhvKoopaShellUnderwater
+jrb part mario_cap_seg3_dl_03022FF8 1 1 bhvMetalCap
+jrb part mist_seg3_dl_03000880 80 5 bhvWhitePuff1 bhvWhitePuffExplosion
+jrb part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up bhvHidden1up
+jrb part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchHiddenObjects
+jrb part seaweed_seg6_dl_06009E98 16 4 bhvSeaweed
+jrb part seaweed_seg6_dl_06009F90 16 4 bhvSeaweed
+jrb part seaweed_seg6_dl_0600A088 16 4 bhvSeaweed
+jrb part seaweed_seg6_dl_0600A180 16 4 bhvSeaweed
+jrb part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+jrb part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+jrb part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+jrb part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+jrb part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+jrb part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+jrb part star_seg3_dl_0302B870 4 1 bhvStarSpawnCoordinates bhvUnagi
+jrb part star_seg3_dl_0302BA18 4 4 bhvStarSpawnCoordinates bhvUnagi
+jrb part stomp_smoke_seg4_dl_040251F8 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part stomp_smoke_seg4_dl_04025210 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part stomp_smoke_seg4_dl_04025228 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part stomp_smoke_seg4_dl_04025240 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part stomp_smoke_seg4_dl_04025258 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part stomp_smoke_seg4_dl_04025270 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+jrb part transparent_star_seg3_dl_0302C620 3 5 bhvStarSpawnCoordinates
+jrb part treasure_chest_seg6_dl_06016F90 4 1 bhvTreasureChestBottom
+jrb part treasure_chest_seg6_dl_060178C0 4 1 bhvTreasureChestTop
+jrb part unagi_seg5_dl_0500CDD0 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500D050 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500D268 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500D468 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500D668 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500D828 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500DD08 1 1 bhvUnagi
+jrb part unagi_seg5_dl_0500DEB8 1 4 bhvUnagi
+jrb part unagi_seg5_dl_0500E088 1 4 bhvUnagi
+jrb part unagi_seg5_dl_0500E258 1 4 bhvUnagi
+jrb part water_splash_seg4_dl_04032640 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_04032658 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_04032670 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_04032688 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_040326A0 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_040326B8 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_040326D0 1 4 bhvWaterSplash
+jrb part water_splash_seg4_dl_040326E8 1 4 bhvWaterSplash
+jrb part white_particle_small_dl 49 4 bhvObjectBubble bhvSmallParticle bhvWaterDroplet
+jrb part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+jrb part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+jrb solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+jrb solid cannon_lid_seg8_collision_08004950 1.00 1
+jrb solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+jrb solid jrb_seg7_collision_floating_box 1.00 1
+jrb solid jrb_seg7_collision_floating_platform 1.00 1
+jrb solid jrb_seg7_collision_in_sunken_ship 1.00 1
+jrb solid jrb_seg7_collision_in_sunken_ship_2 1.00 1
+jrb solid jrb_seg7_collision_in_sunken_ship_3 1.00 1
+jrb solid purple_switch_seg8_collision_0800C7A8 1.50 1
+jrb solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+jrb2 part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+jrb2 part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+jrb2 part mist_seg3_dl_03000880 40 5 bhvWhitePuffExplosion
+jrb2 part star_seg3_dl_0302B870 1 1 bhvSpawnedStar
+jrb2 part star_seg3_dl_0302BA18 1 4 bhvSpawnedStar
+jrb2 part transparent_star_seg3_dl_0302C620 1 5 bhvSpawnedStar
+jrb2 part treasure_chest_seg6_dl_06016F90 4 1 bhvTreasureChestBottom
+jrb2 part treasure_chest_seg6_dl_060178C0 4 1 bhvTreasureChestTop
+jrb2 solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+lll part breakable_box_seg8_dl_08012D20 1 1 bhvJumpingBox
+lll part bully_seg5_dl_05000398 4 1 bhvBigBully bhvSmallBully
+lll part bully_seg5_dl_05003708 4 1 bhvBigBully bhvSmallBully
+lll part bully_seg5_dl_050037A0 4 1 bhvBigBully bhvSmallBully
+lll part bully_seg5_dl_05003D40 3 4 bhvSmallBully
+lll part bully_seg5_dl_05003EA8 1 4 bhvBigBully
+lll part bully_seg5_dl_05003FC8 4 4 bhvBigBully bhvSmallBully
+lll part burn_smoke_seg4_dl_04022070 3 5 bhvBlackSmokeMario
+lll part coin_seg3_dl_03007800 13 4 bhvYellowCoin
+lll part coin_seg3_dl_03007828 12 4 bhvYellowCoin
+lll part coin_seg3_dl_03007850 12 4 bhvYellowCoin
+lll part coin_seg3_dl_03007878 12 4 bhvYellowCoin
+lll part coin_seg3_dl_03007940 8 4 bhvRedCoin
+lll part coin_seg3_dl_03007968 8 4 bhvRedCoin
+lll part coin_seg3_dl_03007990 8 4 bhvRedCoin
+lll part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+lll part dirt_seg3_dl_0302C298 20 1 bhvBreakBoxTriangle
+lll part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+lll part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+lll part env_lava_0 6 4 envfx
+lll part env_lava_1 6 4 envfx
+lll part env_lava_2 6 4 envfx
+lll part env_lava_3 6 4 envfx
+lll part env_lava_4 6 4 envfx
+lll part env_lava_5 6 4 envfx
+lll part env_lava_6 6 4 envfx
+lll part env_lava_7 6 4 envfx
+lll part exclamation_box_outline_seg8_dl_08024F88 1 5 bhvExclamationBox
+lll part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+lll part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+lll part exclamation_box_seg8_dl_08019318 1 1 bhvExclamationBox
+lll part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+lll part flame_seg3_dl_0301B3B0 26 5 bhvBouncingFireballFlame bhvFireParticleSpawner bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B3C8 22 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame bhvVolcanoFlames
+lll part flame_seg3_dl_0301B3E0 21 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B3F8 22 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B410 23 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B428 22 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B440 22 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part flame_seg3_dl_0301B458 22 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll part koopa_shell_seg8_dl_08028B78 1 1 bhvKoopaShell
+lll part lll_seg7_dl_070165C8 1 1 bhvLllRotatingHexagonalPlatform
+lll part lll_seg7_dl_07017F40 1 4 bhvLllHexagonalMesh
+lll part lll_seg7_dl_07018380 1 4 bhvLllMovingOctagonalMeshPlatform
+lll part lll_seg7_dl_07018680 2 1 bhvLllDrawbridge
+lll part lll_seg7_dl_07018A30 1 1 bhvLllRotatingBlockWithFireBars
+lll part lll_seg7_dl_07018C90 3 1 bhvLllWoodPiece
+lll part lll_seg7_dl_07019A08 1 1 bhvLllRotatingHexagonalRing
+lll part lll_seg7_dl_07019C08 2 1 bhvLllSinkingRectangularPlatform
+lll part lll_seg7_dl_0701A010 1 1 bhvLllSinkingSquarePlatforms
+lll part lll_seg7_dl_0701A1F0 4 1 bhvLllTiltingInvertedPyramid
+lll part lll_seg7_dl_0701A388 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A3B8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A3E8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A418 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A448 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A478 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A4A8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A4D8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A508 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A538 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A568 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A598 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A5C8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A5F8 1 1 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A628 14 5 bhvLllBowserPuzzlePiece
+lll part lll_seg7_dl_0701A878 1 1 bhvLllSinkingRockBlock
+lll part lll_seg7_dl_0701AD70 1 1 bhvLllRollingLog
+lll part mario_cap_seg3_dl_03022F48 1 1 bhvWingCap
+lll part mario_cap_seg3_dl_030230B0 1 4 bhvWingCap
+lll part mist_seg3_dl_03000880 20 5 bhvWhitePuff1 bhvWhitePuffExplosion
+lll part mr_i_eyeball_seg6_dl_06002080 1 4 bhvMrI
+lll part mr_i_iris_seg6_dl_060041D8 2 4 bhvMrIBody
+lll part mushroom_1up_seg3_dl_0302A660 3 4 bhv1Up bhvHidden1up
+lll part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+lll part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+lll part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+lll part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+lll part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+lll part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+lll part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+lll part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+lll part transparent_star_seg3_dl_0302C620 4 5 bhvRedCoinStarMarker bhvStar
+lll part wooden_signpost_seg3_dl_0302DA48 3 1 bhvMessagePanel
+lll part wooden_signpost_seg3_dl_0302DD08 3 1 bhvMessagePanel
+lll solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+lll solid lll_hexagonal_mesh_seg3_collision_0301CECC 1.00 1
+lll solid lll_seg7_collision_drawbridge 1.00 2
+lll solid lll_seg7_collision_floating_block 1.00 1
+lll solid lll_seg7_collision_hexagonal_platform 1.00 1
+lll solid lll_seg7_collision_inverted_pyramid 1.00 4
+lll solid lll_seg7_collision_octagonal_moving_platform 1.00 1
+lll solid lll_seg7_collision_pitoune 1.00 1
+lll solid lll_seg7_collision_puzzle_piece 1.00 14
+lll solid lll_seg7_collision_rotating_fire_bars 1.00 1
+lll solid lll_seg7_collision_rotating_platform 1.00 1
+lll solid lll_seg7_collision_sinking_pyramids 1.00 1
+lll solid lll_seg7_collision_slow_tilting_platform 1.00 2
+lll solid lll_seg7_collision_wood_piece 1.00 3
+lll solid wooden_signpost_seg3_collision_0302DD80 1.00 3
+lll2 part bobomb_seg8_dl_08022D08 8 4 bhvTrackBall
+lll2 part bully_seg5_dl_05000398 2 1 bhvSmallBully
+lll2 part bully_seg5_dl_05003708 2 1 bhvSmallBully
+lll2 part bully_seg5_dl_050037A0 2 1 bhvSmallBully
+lll2 part bully_seg5_dl_05003D40 2 4 bhvSmallBully
+lll2 part bully_seg5_dl_05003FC8 2 4 bhvSmallBully
+lll2 part burn_smoke_seg4_dl_04022070 3 5 bhvBlackSmokeMario
+lll2 part checkerboard_platform_seg8_dl_0800D680 2 1 bhvPlatformOnTrack
+lll2 part coin_seg3_dl_03007800 19 4 bhvYellowCoin
+lll2 part coin_seg3_dl_03007828 15 4 bhvYellowCoin
+lll2 part coin_seg3_dl_03007850 15 4 bhvYellowCoin
+lll2 part coin_seg3_dl_03007878 15 4 bhvYellowCoin
+lll2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+lll2 part flame_seg3_dl_0301B3B0 22 5 bhvBouncingFireballFlame bhvFireParticleSpawner bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B3C8 19 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B3E0 18 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B3F8 18 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B410 18 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B428 17 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B440 18 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part flame_seg3_dl_0301B458 17 5 bhvBouncingFireballFlame bhvFlamethrowerFlame bhvLllRotatingHexFlame
+lll2 part heart_seg8_dl_0800DFE0 1 5 bhvRecoveryHeart
+lll2 part lll_seg7_dl_07018A30 1 1 bhvLllRotatingBlockWithFireBars
+lll2 part lll_seg7_dl_07025EC0 1 1 bhvLllVolcanoFallingTrap
+lll2 part mist_seg3_dl_03000880 5 5 bhvWhitePuff1
+lll2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+lll2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+lll2 part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+lll2 part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+lll2 part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+lll2 part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+lll2 part transparent_star_seg3_dl_0302C620 3 5 bhvStar
+lll2 solid checkerboard_platform_seg8_collision_0800D710 1.00 2
+lll2 solid lll_seg7_collision_falling_wall 1.00 1
+lll2 solid lll_seg7_collision_rotating_fire_bars 1.00 1
+pss part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+pss part coin_seg3_dl_03007800 15 4 bhvYellowCoin
+pss part coin_seg3_dl_03007828 14 4 bhvYellowCoin
+pss part coin_seg3_dl_03007850 14 4 bhvYellowCoin
+pss part coin_seg3_dl_03007878 14 4 bhvYellowCoin
+pss part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+pss part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+pss part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+pss part mist_seg3_dl_03000880 40 5 bhvWhitePuff1
+pss part mushroom_1up_seg3_dl_0302A660 1 4 bhv1upSliding bhvHidden1up
+pss part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+pss part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+pss part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+pss part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+pss part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+pss part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+pss part star_seg3_dl_0302B870 1 1 bhvSpawnedStar
+pss part star_seg3_dl_0302BA18 1 4 bhvSpawnedStar
+pss part transparent_star_seg3_dl_0302C620 1 5 bhvSpawnedStar
+pss part wooden_signpost_seg3_dl_0302DA48 1 1 bhvMessagePanel
+pss part wooden_signpost_seg3_dl_0302DD08 1 1 bhvMessagePanel
+pss solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+pss solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+pss solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+rr part amp_seg8_dl_08002BA0 8 4 bhvCirclingAmp
+rr part amp_seg8_dl_08002C88 2 4 bhvCirclingAmp
+rr part amp_seg8_dl_08002D70 2 4 bhvCirclingAmp
+rr part amp_seg8_dl_08002E58 2 4 bhvCirclingAmp
+rr part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+rr part bobomb_seg8_dl_08022B58 4 4 bhvBobomb bhvBobombBuddyOpensCannon
+rr part bobomb_seg8_dl_08022B88 2 4 bhvBobomb bhvBobombBuddyOpensCannon
+rr part bobomb_seg8_dl_08022D08 6 4 bhvBobomb bhvFireSpitter
+rr part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+rr part bobomb_seg8_dl_08023270 4 1 bhvBobomb bhvBobombBuddyOpensCannon
+rr part bobomb_seg8_dl_08023378 4 1 bhvBobomb bhvBobombBuddyOpensCannon
+rr part bobomb_seg8_dl_08023480 4 1 bhvBobomb bhvBobombBuddyOpensCannon
+rr part breakable_box_seg8_dl_08012D48 1 1 bhvBreakableBox
+rr part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+rr part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+rr part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+rr part chuckya_seg8_dl_0800A068 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A1D0 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A338 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A428 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A510 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A5F8 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A758 1 4 bhvChuckya
+rr part chuckya_seg8_dl_0800A8D0 1 1 bhvChuckya
+rr part chuckya_seg8_dl_0800A998 1 1 bhvChuckya
+rr part chuckya_seg8_dl_0800ABE8 1 1 bhvChuckya
+rr part coin_seg3_dl_03007800 16 4 bhvMovingYellowCoin bhvYellowCoin
+rr part coin_seg3_dl_03007828 16 4 bhvMovingYellowCoin bhvYellowCoin
+rr part coin_seg3_dl_03007850 16 4 bhvMovingYellowCoin bhvYellowCoin
+rr part coin_seg3_dl_03007878 16 4 bhvMovingYellowCoin bhvYellowCoin
+rr part coin_seg3_dl_03007940 8 4 bhvRedCoin
+rr part coin_seg3_dl_03007968 8 4 bhvRedCoin
+rr part coin_seg3_dl_03007990 8 4 bhvRedCoin
+rr part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+rr part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+rr part exclamation_box_seg8_dl_08019438 4 1 bhvExclamationBox
+rr part explosion_seg3_dl_03004298 1 5 bhvExplosion
+rr part explosion_seg3_dl_030042B0 1 5 bhvExplosion
+rr part explosion_seg3_dl_030042C8 1 5 bhvExplosion
+rr part flame_seg3_dl_0301B3B0 17 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B3C8 13 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B3E0 14 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B3F8 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B410 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B428 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B440 11 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B458 12 5 bhvFlamethrowerFlame bhvFlyguyFlame bhvSmallPiranhaFlame
+rr part flame_seg3_dl_0301B500 8 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B518 7 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B530 7 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B548 7 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B560 7 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B578 7 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B590 8 5 bhvFlamethrowerFlame
+rr part flame_seg3_dl_0301B5A8 7 5 bhvFlamethrowerFlame
+rr part flyguy_seg8_dl_08010840 1 1 bhvFlyGuy
+rr part flyguy_seg8_dl_08010968 1 1 bhvFlyGuy
+rr part flyguy_seg8_dl_08010B80 1 5 bhvFlyGuy
+rr part flyguy_seg8_dl_08011710 1 1 bhvFlyGuy
+rr part goomba_seg8_dl_0801B5C8 1 1 bhvGoomba
+rr part goomba_seg8_dl_0801B5F0 1 1 bhvGoomba
+rr part goomba_seg8_dl_0801B690 1 4 bhvGoomba
+rr part goomba_seg8_dl_0801CE20 1 1 bhvGoomba
+rr part goomba_seg8_dl_0801CF78 1 1 bhvGoomba
+rr part goomba_seg8_dl_0801D760 1 1 bhvGoomba
+rr part heart_seg8_dl_0800DFE0 2 5 bhvRecoveryHeart
+rr part lakitu_enemy_seg5_dl_05012910 2 1 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_05013160 2 1 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_05013350 2 4 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_05013378 1 4 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_050134A8 2 1 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_050136A0 2 1 bhvEnemyLakitu
+rr part lakitu_enemy_seg5_dl_050138B0 2 1 bhvEnemyLakitu
+rr part mist_seg3_dl_03000880 48 5 bhvCloud bhvCloudPart bhvWhitePuff1 bhvWhitePuffExplosion bhvWind
+rr part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+rr part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchAnimatesObject
+rr part rr_seg7_dl_07019AE0 2 1 bhvSwingPlatform
+rr part rr_seg7_dl_0701A568 1 1 bhvRrRotatingBridgePlatform
+rr part rr_seg7_dl_0701A680 6 4 bhvRrCruiserWing
+rr part rr_seg7_dl_0701AB78 4 1 bhvOctagonalPlatformRotating
+rr part rr_seg7_dl_0701ADF8 1 1 bhvSlidingPlatform2
+rr part rr_seg7_dl_0701B220 1 1 bhvRrElevatorPlatform
+rr part rr_seg7_dl_0701B4C0 2 1 bhvSeesawPlatform
+rr part rr_seg7_dl_0701B848 6 1 bhvDonutPlatform
+rr part rr_seg7_dl_0701B980 6 4 bhvDonutPlatform
+rr part rr_seg7_dl_07028FA8 1 1 bhvAnimatesOnFloorSwitchPress
+rr part smoke_seg4_dl_04021718 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_04021730 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_04021748 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_04021760 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_04021778 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_04021790 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part smoke_seg4_dl_040217A8 1 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+rr part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+rr part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+rr part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+rr part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+rr part spiny_egg_seg5_dl_050151A8 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_050151E0 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_05015218 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_05015250 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_05015288 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_050152C0 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_050152F8 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_05015330 1 1 bhvSpiny
+rr part spiny_egg_seg5_dl_05015368 1 1 bhvSpiny
+rr part spiny_seg5_dl_05016418 3 1 bhvSpiny
+rr part spiny_seg5_dl_050164E0 3 1 bhvSpiny
+rr part spiny_seg5_dl_050165A8 3 1 bhvSpiny
+rr part spiny_seg5_dl_05016670 3 1 bhvSpiny
+rr part spiny_seg5_dl_05016738 3 1 bhvSpiny
+rr part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+rr part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+rr part transparent_star_seg3_dl_0302C620 7 5 bhvRedCoinStarMarker bhvStar
+rr solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+rr solid breakable_box_seg8_collision_08012D70 1.00 1
+rr solid cannon_lid_seg8_collision_08004950 1.00 1
+rr solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+rr solid purple_switch_seg8_collision_0800C7A8 1.50 1
+rr solid rr_seg7_collision_07029038 1.00 3
+rr solid rr_seg7_collision_07029508 1.00 4
+rr solid rr_seg7_collision_070295F8 1.00 1
+rr solid rr_seg7_collision_07029750 1.00 1
+rr solid rr_seg7_collision_0702A6B4 1.00 1
+rr solid rr_seg7_collision_donut_platform 1.00 6
+rr solid rr_seg7_collision_elevator_platform 1.00 1
+rr solid rr_seg7_collision_pendulum 1.00 2
+rr solid rr_seg7_collision_rotating_platform_with_fire 1.00 1
+sa part blue_fish_seg3_dl_0301BFB8 25 1 bhvFish
+sa part blue_fish_seg3_dl_0301C150 25 1 bhvFish
+sa part coin_seg3_dl_03007800 40 4 bhvYellowCoin
+sa part coin_seg3_dl_03007828 40 4 bhvYellowCoin
+sa part coin_seg3_dl_03007850 40 4 bhvYellowCoin
+sa part coin_seg3_dl_03007878 40 4 bhvYellowCoin
+sa part coin_seg3_dl_03007940 8 4 bhvRedCoin
+sa part coin_seg3_dl_03007968 8 4 bhvRedCoin
+sa part coin_seg3_dl_03007990 8 4 bhvRedCoin
+sa part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+sa part cyan_fish_seg6_dl_0600DDD8 25 1 bhvFish
+sa part cyan_fish_seg6_dl_0600DED8 25 1 bhvFish
+sa part cyan_fish_seg6_dl_0600E038 25 1 bhvFish
+sa part mist_seg3_dl_03000880 20 5 bhvWhitePuffExplosion
+sa part mushroom_1up_seg3_dl_0302A660 1 4 bhvHidden1up
+sa part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+sa part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+sa part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+sa part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+sa part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+sa part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+sa part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+sa part white_particle_small_dl 2 4 bhvObjectBubble
+sl part amp_seg8_dl_08002BA0 4 4 bhvCirclingAmp
+sl part amp_seg8_dl_08002C88 1 4 bhvCirclingAmp
+sl part amp_seg8_dl_08002D70 1 4 bhvCirclingAmp
+sl part amp_seg8_dl_08002E58 1 4 bhvCirclingAmp
+sl part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+sl part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+sl part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+sl part chilly_chief_seg6_dl_06002B30 1 1 bhvBigChillBully
+sl part chilly_chief_seg6_dl_06002BC8 1 1 bhvBigChillBully
+sl part chilly_chief_seg6_dl_06002C60 1 1 bhvBigChillBully
+sl part chilly_chief_seg6_dl_06002EF0 1 4 bhvBigChillBully
+sl part chilly_chief_seg6_dl_06003010 1 4 bhvBigChillBully
+sl part coin_seg3_dl_03007800 15 4 bhvMoneybagHidden bhvYellowCoin
+sl part coin_seg3_dl_03007828 15 4 bhvMoneybagHidden bhvYellowCoin
+sl part coin_seg3_dl_03007850 15 4 bhvMoneybagHidden bhvYellowCoin
+sl part coin_seg3_dl_03007878 15 4 bhvMoneybagHidden bhvYellowCoin
+sl part coin_seg3_dl_03007940 8 4 bhvRedCoin
+sl part coin_seg3_dl_03007968 8 4 bhvRedCoin
+sl part coin_seg3_dl_03007990 8 4 bhvRedCoin
+sl part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+sl part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+sl part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+sl part exclamation_box_seg8_dl_08019438 3 1 bhvExclamationBox
+sl part flyguy_seg8_dl_08010840 1 1 bhvFlyGuy
+sl part flyguy_seg8_dl_08010968 1 1 bhvFlyGuy
+sl part flyguy_seg8_dl_08010B80 1 5 bhvFlyGuy
+sl part flyguy_seg8_dl_08011710 1 1 bhvFlyGuy
+sl part koopa_shell_seg8_dl_08028B78 1 1 bhvKoopaShell
+sl part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion bhvWind
+sl part moneybag_seg6_dl_06005688 1 5 bhvMoneybag
+sl part moneybag_seg6_dl_06005750 1 5 bhvMoneybag
+sl part moneybag_seg6_dl_06005980 1 5 bhvMoneybag
+sl part moneybag_seg6_dl_060059F0 1 5 bhvMoneybag
+sl part mushroom_1up_seg3_dl_0302A660 1 4 bhv1upRunningAway
+sl part penguin_seg5_dl_05006428 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_05006458 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_05006488 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_05007198 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_050071E8 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_05007238 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_050072C8 1 1 bhvSLWalkingPenguin
+sl part penguin_seg5_dl_05007540 1 1 bhvSLWalkingPenguin
+sl part sl_seg7_dl_0700A780 3 1 bhvSlidingSnowMound
+sl part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+sl part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+sl part snowman_seg5_dl_0500C500 4 1 bhvMrBlizzard
+sl part snowman_seg5_dl_0500C620 4 4 bhvMrBlizzard
+sl part snowman_seg5_dl_0500C760 4 4 bhvMrBlizzard
+sl part snowman_seg5_dl_0500CAA8 4 1 bhvMrBlizzard
+sl part snowman_seg5_dl_0500CBF8 4 4 bhvMrBlizzard
+sl part snowman_seg5_dl_0500CCE8 4 4 bhvMrBlizzard
+sl part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+sl part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+sl part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+sl part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+sl part spindrift_seg5_dl_050002A0 11 1 bhvSpindrift
+sl part spindrift_seg5_dl_05000328 11 1 bhvSpindrift
+sl part spindrift_seg5_dl_05002748 11 4 bhvSpindrift
+sl part spindrift_seg5_dl_05002830 11 4 bhvSpindrift
+sl part spindrift_seg5_dl_05002900 11 4 bhvSpindrift
+sl part spindrift_seg5_dl_05002A20 11 4 bhvSpindrift
+sl part spindrift_seg5_dl_05002B30 11 4 bhvSpindrift
+sl part spindrift_seg5_dl_05002D08 11 4 bhvSpindrift
+sl part star_seg3_dl_0302B870 2 1 bhvSpawnedStar bhvStarSpawnCoordinates
+sl part star_seg3_dl_0302BA18 2 4 bhvSpawnedStar bhvStarSpawnCoordinates
+sl part transparent_star_seg3_dl_0302C620 5 5 bhvRedCoinStarMarker bhvStar
+sl part tree_seg3_dl_03032088 9 4 bhvTree
+sl part white_particle_dl 34 4 bhvMrBlizzardSnowball bhvWhitePuffExplosion
+sl part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+sl part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+sl solid cannon_lid_seg8_collision_08004950 1.00 1
+sl solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+sl solid penguin_seg5_collision_05008B88 6.00 1
+sl solid sl_seg7_collision_sliding_snow_mound 1.00 3
+sl solid sl_seg7_collision_sliding_snow_mound 2.00 1
+sl solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+sl2 part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+sl2 part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+sl2 part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+sl2 part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+sl2 part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+sl2 part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+sl2 part coin_seg3_dl_03007800 25 4 bhvYellowCoin
+sl2 part coin_seg3_dl_03007828 23 4 bhvYellowCoin
+sl2 part coin_seg3_dl_03007850 23 4 bhvYellowCoin
+sl2 part coin_seg3_dl_03007878 23 4 bhvYellowCoin
+sl2 part dirt_seg3_dl_0302C2D8 20 1 bhvBreakBoxTriangle
+sl2 part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+sl2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+sl2 part exclamation_box_outline_seg8_dl_08024FC8 1 5 bhvExclamationBox
+sl2 part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+sl2 part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+sl2 part exclamation_box_seg8_dl_080193D8 1 1 bhvExclamationBox
+sl2 part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+sl2 part goomba_seg8_dl_0801B5C8 3 1 bhvGoomba
+sl2 part goomba_seg8_dl_0801B5F0 2 1 bhvGoomba
+sl2 part goomba_seg8_dl_0801B690 3 4 bhvGoomba
+sl2 part goomba_seg8_dl_0801CE20 3 1 bhvGoomba
+sl2 part goomba_seg8_dl_0801CF78 3 1 bhvGoomba
+sl2 part goomba_seg8_dl_0801D760 3 1 bhvGoomba
+sl2 part mario_cap_seg3_dl_03022F48 1 5 bhvVanishCap
+sl2 part mist_seg3_dl_03000880 25 5 bhvWhitePuff1 bhvWhitePuffExplosion
+sl2 part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up
+sl2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+sl2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+sl2 part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+sl2 part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+sl2 part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+sl2 part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+sl2 part spindrift_seg5_dl_050002A0 3 1 bhvSpindrift
+sl2 part spindrift_seg5_dl_05000328 3 1 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002748 3 4 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002830 3 4 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002900 3 4 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002A20 3 4 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002B30 3 4 bhvSpindrift
+sl2 part spindrift_seg5_dl_05002D08 3 4 bhvSpindrift
+sl2 solid exclamation_box_outline_seg8_collision_08025F78 2.00 3
+ssl part bobomb_seg8_dl_08022B58 3 4 bhvBobomb bhvBobombBuddyOpensCannon
+ssl part bobomb_seg8_dl_08022B88 2 4 bhvBobomb bhvBobombBuddyOpensCannon
+ssl part bobomb_seg8_dl_08022D08 4 4 bhvBobomb bhvFireSpitter
+ssl part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+ssl part bobomb_seg8_dl_08023270 3 1 bhvBobomb bhvBobombBuddyOpensCannon
+ssl part bobomb_seg8_dl_08023378 3 1 bhvBobomb bhvBobombBuddyOpensCannon
+ssl part bobomb_seg8_dl_08023480 3 1 bhvBobomb bhvBobombBuddyOpensCannon
+ssl part breakable_box_seg8_dl_08012D20 2 1 bhvJumpingBox
+ssl part breakable_box_seg8_dl_08012D48 3 1 bhvBreakableBox bhvBreakableBoxSmall
+ssl part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+ssl part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+ssl part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+ssl part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+ssl part coin_seg3_dl_03007800 10 4 bhvYellowCoin
+ssl part coin_seg3_dl_03007828 7 4 bhvYellowCoin
+ssl part coin_seg3_dl_03007850 7 4 bhvYellowCoin
+ssl part coin_seg3_dl_03007878 7 4 bhvYellowCoin
+ssl part coin_seg3_dl_03007940 8 4 bhvRedCoin
+ssl part coin_seg3_dl_03007968 8 4 bhvRedCoin
+ssl part coin_seg3_dl_03007990 8 4 bhvRedCoin
+ssl part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+ssl part dirt_seg3_dl_0302C028 21 4 bhvPyramidTopFragment
+ssl part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+ssl part dirt_seg3_dl_0302C420 30 1 bhvBreakBoxTriangle
+ssl part dirt_seg3_dl_0302C458 18 1 bhvPunchTinyTriangle
+ssl part exclamation_box_outline_seg8_dl_08024F88 3 5 bhvExclamationBox
+ssl part exclamation_box_outline_seg8_dl_080259F8 3 4 bhvExclamationBox
+ssl part exclamation_box_outline_seg8_dl_08025F08 3 4 bhvRotatingExclamationMark
+ssl part exclamation_box_seg8_dl_08019318 3 1 bhvExclamationBox
+ssl part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+ssl part flame_seg3_dl_0301B3B0 3 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B3C8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B3E0 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B3F8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B410 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B428 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B440 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flame_seg3_dl_0301B458 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ssl part flyguy_seg8_dl_08010840 3 1 bhvFlyGuy
+ssl part flyguy_seg8_dl_08010968 3 1 bhvFlyGuy
+ssl part flyguy_seg8_dl_08010B80 3 5 bhvFlyGuy
+ssl part flyguy_seg8_dl_08011710 3 1 bhvFlyGuy
+ssl part goomba_seg8_dl_0801B5C8 3 1 bhvGoomba
+ssl part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+ssl part goomba_seg8_dl_0801B690 3 4 bhvGoomba
+ssl part goomba_seg8_dl_0801CE20 3 1 bhvGoomba
+ssl part goomba_seg8_dl_0801CF78 3 1 bhvGoomba
+ssl part goomba_seg8_dl_0801D760 3 1 bhvGoomba
+ssl part klepto_seg5_dl_05003BD0 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05003D80 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05003F20 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05004118 1 1 bhvKlepto
+ssl part klepto_seg5_dl_050041E8 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05004330 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05004438 1 1 bhvKlepto
+ssl part klepto_seg5_dl_050047C8 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05004B58 1 1 bhvKlepto
+ssl part klepto_seg5_dl_05004C28 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05004D38 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05004E48 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05004F58 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05005068 1 4 bhvKlepto
+ssl part klepto_seg5_dl_05005178 1 4 bhvKlepto
+ssl part koopa_shell_seg8_dl_08028B78 1 1 bhvKoopaShell
+ssl part mario_cap_seg3_dl_03022F48 1 1 bhvKlepto
+ssl part mist_seg3_dl_03000880 70 5 bhvWhitePuff1 bhvWhitePuffExplosion
+ssl part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+ssl part pokey_seg5_dl_050127D8 1 4 bhvPokeyBodyPart
+ssl part pokey_seg5_dl_05012808 1 4 bhvPokeyBodyPart
+ssl part pokey_seg5_dl_050130B0 7 4 bhvPokeyBodyPart
+ssl part sand_seg3_dl_0302BCD0 16 4 bhvTweesterSandParticle
+ssl part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ssl part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ssl part sparkles_seg4_dl_0402A528 5 4 bhvCoinSparkles
+ssl part sparkles_seg4_dl_0402A540 3 4 bhvCoinSparkles
+ssl part sparkles_seg4_dl_0402A558 3 4 bhvCoinSparkles
+ssl part sparkles_seg4_dl_0402A570 3 4 bhvCoinSparkles
+ssl part ssl_seg7_dl_0700BF18 1 1 bhvPyramidTop
+ssl part ssl_seg7_dl_0700FCE0 3 1 bhvToxBox
+ssl part star_seg3_dl_0302B870 2 1 bhvKlepto bhvStarSpawnCoordinates
+ssl part star_seg3_dl_0302BA18 2 4 bhvKlepto bhvStarSpawnCoordinates
+ssl part stomp_smoke_seg4_dl_040251F8 6 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part stomp_smoke_seg4_dl_04025210 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part stomp_smoke_seg4_dl_04025228 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part stomp_smoke_seg4_dl_04025240 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part stomp_smoke_seg4_dl_04025258 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part stomp_smoke_seg4_dl_04025270 5 5 bhvObjectWaterSplash bhvWaterDropletSplash
+ssl part tornado_seg5_dl_050145C0 3 5 bhvTweester
+ssl part transparent_star_seg3_dl_0302C620 4 5 bhvRedCoinStarMarker bhvStar
+ssl part tree_seg3_dl_03033258 1 4 bhvTree
+ssl part water_splash_seg4_dl_04032640 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_04032658 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_04032670 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_04032688 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_040326A0 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_040326B8 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_040326D0 1 4 bhvWaterSplash
+ssl part water_splash_seg4_dl_040326E8 1 4 bhvWaterSplash
+ssl part white_particle_small_dl 24 4 bhvSmallParticle bhvWaterDroplet
+ssl part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+ssl part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+ssl solid breakable_box_seg8_collision_08012D70 1.00 2
+ssl solid cannon_lid_seg8_collision_08004950 1.00 1
+ssl solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+ssl solid ssl_seg7_collision_pyramid_top 1.00 1
+ssl solid ssl_seg7_collision_tox_box 1.00 2
+ssl solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+ssl2 part amp_seg8_dl_08002BA0 12 4 bhvCirclingAmp bhvHomingAmp
+ssl2 part amp_seg8_dl_08002C88 3 4 bhvCirclingAmp bhvHomingAmp
+ssl2 part amp_seg8_dl_08002D70 3 4 bhvCirclingAmp bhvHomingAmp
+ssl2 part amp_seg8_dl_08002E58 3 4 bhvCirclingAmp bhvHomingAmp
+ssl2 part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+ssl2 part coin_seg3_dl_03007800 20 4 bhvYellowCoin
+ssl2 part coin_seg3_dl_03007828 16 4 bhvYellowCoin
+ssl2 part coin_seg3_dl_03007850 16 4 bhvYellowCoin
+ssl2 part coin_seg3_dl_03007878 16 4 bhvYellowCoin
+ssl2 part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+ssl2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+ssl2 part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+ssl2 part goomba_seg8_dl_0801B5C8 7 1 bhvGoomba
+ssl2 part goomba_seg8_dl_0801B5F0 4 1 bhvGoomba
+ssl2 part goomba_seg8_dl_0801B690 7 4 bhvGoomba
+ssl2 part goomba_seg8_dl_0801CE20 7 1 bhvGoomba
+ssl2 part goomba_seg8_dl_0801CF78 7 1 bhvGoomba
+ssl2 part goomba_seg8_dl_0801D760 7 1 bhvGoomba
+ssl2 part heart_seg8_dl_0800DFE0 1 5 bhvRecoveryHeart
+ssl2 part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion
+ssl2 part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+ssl2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ssl2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ssl2 part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+ssl2 part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+ssl2 part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+ssl2 part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+ssl2 part ssl_seg7_dl_070220A8 3 1 bhvGrindel bhvHorizontalGrindel
+ssl2 part ssl_seg7_dl_070221E8 3 4 bhvGrindel bhvHorizontalGrindel
+ssl2 part ssl_seg7_dl_070228A8 1 1 bhvSpindel
+ssl2 part ssl_seg7_dl_070229E8 1 4 bhvSpindel
+ssl2 part ssl_seg7_dl_07022CF8 4 1 bhvSslMovingPyramidWall
+ssl2 part ssl_seg7_dl_070233A8 1 1 bhvPyramidElevator
+ssl2 part ssl_seg7_dl_070235C0 1 4 bhvPyramidElevator
+ssl2 part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+ssl2 part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+ssl2 part transparent_star_seg3_dl_0302C620 3 5 bhvStar
+ssl2 part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+ssl2 part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+ssl2 solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+ssl2 solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+ssl2 solid ssl_seg7_collision_0702808C 1.00 4
+ssl2 solid ssl_seg7_collision_grindel 0.90 2
+ssl2 solid ssl_seg7_collision_grindel 1.00 1
+ssl2 solid ssl_seg7_collision_pyramid_elevator 1.00 1
+ssl2 solid ssl_seg7_collision_spindel 1.00 1
+ssl2 solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+ssl3 part dirt_seg3_dl_0302C420 30 1 bhvBreakBoxTriangle
+ssl3 part dirt_seg3_dl_0302C458 24 1 bhvPunchTinyTriangle
+ssl3 part eyerok_seg5_dl_0500B748 2 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500B9C0 2 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500BC88 2 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500BF00 8 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500C100 8 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500C378 8 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500C640 2 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500C908 2 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500C9B8 1 4 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500CA50 1 4 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500CAE8 1 4 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500CB80 2 4 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500CC18 1 1 bhvEyerokHand
+ssl3 part eyerok_seg5_dl_0500CC30 1 1 bhvEyerokHand
+ssl3 part mist_seg3_dl_03000880 25 5 bhvWhitePuff1 bhvWhitePuffExplosion
+ssl3 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ssl3 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ssl3 part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+ssl3 part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+ssl3 solid ssl_seg7_collision_07028274 1.50 2
+ssl3 solid ssl_seg7_collision_070282F8 1.50 1
+ssl3 solid ssl_seg7_collision_07028370 1.50 1
+ssl3 solid ssl_seg7_collision_070284B0 1.50 1
+thi part blue_fish_seg3_dl_0301BFB8 10 1 bhvFish
+thi part blue_fish_seg3_dl_0301C150 10 1 bhvFish
+thi part bobomb_seg8_dl_08022D08 4 4 bhvBowlingBall
+thi part bubba_seg5_dl_05004E80 2 1 bhvBubba
+thi part butterfly_seg3_dl_03005408 3 4 bhvTripletButterfly
+thi part butterfly_seg3_dl_030054A0 3 4 bhvTripletButterfly
+thi part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+thi part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+thi part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+thi part chuckya_seg8_dl_0800A068 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A1D0 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A338 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A428 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A510 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A5F8 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A758 1 4 bhvChuckya
+thi part chuckya_seg8_dl_0800A8D0 1 1 bhvChuckya
+thi part chuckya_seg8_dl_0800A998 1 1 bhvChuckya
+thi part chuckya_seg8_dl_0800ABE8 1 1 bhvChuckya
+thi part coin_seg3_dl_03007800 7 4 bhvYellowCoin
+thi part coin_seg3_dl_03007828 6 4 bhvYellowCoin
+thi part coin_seg3_dl_03007850 5 4 bhvYellowCoin
+thi part coin_seg3_dl_03007878 5 4 bhvYellowCoin
+thi part dirt_seg3_dl_0302C458 24 1 bhvPunchTinyTriangle
+thi part exclamation_box_seg8_dl_08019438 3 1 bhvExclamationBox
+thi part flame_seg3_dl_0301B3B0 4 5 bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B3C8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B3E0 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B3F8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B410 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B428 2 5 bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B440 2 5 bhvSmallPiranhaFlame
+thi part flame_seg3_dl_0301B458 2 5 bhvSmallPiranhaFlame
+thi part flyguy_seg8_dl_08010840 3 1 bhvFlyGuy
+thi part flyguy_seg8_dl_08010968 3 1 bhvFlyGuy
+thi part flyguy_seg8_dl_08010B80 3 5 bhvFlyGuy
+thi part flyguy_seg8_dl_08011710 3 1 bhvFlyGuy
+thi part goomba_seg8_dl_0801B5C8 8 1 bhvGoomba
+thi part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+thi part goomba_seg8_dl_0801B690 8 4 bhvGoomba
+thi part goomba_seg8_dl_0801CE20 8 1 bhvGoomba
+thi part goomba_seg8_dl_0801CF78 8 1 bhvGoomba
+thi part goomba_seg8_dl_0801D760 8 1 bhvGoomba
+thi part koopa_flag_seg6_dl_06000A08 1 1 bhvKoopaFlag
+thi part koopa_flag_seg6_dl_06000B08 1 1 bhvKoopaFlag
+thi part koopa_flag_seg6_dl_06000BF8 1 1 bhvKoopaFlag
+thi part koopa_flag_seg6_dl_06000CE0 1 1 bhvKoopaFlag
+thi part koopa_flag_seg6_dl_06000DB0 1 1 bhvKoopaFlag
+thi part koopa_flag_seg6_dl_06000E38 1 1 bhvKoopaFlag
+thi part koopa_seg6_dl_06007AF8 2 1 bhvKoopa
+thi part koopa_seg6_dl_06007B20 2 1 bhvKoopa
+thi part koopa_seg6_dl_06008250 2 1 bhvKoopa
+thi part koopa_seg6_dl_060086D0 2 1 bhvKoopa
+thi part koopa_seg6_dl_06008B50 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600B838 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600BA10 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600BA90 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600BC18 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600BC88 2 1 bhvKoopa
+thi part koopa_seg6_dl_0600BE10 2 1 bhvKoopa
+thi part lakitu_enemy_seg5_dl_05012910 1 1 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_05013160 1 1 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_05013350 1 4 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_05013378 1 4 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_050134A8 1 1 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_050136A0 1 1 bhvEnemyLakitu
+thi part lakitu_enemy_seg5_dl_050138B0 1 1 bhvEnemyLakitu
+thi part mist_seg3_dl_03000880 72 5 bhvCloud bhvCloudPart bhvWhitePuff1 bhvWhitePuffExplosion bhvWind
+thi part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up bhvHidden1up
+thi part piranha_plant_seg6_dl_06015480 2 4 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06015578 2 4 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06015850 2 1 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_060160B0 2 1 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06016120 2 4 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_060169E8 2 1 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06016A78 2 4 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06016C10 2 1 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06016D98 2 1 bhvFirePiranhaPlant
+thi part piranha_plant_seg6_dl_06016F20 2 1 bhvFirePiranhaPlant
+thi part poundable_pole_seg6_dl_06002410 1 1 bhvWoodenPost
+thi part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+thi part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+thi part sparkles_seg4_dl_0402A528 5 4 bhvCoinSparkles
+thi part sparkles_seg4_dl_0402A540 3 4 bhvCoinSparkles
+thi part sparkles_seg4_dl_0402A558 3 4 bhvCoinSparkles
+thi part sparkles_seg4_dl_0402A570 3 4 bhvCoinSparkles
+thi part spiny_egg_seg5_dl_050151A8 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_050151E0 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_05015218 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_05015250 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_05015288 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_050152C0 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_050152F8 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_05015330 1 1 bhvSpiny
+thi part spiny_egg_seg5_dl_05015368 1 1 bhvSpiny
+thi part stomp_smoke_seg4_dl_040251F8 9 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part stomp_smoke_seg4_dl_04025210 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part stomp_smoke_seg4_dl_04025228 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part stomp_smoke_seg4_dl_04025240 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part stomp_smoke_seg4_dl_04025258 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part stomp_smoke_seg4_dl_04025270 7 5 bhvObjectWaterSplash bhvWaterDropletSplash
+thi part thi_seg7_dl_07007648 1 1 bhvThiHugeIslandTop
+thi part tree_seg3_dl_0302FEE8 1 4 bhvTree
+thi part water_splash_seg4_dl_04032640 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_04032658 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_04032670 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_04032688 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_040326A0 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_040326B8 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_040326D0 2 4 bhvWaterSplash
+thi part water_splash_seg4_dl_040326E8 2 4 bhvWaterSplash
+thi part white_particle_small_dl 44 4 bhvSmallParticle bhvSmallParticleSnow bhvWaterDroplet
+thi part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+thi part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+thi solid cannon_lid_seg8_collision_08004950 1.00 1
+thi solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+thi solid poundable_pole_collision_06002490 0.50 1
+thi solid thi_seg7_collision_top_trap 1.00 1
+thi solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+thi2 part blue_fish_seg3_dl_0301BFB8 5 1 bhvFish
+thi2 part blue_fish_seg3_dl_0301C150 5 1 bhvFish
+thi2 part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+thi2 part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+thi2 part bobomb_seg8_dl_08022D08 8 4 bhvBowlingBall bhvFireSpitter
+thi2 part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+thi2 part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+thi2 part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+thi2 part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+thi2 part breakable_box_seg8_dl_08012D48 30 1 bhvHiddenObject
+thi2 part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+thi2 part butterfly_seg3_dl_03005408 3 4 bhvTripletButterfly
+thi2 part butterfly_seg3_dl_030054A0 3 4 bhvTripletButterfly
+thi2 part coin_seg3_dl_03007800 15 4 bhvYellowCoin
+thi2 part coin_seg3_dl_03007828 12 4 bhvYellowCoin
+thi2 part coin_seg3_dl_03007850 12 4 bhvYellowCoin
+thi2 part coin_seg3_dl_03007878 12 4 bhvYellowCoin
+thi2 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+thi2 part exclamation_box_seg8_dl_08019438 2 1 bhvExclamationBox
+thi2 part flame_seg3_dl_0301B3B0 6 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B3C8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B3E0 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B3F8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B410 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B428 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B440 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part flame_seg3_dl_0301B458 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi2 part goomba_seg8_dl_0801B5C8 5 1 bhvGoomba
+thi2 part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+thi2 part goomba_seg8_dl_0801B690 5 4 bhvGoomba
+thi2 part goomba_seg8_dl_0801CE20 5 1 bhvGoomba
+thi2 part goomba_seg8_dl_0801CF78 5 1 bhvGoomba
+thi2 part goomba_seg8_dl_0801D760 5 1 bhvGoomba
+thi2 part koopa_seg6_dl_06007AF8 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_06007B20 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_06008250 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_060086D0 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_06008B50 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600B838 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600BA10 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600BA90 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600BC18 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600BC88 1 1 bhvKoopa
+thi2 part koopa_seg6_dl_0600BE10 1 1 bhvKoopa
+thi2 part mist_seg3_dl_03000880 80 5 bhvWhitePuff1 bhvWhitePuffExplosion
+thi2 part piranha_plant_seg6_dl_06015480 1 4 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06015578 1 4 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06015850 1 1 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_060160B0 1 1 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06016120 1 4 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_060169E8 1 1 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06016A78 1 4 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06016C10 1 1 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06016D98 1 1 bhvFirePiranhaPlant
+thi2 part piranha_plant_seg6_dl_06016F20 1 1 bhvFirePiranhaPlant
+thi2 part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchHiddenObjects
+thi2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+thi2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+thi2 part sparkles_seg4_dl_0402A528 5 4 bhvCoinSparkles
+thi2 part sparkles_seg4_dl_0402A540 3 4 bhvCoinSparkles
+thi2 part sparkles_seg4_dl_0402A558 3 4 bhvCoinSparkles
+thi2 part sparkles_seg4_dl_0402A570 3 4 bhvCoinSparkles
+thi2 part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+thi2 part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+thi2 part stomp_smoke_seg4_dl_040251F8 8 5 bhvWaterDropletSplash
+thi2 part stomp_smoke_seg4_dl_04025210 5 5 bhvWaterDropletSplash
+thi2 part stomp_smoke_seg4_dl_04025228 5 5 bhvWaterDropletSplash
+thi2 part stomp_smoke_seg4_dl_04025240 5 5 bhvWaterDropletSplash
+thi2 part stomp_smoke_seg4_dl_04025258 5 5 bhvWaterDropletSplash
+thi2 part stomp_smoke_seg4_dl_04025270 5 5 bhvWaterDropletSplash
+thi2 part thi_seg7_dl_07007648 1 1 bhvThiTinyIslandTop
+thi2 part transparent_star_seg3_dl_0302C620 1 5 bhvStarSpawnCoordinates
+thi2 part tree_seg3_dl_0302FEE8 1 4 bhvTree
+thi2 part white_particle_small_dl 18 4 bhvWaterDroplet
+thi2 solid breakable_box_seg8_collision_08012D70 1.00 30
+thi2 solid exclamation_box_outline_seg8_collision_08025F78 2.00 2
+thi2 solid purple_switch_seg8_collision_0800C7A8 1.50 1
+thi3 part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+thi3 part bobomb_seg8_dl_08022D08 1 4 bhvFireSpitter
+thi3 part coin_seg3_dl_03007800 10 4 bhvYellowCoin
+thi3 part coin_seg3_dl_03007828 5 4 bhvYellowCoin
+thi3 part coin_seg3_dl_03007850 5 4 bhvYellowCoin
+thi3 part coin_seg3_dl_03007878 5 4 bhvYellowCoin
+thi3 part coin_seg3_dl_03007940 8 4 bhvRedCoin
+thi3 part coin_seg3_dl_03007968 8 4 bhvRedCoin
+thi3 part coin_seg3_dl_03007990 8 4 bhvRedCoin
+thi3 part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+thi3 part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+thi3 part flame_seg3_dl_0301B3B0 3 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B3C8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B3E0 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B3F8 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B410 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B428 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B440 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part flame_seg3_dl_0301B458 2 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+thi3 part mist_seg3_dl_03000880 20 5 bhvWhitePuff1 bhvWhitePuffExplosion
+thi3 part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+thi3 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+thi3 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+thi3 part sparkles_seg4_dl_0402A528 4 4 bhvCoinSparkles
+thi3 part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+thi3 part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+thi3 part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+thi3 part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+thi3 part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+thi3 part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+thi3 part wiggler_seg5_dl_0500BCB8 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500BE10 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500BE98 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500BF20 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500C078 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500C100 3 1 bhvWigglerBody
+thi3 part wiggler_seg5_dl_0500C278 4 4 bhvWigglerBody bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500DC18 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500DD70 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500DDF8 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500DE80 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500DFD8 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E060 1 1 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E1D8 1 4 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E2F8 1 4 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E430 1 4 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E518 1 4 bhvWigglerHead
+thi3 part wiggler_seg5_dl_0500E678 1 4 bhvWigglerHead
+thi3 solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+totwc part cap_switch_base_seg5_dl_05003120 1 1 bhvCapSwitchBase
+totwc part cap_switch_exclamation_seg5_dl_05002E00 1 6 bhvCapSwitch
+totwc part capswitch_seg5_dl_05003350 1 1 bhvCapSwitch
+totwc part coin_seg3_dl_03007800 18 4 bhvYellowCoin
+totwc part coin_seg3_dl_03007828 15 4 bhvYellowCoin
+totwc part coin_seg3_dl_03007850 15 4 bhvYellowCoin
+totwc part coin_seg3_dl_03007878 15 4 bhvYellowCoin
+totwc part coin_seg3_dl_03007940 8 4 bhvRedCoin
+totwc part coin_seg3_dl_03007968 8 4 bhvRedCoin
+totwc part coin_seg3_dl_03007990 8 4 bhvRedCoin
+totwc part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+totwc part dirt_seg3_dl_0302C298 20 1 bhvBreakBoxTriangle
+totwc part exclamation_box_outline_seg8_dl_08024F88 1 5 bhvExclamationBox
+totwc part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+totwc part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+totwc part exclamation_box_seg8_dl_08019318 1 1 bhvExclamationBox
+totwc part mario_cap_seg3_dl_03022F48 1 1 bhvWingCap
+totwc part mario_cap_seg3_dl_030230B0 1 4 bhvWingCap
+totwc part mist_seg3_dl_03000880 20 5 bhvWhitePuff1
+totwc part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+totwc part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+totwc part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+totwc part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+totwc part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+totwc part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+totwc part totwc_seg7_dl_070079A8 22 5 bhvStaticObject
+totwc part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+totwc solid capswitch_collision_050033D0 0.50 1
+totwc solid capswitch_collision_05003448 0.50 1
+totwc solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+ttc part amp_seg8_dl_08002BA0 8 4 bhvCirclingAmp
+ttc part amp_seg8_dl_08002C88 2 4 bhvCirclingAmp
+ttc part amp_seg8_dl_08002D70 2 4 bhvCirclingAmp
+ttc part amp_seg8_dl_08002E58 2 4 bhvCirclingAmp
+ttc part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+ttc part bobomb_seg8_dl_08022B58 2 4 bhvBobomb
+ttc part bobomb_seg8_dl_08022B88 2 4 bhvBobomb
+ttc part bobomb_seg8_dl_08022D08 4 4 bhvBobomb bhvFireSpitter
+ttc part bobomb_seg8_dl_08023270 2 1 bhvBobomb
+ttc part bobomb_seg8_dl_08023378 2 1 bhvBobomb
+ttc part bobomb_seg8_dl_08023480 2 1 bhvBobomb
+ttc part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+ttc part coin_seg3_dl_03007800 5 4 bhvYellowCoin
+ttc part coin_seg3_dl_03007828 5 4 bhvYellowCoin
+ttc part coin_seg3_dl_03007850 5 4 bhvYellowCoin
+ttc part coin_seg3_dl_03007878 5 4 bhvYellowCoin
+ttc part coin_seg3_dl_03007940 8 4 bhvRedCoin
+ttc part coin_seg3_dl_03007968 8 4 bhvRedCoin
+ttc part coin_seg3_dl_03007990 8 4 bhvRedCoin
+ttc part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+ttc part exclamation_box_seg8_dl_08019438 13 1 bhvExclamationBox
+ttc part flame_seg3_dl_0301B3B0 2 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+ttc part flame_seg3_dl_0301B3C8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttc part flame_seg3_dl_0301B3E0 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttc part flame_seg3_dl_0301B3F8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttc part flame_seg3_dl_0301B410 1 5 bhvFlyguyFlame
+ttc part flame_seg3_dl_0301B428 1 5 bhvFlyguyFlame
+ttc part flame_seg3_dl_0301B440 1 5 bhvFlyguyFlame
+ttc part flame_seg3_dl_0301B458 1 5 bhvFlyguyFlame
+ttc part heart_seg8_dl_0800DFE0 2 5 bhvRecoveryHeart
+ttc part heave_ho_seg5_dl_05011EC0 1 1 bhvHeaveHo
+ttc part heave_ho_seg5_dl_05012148 1 1 bhvHeaveHo
+ttc part heave_ho_seg5_dl_050123A8 1 1 bhvHeaveHo
+ttc part heave_ho_seg5_dl_050125F8 1 1 bhvHeaveHo
+ttc part heave_ho_seg5_dl_050126E8 3 4 bhvHeaveHo
+ttc part heave_ho_seg5_dl_050127F8 1 4 bhvHeaveHo
+ttc part heave_ho_seg5_dl_05014560 1 1 bhvHeaveHo
+ttc part heave_ho_seg5_dl_05014D80 1 1 bhvHeaveHo
+ttc part mist_seg3_dl_03000880 20 5 bhvWhitePuff1 bhvWhitePuffExplosion
+ttc part mushroom_1up_seg3_dl_0302A660 1 4 bhvHidden1up
+ttc part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ttc part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ttc part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+ttc part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+ttc part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+ttc part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+ttc part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+ttc part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+ttc part thwomp_seg5_dl_0500B750 1 1 bhvThwomp2
+ttc part transparent_star_seg3_dl_0302C620 8 5 bhvRedCoinStarMarker bhvStar
+ttc part ttc_seg7_dl_0700ECB8 4 1 bhvTTCRotatingSolid
+ttc part ttc_seg7_dl_0700EFE0 2 1 bhvTTCRotatingSolid
+ttc part ttc_seg7_dl_0700F760 2 1 bhvTTCPendulum
+ttc part ttc_seg7_dl_0700FBB8 2 1 bhvTTCTreadmill
+ttc part ttc_seg7_dl_0700FFE8 5 1 bhvTTCTreadmill
+ttc part ttc_seg7_dl_070102B8 7 1 bhvTTCMovingBar
+ttc part ttc_seg7_dl_07010868 5 1 bhvTTCCog
+ttc part ttc_seg7_dl_07010D38 1 1 bhvTTCCog
+ttc part ttc_seg7_dl_07011040 1 1 bhvTTCPitBlock
+ttc part ttc_seg7_dl_070116A8 2 1 bhvTTCElevator
+ttc part ttc_seg7_dl_07011B38 1 1 bhvTTC2DRotator
+ttc part ttc_seg7_dl_07012028 9 1 bhvTTCSpinner
+ttc part ttc_seg7_dl_07012148 3 4 bhvTTC2DRotator
+ttc part ttc_seg7_dl_07012278 3 4 bhvTTC2DRotator
+ttc solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+ttc solid exclamation_box_outline_seg8_collision_08025F78 2.00 7
+ttc solid thwomp_seg5_collision_0500B92C 1.40 1
+ttc solid ttc_seg7_collision_07014F70 1.00 4
+ttc solid ttc_seg7_collision_07015008 1.00 2
+ttc solid ttc_seg7_collision_070152B4 1.00 1
+ttc solid ttc_seg7_collision_070153E0 1.00 4
+ttc solid ttc_seg7_collision_07015584 1.00 6
+ttc solid ttc_seg7_collision_07015650 1.00 2
+ttc solid ttc_seg7_collision_07015754 1.00 1
+ttc solid ttc_seg7_collision_clock_main_rotation 1.00 1
+ttc solid ttc_seg7_collision_clock_pendulum 1.00 4
+ttc solid ttc_seg7_collision_clock_platform 1.00 2
+ttc solid ttc_seg7_collision_rotating_clock_platform2 1.00 9
+ttc solid ttc_seg7_collision_sliding_surface 1.00 10
+ttm part blue_fish_seg3_dl_0301BFB8 5 1 bhvFish
+ttm part blue_fish_seg3_dl_0301C150 5 1 bhvFish
+ttm part bobomb_seg8_dl_08022B58 5 4 bhvBobomb bhvBobombBuddyOpensCannon
+ttm part bobomb_seg8_dl_08022B88 3 4 bhvBobomb bhvBobombBuddyOpensCannon
+ttm part bobomb_seg8_dl_08022D08 8 4 bhvBobomb bhvBowlingBall
+ttm part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+ttm part bobomb_seg8_dl_08023270 5 1 bhvBobomb bhvBobombBuddyOpensCannon
+ttm part bobomb_seg8_dl_08023378 5 1 bhvBobomb bhvBobombBuddyOpensCannon
+ttm part bobomb_seg8_dl_08023480 5 1 bhvBobomb bhvBobombBuddyOpensCannon
+ttm part breakable_box_seg8_dl_08012D20 1 1 bhvJumpingBox
+ttm part breakable_box_seg8_dl_08012D48 2 1 bhvHiddenObject
+ttm part butterfly_seg3_dl_03005408 3 4 bhvTripletButterfly
+ttm part butterfly_seg3_dl_030054A0 3 4 bhvTripletButterfly
+ttm part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+ttm part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+ttm part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+ttm part chuckya_seg8_dl_0800A068 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A1D0 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A338 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A428 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A510 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A5F8 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A758 1 4 bhvChuckya
+ttm part chuckya_seg8_dl_0800A8D0 1 1 bhvChuckya
+ttm part chuckya_seg8_dl_0800A998 1 1 bhvChuckya
+ttm part chuckya_seg8_dl_0800ABE8 1 1 bhvChuckya
+ttm part coin_seg3_dl_03007800 8 4 bhvMovingYellowCoin bhvYellowCoin
+ttm part coin_seg3_dl_03007828 8 4 bhvMovingYellowCoin bhvYellowCoin
+ttm part coin_seg3_dl_03007850 8 4 bhvMovingYellowCoin bhvYellowCoin
+ttm part coin_seg3_dl_03007878 8 4 bhvMovingYellowCoin bhvYellowCoin
+ttm part coin_seg3_dl_03007940 8 4 bhvRedCoin
+ttm part coin_seg3_dl_03007968 8 4 bhvRedCoin
+ttm part coin_seg3_dl_03007990 8 4 bhvRedCoin
+ttm part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+ttm part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+ttm part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+ttm part explosion_seg3_dl_03004298 2 5 bhvExplosion
+ttm part explosion_seg3_dl_030042B0 2 5 bhvExplosion
+ttm part explosion_seg3_dl_030042C8 2 5 bhvExplosion
+ttm part explosion_seg3_dl_030042E0 2 5 bhvExplosion
+ttm part explosion_seg3_dl_030042F8 2 5 bhvExplosion
+ttm part explosion_seg3_dl_03004310 2 5 bhvExplosion
+ttm part explosion_seg3_dl_03004328 2 5 bhvExplosion
+ttm part flame_seg3_dl_0301B3B0 2 5 bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B3C8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B3E0 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B3F8 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B410 1 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B428 1 5 bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B440 1 5 bhvSmallPiranhaFlame
+ttm part flame_seg3_dl_0301B458 1 5 bhvSmallPiranhaFlame
+ttm part flyguy_seg8_dl_08010840 1 1 bhvFlyGuy
+ttm part flyguy_seg8_dl_08010968 1 1 bhvFlyGuy
+ttm part flyguy_seg8_dl_08010B80 1 5 bhvFlyGuy
+ttm part flyguy_seg8_dl_08011710 1 1 bhvFlyGuy
+ttm part fwoosh_seg5_dl_05016040 1 5 bhvCloudPart
+ttm part goomba_seg8_dl_0801B5C8 6 1 bhvGoomba
+ttm part goomba_seg8_dl_0801B5F0 3 1 bhvGoomba
+ttm part goomba_seg8_dl_0801B690 6 4 bhvGoomba
+ttm part goomba_seg8_dl_0801CE20 6 1 bhvGoomba
+ttm part goomba_seg8_dl_0801CF78 6 1 bhvGoomba
+ttm part goomba_seg8_dl_0801D760 6 1 bhvGoomba
+ttm part mist_seg3_dl_03000880 60 5 bhvCloudPart bhvWhitePuff1 bhvWhitePuffExplosion
+ttm part monty_mole_hole_seg5_dl_05000840 9 6 bhvMontyMoleHole
+ttm part monty_mole_seg5_dl_050032A0 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05003518 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05003820 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_050039D0 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05003C48 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05003F50 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_050044B0 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05004C00 2 1 bhvMontyMole
+ttm part monty_mole_seg5_dl_05004D30 2 4 bhvMontyMole
+ttm part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+ttm part pebble_seg3_dl_0301CB00 2 4 bhvMontyMoleRock bhvWhitePuffExplosion
+ttm part purple_switch_seg8_dl_0800C718 1 1 bhvFloorSwitchHiddenObjects
+ttm part sand_seg3_dl_0302BCD0 12 4 bhvWhitePuffExplosion
+ttm part smoke_seg4_dl_04021718 4 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_04021730 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_04021748 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_04021760 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_04021778 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_04021790 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part smoke_seg4_dl_040217A8 2 5 bhvBobombBullyDeathSmoke bhvBobombFuseSmoke bhvWhitePuff2
+ttm part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+ttm part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+ttm part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+ttm part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+ttm part star_seg3_dl_0302B870 2 1 bhvStarSpawnCoordinates bhvUkikiCageStar
+ttm part star_seg3_dl_0302BA18 2 4 bhvStarSpawnCoordinates bhvUkikiCageStar
+ttm part transparent_star_seg3_dl_0302C620 5 5 bhvRedCoinStarMarker bhvStar
+ttm part ttm_seg7_dl_07012270 1 1 bhvTtmRollingLog
+ttm part ttm_seg7_dl_07013430 1 1 bhvUkikiCage
+ttm part ttm_seg7_dl_07013608 1 4 bhvUkikiCage
+ttm part ukiki_seg5_dl_0500B2E8 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500B820 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500B988 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500BB28 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500BC78 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500BE38 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500BFF8 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500C1B8 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500C368 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500C528 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500C6E8 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500C898 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500CA48 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500CF68 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500CFF0 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500D078 2 1 bhvUkiki
+ttm part ukiki_seg5_dl_0500D108 2 1 bhvUkiki
+ttm part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+ttm part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+ttm solid breakable_box_seg8_collision_08012D70 1.00 2
+ttm solid cannon_lid_seg8_collision_08004950 1.00 1
+ttm solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+ttm solid purple_switch_seg8_collision_0800C7A8 1.50 1
+ttm solid ttm_seg7_collision_pitoune_2 1.00 1
+ttm solid ttm_seg7_collision_ukiki_cage 1.00 1
+ttm solid wooden_signpost_seg3_collision_0302DD80 1.00 1
+ttm2 part coin_seg3_dl_03007800 17 4 bhvYellowCoin
+ttm2 part coin_seg3_dl_03007828 5 4 bhvYellowCoin
+ttm2 part coin_seg3_dl_03007850 5 4 bhvYellowCoin
+ttm2 part coin_seg3_dl_03007878 5 4 bhvYellowCoin
+ttm2 part coin_seg3_dl_030078A0 3 4 bhvMovingBlueCoin
+ttm2 part coin_seg3_dl_030078C8 3 4 bhvMovingBlueCoin
+ttm2 part coin_seg3_dl_030078F0 3 4 bhvMovingBlueCoin
+ttm2 part coin_seg3_dl_03007918 3 4 bhvMovingBlueCoin
+ttm2 part mist_seg3_dl_03000880 1 5 bhvWhitePuff1
+ttm2 part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up bhv1upSliding bhvHidden1up
+ttm2 part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+ttm2 part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+ttm2 part sparkles_seg4_dl_0402A528 3 4 bhvCoinSparkles
+ttm2 part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+ttm2 part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+ttm2 part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+ttm2 part ttm_seg7_dl_0702BB60 1 1 bhvExitPodiumWarp
+ttm2 solid ttm_seg7_collision_podium_warp 1.00 1
+vcutm part amp_seg8_dl_08002BA0 4 4 bhvCirclingAmp
+vcutm part amp_seg8_dl_08002C88 1 4 bhvCirclingAmp
+vcutm part amp_seg8_dl_08002D70 1 4 bhvCirclingAmp
+vcutm part amp_seg8_dl_08002E58 1 4 bhvCirclingAmp
+vcutm part bobomb_seg8_dl_08022D08 7 4 bhvFireSpitter
+vcutm part burn_smoke_seg4_dl_04022070 1 5 bhvBlackSmokeMario
+vcutm part cap_switch_base_seg5_dl_05003120 1 1 bhvCapSwitchBase
+vcutm part cap_switch_exclamation_seg5_dl_05002E00 1 6 bhvCapSwitch
+vcutm part capswitch_seg5_dl_05003390 1 1 bhvCapSwitch
+vcutm part checkerboard_platform_seg8_dl_0800D680 8 1 bhvCheckerboardPlatformSub
+vcutm part coin_seg3_dl_03007800 7 4 bhvYellowCoin
+vcutm part coin_seg3_dl_03007828 6 4 bhvYellowCoin
+vcutm part coin_seg3_dl_03007850 6 4 bhvYellowCoin
+vcutm part coin_seg3_dl_03007878 6 4 bhvYellowCoin
+vcutm part coin_seg3_dl_03007940 8 4 bhvRedCoin
+vcutm part coin_seg3_dl_03007968 8 4 bhvRedCoin
+vcutm part coin_seg3_dl_03007990 8 4 bhvRedCoin
+vcutm part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+vcutm part dirt_seg3_dl_0302C2D8 20 1 bhvBreakBoxTriangle
+vcutm part dirt_seg3_dl_0302C2F8 20 1 bhvBreakBoxTriangle
+vcutm part exclamation_box_outline_seg8_dl_08024FC8 2 5 bhvExclamationBox
+vcutm part exclamation_box_outline_seg8_dl_080259F8 2 4 bhvExclamationBox
+vcutm part exclamation_box_outline_seg8_dl_08025F08 2 4 bhvRotatingExclamationMark
+vcutm part exclamation_box_seg8_dl_080193D8 1 1 bhvExclamationBox
+vcutm part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+vcutm part flame_seg3_dl_0301B3B0 7 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B3C8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B3E0 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B3F8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B410 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B428 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B440 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part flame_seg3_dl_0301B458 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+vcutm part mario_cap_seg3_dl_03022F48 1 5 bhvVanishCap
+vcutm part mist_seg3_dl_03000880 60 5 bhvWhitePuffExplosion
+vcutm part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+vcutm part sparkles_seg4_dl_0402A528 4 4 bhvCoinSparkles
+vcutm part sparkles_seg4_dl_0402A540 2 4 bhvCoinSparkles
+vcutm part sparkles_seg4_dl_0402A558 2 4 bhvCoinSparkles
+vcutm part sparkles_seg4_dl_0402A570 2 4 bhvCoinSparkles
+vcutm part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+vcutm part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+vcutm part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+vcutm part vcutm_seg7_dl_070096E0 2 1 bhvSeesawPlatform
+vcutm solid capswitch_collision_050033D0 0.50 1
+vcutm solid capswitch_collision_05003448 0.50 1
+vcutm solid checkerboard_platform_seg8_collision_0800D710 1.20 8
+vcutm solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+vcutm solid vcutm_seg7_collision_0700AC44 1.00 1
+wdw part amp_seg8_dl_08002BA0 20 4 bhvCirclingAmp
+wdw part amp_seg8_dl_08002C88 5 4 bhvCirclingAmp
+wdw part amp_seg8_dl_08002D70 5 4 bhvCirclingAmp
+wdw part amp_seg8_dl_08002E58 5 4 bhvCirclingAmp
+wdw part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+wdw part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+wdw part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+wdw part bobomb_seg8_dl_08022D08 8 4 bhvCirclingAmp bhvExclamationBox bhvFireSpitter bhvHiddenBlueCoin
+wdw part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+wdw part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+wdw part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+wdw part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+wdw part breakable_box_seg8_dl_08012D48 11 1 bhvBreakableBox bhvCirclingAmp bhvFireSpitter bhvHeaveHo bhvHiddenObject bhvPushableMetalBox
+wdw part burn_smoke_seg4_dl_04022070 2 5 bhvBlackSmokeMario
+wdw part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+wdw part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+wdw part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+wdw part chuckya_seg8_dl_0800A068 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A1D0 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A338 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A428 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A510 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A5F8 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A758 1 4 bhvChuckya
+wdw part chuckya_seg8_dl_0800A8D0 1 1 bhvChuckya
+wdw part chuckya_seg8_dl_0800A998 1 1 bhvChuckya
+wdw part chuckya_seg8_dl_0800ABE8 1 1 bhvChuckya
+wdw part coin_seg3_dl_03007800 18 4 bhvYellowCoin
+wdw part coin_seg3_dl_03007828 18 4 bhvYellowCoin
+wdw part coin_seg3_dl_03007850 18 4 bhvYellowCoin
+wdw part coin_seg3_dl_03007878 18 4 bhvBreakableBox bhvCirclingAmp bhvHiddenObject bhvYellowCoin
+wdw part coin_seg3_dl_03007940 8 4 bhvRedCoin
+wdw part coin_seg3_dl_03007968 8 4 bhvRedCoin
+wdw part coin_seg3_dl_03007990 8 4 bhvRedCoin
+wdw part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+wdw part dirt_seg3_dl_0302C420 60 1 bhvBreakBoxTriangle
+wdw part dirt_seg3_dl_0302C458 18 1 bhvPunchTinyTriangle
+wdw part exclamation_box_outline_seg8_dl_08024FA8 1 5 bhvExclamationBox bhvFireSpitter
+wdw part exclamation_box_outline_seg8_dl_08024FC8 2 5 bhvExclamationBox bhvFireSpitter bhvHiddenObject
+wdw part exclamation_box_outline_seg8_dl_080259F8 3 4 bhvExclamationBox bhvFireSpitter bhvHiddenObject
+wdw part exclamation_box_outline_seg8_dl_08025F08 3 4 bhvBreakableBox bhvFireSpitter bhvRotatingExclamationMark
+wdw part exclamation_box_seg8_dl_08019378 1 1 bhvBreakableBox bhvExclamationBox
+wdw part exclamation_box_seg8_dl_080193D8 2 1 bhvChuckya bhvCirclingAmp bhvExclamationBox
+wdw part exclamation_box_seg8_dl_08019438 7 1 bhvExclamationBox
+wdw part flame_seg3_dl_0301B3B0 8 5 bhvFireParticleSpawner bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B3C8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B3E0 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B3F8 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B410 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B428 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B440 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part flame_seg3_dl_0301B458 4 5 bhvFlyguyFlame bhvSmallPiranhaFlame
+wdw part heave_ho_seg5_dl_05011EC0 3 1 bhvHeaveHo
+wdw part heave_ho_seg5_dl_05012148 3 1 bhvHeaveHo
+wdw part heave_ho_seg5_dl_050123A8 3 1 bhvHeaveHo
+wdw part heave_ho_seg5_dl_050125F8 3 1 bhvHeaveHo
+wdw part heave_ho_seg5_dl_050126E8 9 4 bhvHeaveHo
+wdw part heave_ho_seg5_dl_050127F8 3 4 bhvHeaveHo
+wdw part heave_ho_seg5_dl_05014560 3 1 bhvHeaveHo
+wdw part heave_ho_seg5_dl_05014D80 3 1 bhvHeaveHo
+wdw part metal_box_dl 3 1 bhvPushableMetalBox
+wdw part mist_seg3_dl_03000880 40 5 bhvWhitePuff1 bhvWhitePuffExplosion
+wdw part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+wdw part purple_switch_seg8_dl_0800C718 2 1 bhvFloorSwitchHiddenObjects bhvPushableMetalBox
+wdw part skeeter_seg6_dl_06000A08 2 4 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06000AF0 2 4 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06000BD8 4 4 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06000CA8 2 4 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06000D78 2 4 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06000EC0 8 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06004040 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06004070 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_060040F0 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06004120 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_060041A0 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_060041D0 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06004618 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06004648 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part skeeter_seg6_dl_06005328 2 1 bhvBreakableBox bhvFireSpitter bhvSkeeter
+wdw part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+wdw part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+wdw part sparkles_seg4_dl_0402A528 10 4 bhvCoinSparkles
+wdw part sparkles_seg4_dl_0402A540 6 4 bhvCoinSparkles
+wdw part sparkles_seg4_dl_0402A558 6 4 bhvCoinSparkles
+wdw part sparkles_seg4_dl_0402A570 6 4 bhvCoinSparkles
+wdw part star_seg3_dl_0302B870 2 1 bhvBreakableBox bhvFireSpitter bhvHiddenBlueCoin bhvHiddenObject bhvStarSpawnCoordinates
+wdw part star_seg3_dl_0302BA18 2 4 bhvBreakableBox bhvFireSpitter bhvHiddenBlueCoin bhvHiddenObject bhvStarSpawnCoordinates
+wdw part stomp_smoke_seg4_dl_040251F8 7 5 bhvWaterDropletSplash
+wdw part stomp_smoke_seg4_dl_04025210 4 5 bhvWaterDropletSplash
+wdw part stomp_smoke_seg4_dl_04025228 4 5 bhvWaterDropletSplash
+wdw part stomp_smoke_seg4_dl_04025240 4 5 bhvWaterDropletSplash
+wdw part stomp_smoke_seg4_dl_04025258 4 5 bhvWaterDropletSplash
+wdw part stomp_smoke_seg4_dl_04025270 4 5 bhvWaterDropletSplash
+wdw part transparent_star_seg3_dl_0302C620 3 5 bhvBreakableBox bhvHiddenObject bhvRedCoinStarMarker bhvStar
+wdw part tree_seg3_dl_0302FEE8 2 4 bhvHeaveHo bhvHiddenBlueCoin bhvTree
+wdw part water_wave_seg4_dl_040273F0 16 5 bhvBlueCoinSwitch bhvBobombBuddyOpensCannon bhvCoinFormation bhvHiddenBlueCoin bhvMessagePanel bhvObjectWaterWave bhvSkeeterWave
+wdw part water_wave_seg4_dl_04027408 3 5 bhvObjectWaterWave
+wdw part water_wave_seg4_dl_04027420 3 5 bhvObjectWaterWave
+wdw part water_wave_seg4_dl_04027438 1 5 bhvObjectWaterWave
+wdw part wdw_seg7_dl_07012B90 4 1 bhvWdwSquareFloatingPlatform
+wdw part wdw_seg7_dl_07012E88 5 1 bhvArrowLift
+wdw part wdw_seg7_dl_070131B8 5 5 bhvCannonClosed bhvHiddenBlueCoin bhvPushableMetalBox bhvWaterLevelDiamond
+wdw part wdw_seg7_dl_07013490 5 1 bhvHiddenObject
+wdw part wdw_seg7_dl_07013B70 2 1 bhvWdwExpressElevator bhvWdwExpressElevatorPlatform
+wdw part wdw_seg7_dl_07013E40 2 1 bhvWdwRectangularFloatingPlatform
+wdw part wdw_seg7_dl_070140E0 1 1 bhvRotatingPlatform
+wdw part white_particle_small_dl 18 4 bhvObjectBubble bhvWaterDroplet
+wdw part wooden_signpost_seg3_dl_0302DA48 2 1 bhvMessagePanel
+wdw part wooden_signpost_seg3_dl_0302DD08 2 1 bhvMessagePanel
+wdw solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+wdw solid breakable_box_seg8_collision_08012D70 1.00 7
+wdw solid breakable_box_seg8_collision_08012D70 1.50 7
+wdw solid cannon_lid_seg8_collision_08004950 1.00 1
+wdw solid exclamation_box_outline_seg8_collision_08025F78 2.00 4
+wdw solid metal_box_seg8_collision_08024C28 1.00 2
+wdw solid purple_switch_seg8_collision_0800C7A8 1.50 1
+wdw solid wdw_seg7_collision_07018528 1.00 5
+wdw solid wdw_seg7_collision_070186B4 1.50 1
+wdw solid wdw_seg7_collision_arrow_lift 1.00 5
+wdw solid wdw_seg7_collision_express_elevator_platform 1.00 2
+wdw solid wdw_seg7_collision_rect_floating_platform 1.00 2
+wdw solid wdw_seg7_collision_square_floating_platform 1.00 3
+wdw solid wooden_signpost_seg3_collision_0302DD80 1.00 2
+wf part blue_coin_switch_seg8_dl_08000E08 1 1 bhvBlueCoinSwitch
+wf part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+wf part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+wf part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+wf part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+wf part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+wf part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+wf part breakable_box_seg8_dl_08012D48 2 1 bhvBreakableBoxSmall
+wf part bubble_seg4_dl_0401DD60 16 4 bhvPiranhaPlantBubble bhvPiranhaPlantWakingBubbles
+wf part bubble_seg4_dl_0401DDE0 20 4 bhvPurpleParticle
+wf part bullet_bill_seg5_dl_0500E8A8 1 1 bhvBulletBill
+wf part butterfly_seg3_dl_03005408 12 4 bhvButterfly bhvTripletButterfly
+wf part butterfly_seg3_dl_030054A0 12 4 bhvButterfly bhvTripletButterfly
+wf part cannon_barrel_seg8_dl_08006660 1 1 bhvCannonBarrel
+wf part cannon_base_seg8_dl_080057F8 1 1 bhvCannon
+wf part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+wf part checkerboard_platform_seg8_dl_0800D680 2 1 bhvCheckerboardPlatformSub
+wf part coin_seg3_dl_03007800 22 4 bhvYellowCoin
+wf part coin_seg3_dl_03007828 22 4 bhvYellowCoin
+wf part coin_seg3_dl_03007850 22 4 bhvYellowCoin
+wf part coin_seg3_dl_03007878 22 4 bhvYellowCoin
+wf part coin_seg3_dl_03007940 8 4 bhvRedCoin
+wf part coin_seg3_dl_03007968 8 4 bhvRedCoin
+wf part coin_seg3_dl_03007990 8 4 bhvRedCoin
+wf part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+wf part dirt_seg3_dl_0302C458 6 1 bhvPunchTinyTriangle
+wf part exclamation_box_outline_seg8_dl_08024FA8 1 5 bhvExclamationBox
+wf part exclamation_box_outline_seg8_dl_080259F8 1 4 bhvExclamationBox
+wf part exclamation_box_outline_seg8_dl_08025F08 1 4 bhvRotatingExclamationMark
+wf part exclamation_box_seg8_dl_08019378 1 1 bhvExclamationBox
+wf part hoot_seg5_dl_05001DF0 1 1 bhvHoot
+wf part hoot_seg5_dl_05002F10 1 4 bhvHoot
+wf part hoot_seg5_dl_05003038 1 4 bhvHoot
+wf part hoot_seg5_dl_05003160 1 4 bhvHoot
+wf part hoot_seg5_dl_05003288 1 4 bhvHoot
+wf part hoot_seg5_dl_050033B0 1 4 bhvHoot
+wf part hoot_seg5_dl_050034D8 1 4 bhvHoot
+wf part hoot_seg5_dl_05003600 1 4 bhvHoot
+wf part hoot_seg5_dl_05003728 1 4 bhvHoot
+wf part hoot_seg5_dl_05004928 1 1 bhvHoot
+wf part hoot_seg5_dl_05004A98 1 1 bhvHoot
+wf part hoot_seg5_dl_05004B38 1 1 bhvHoot
+wf part hoot_seg5_dl_05004CA8 1 1 bhvHoot
+wf part hoot_seg5_dl_05004D48 1 1 bhvHoot
+wf part mist_seg3_dl_03000880 20 5 bhvWhitePuff1 bhvWhitePuffExplosion
+wf part mushroom_1up_seg3_dl_0302A660 2 4 bhv1Up bhvHidden1up
+wf part piranha_plant_seg6_dl_06015480 2 4 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06015578 2 4 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06015850 2 1 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_060160B0 2 1 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06016120 2 4 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_060169E8 2 1 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06016A78 2 4 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06016C10 2 1 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06016D98 2 1 bhvPiranhaPlant
+wf part piranha_plant_seg6_dl_06016F20 2 1 bhvPiranhaPlant
+wf part smoke_seg4_dl_04021718 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_04021730 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_04021748 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_04021760 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_04021778 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_04021790 1 5 bhvWhitePuff2
+wf part smoke_seg4_dl_040217A8 1 5 bhvWhitePuff2
+wf part sparkles_seg4_dl_0402A528 12 4 bhvCoinSparkles
+wf part sparkles_seg4_dl_0402A540 6 4 bhvCoinSparkles
+wf part sparkles_seg4_dl_0402A558 6 4 bhvCoinSparkles
+wf part sparkles_seg4_dl_0402A570 6 4 bhvCoinSparkles
+wf part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+wf part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+wf part thwomp_seg5_dl_0500B750 2 1 bhvThwomp bhvThwomp2
+wf part transparent_star_seg3_dl_0302C620 6 5 bhvRedCoinStarMarker bhvStar
+wf part tree_seg3_dl_0302FEE8 1 4 bhvTree
+wf part wf_seg7_dl_070087B0 1 1 bhvTower
+wf part wf_seg7_dl_07009278 1 1 bhvBulletBillCannon
+wf part wf_seg7_dl_0700BF50 3 1 bhvRotatingPlatform
+wf part wf_seg7_dl_0700D708 2 1 bhvSmallBomp
+wf part wf_seg7_dl_0700DE20 1 1 bhvLargeBomp
+wf part wf_seg7_dl_0700E0F0 9 1 bhvTumblingBridgePlatform
+wf part wf_seg7_dl_0700E3D0 1 1 bhvWfTumblingBridge
+wf part wf_seg7_dl_0700E760 1 1 bhvWfRotatingWoodenPlatform
+wf part wf_seg7_dl_0700EB40 3 1 bhvWfSlidingPlatform
+wf part wf_seg7_dl_0700F018 8 1 bhvWfElevatorTowerPlatform bhvWfSlidingTowerPlatform bhvWfSolidTowerPlatform
+wf part wf_seg7_dl_0700F1A8 1 1 bhvWfBreakableWallRight
+wf part wf_seg7_dl_0700F340 1 1 bhvWfBreakableWallLeft
+wf part wf_seg7_dl_0700F610 1 1 bhvKickableBoard
+wf part wf_seg7_dl_0700F6C0 1 6 bhvKickableBoard
+wf part wf_seg7_dl_0700F7F8 1 1 bhvTowerDoor
+wf part whomp_seg6_dl_0601F5E0 3 1 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_0601F880 3 1 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_0601FAE8 3 1 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_0601FBC0 3 4 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_0601FCA8 3 4 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_0601FEA8 3 1 bhvSmallWhomp bhvWhompKingBoss
+wf part whomp_seg6_dl_06020038 3 1 bhvSmallWhomp bhvWhompKingBoss
+wf part wooden_signpost_seg3_dl_0302DA48 5 1 bhvMessagePanel
+wf part wooden_signpost_seg3_dl_0302DD08 5 1 bhvMessagePanel
+wf part yellow_sphere_seg5_dl_050008C8 1 4 bhvYellowBall
+wf solid blue_coin_switch_seg8_collision_08000E98 3.00 1
+wf solid cannon_lid_seg8_collision_08004950 1.00 1
+wf solid checkerboard_platform_seg8_collision_0800D710 0.70 2
+wf solid exclamation_box_outline_seg8_collision_08025F78 2.00 1
+wf solid thwomp_seg5_collision_0500B7D0 1.40 1
+wf solid thwomp_seg5_collision_0500B92C 1.40 1
+wf solid wf_seg7_collision_breakable_wall 1.00 1
+wf solid wf_seg7_collision_breakable_wall_2 1.00 1
+wf solid wf_seg7_collision_bullet_bill_cannon 1.00 1
+wf solid wf_seg7_collision_clocklike_rotation 1.00 1
+wf solid wf_seg7_collision_kickable_board 1.00 1
+wf solid wf_seg7_collision_large_bomp 1.00 1
+wf solid wf_seg7_collision_platform 1.00 8
+wf solid wf_seg7_collision_rotating_platform 1.00 3
+wf solid wf_seg7_collision_sliding_brick_platform 1.00 3
+wf solid wf_seg7_collision_small_bomp 1.00 2
+wf solid wf_seg7_collision_tower 1.00 1
+wf solid wf_seg7_collision_tower_door 1.00 1
+wf solid wf_seg7_collision_tumbling_bridge 1.00 9
+wf solid whomp_seg6_collision_06020A0C 1.00 2
+wf solid whomp_seg6_collision_06020A0C 2.00 1
+wf solid wooden_signpost_seg3_collision_0302DD80 1.00 3
+wmotr part bobomb_seg8_dl_08022B58 1 4 bhvBobombBuddyOpensCannon
+wmotr part bobomb_seg8_dl_08022B88 1 4 bhvBobombBuddyOpensCannon
+wmotr part bobomb_seg8_dl_08022D78 1 4 bhvBobombBuddyOpensCannon
+wmotr part bobomb_seg8_dl_08023270 1 1 bhvBobombBuddyOpensCannon
+wmotr part bobomb_seg8_dl_08023378 1 1 bhvBobombBuddyOpensCannon
+wmotr part bobomb_seg8_dl_08023480 1 1 bhvBobombBuddyOpensCannon
+wmotr part cannon_barrel_seg8_dl_08006660 2 1 bhvCannonBarrel
+wmotr part cannon_base_seg8_dl_080057F8 2 1 bhvCannon
+wmotr part cannon_lid_seg8_dl_080048E0 1 1 bhvCannonClosed
+wmotr part coin_seg3_dl_03007800 8 4 bhvYellowCoin
+wmotr part coin_seg3_dl_03007828 8 4 bhvYellowCoin
+wmotr part coin_seg3_dl_03007850 8 4 bhvYellowCoin
+wmotr part coin_seg3_dl_03007878 8 4 bhvYellowCoin
+wmotr part coin_seg3_dl_03007940 8 4 bhvRedCoin
+wmotr part coin_seg3_dl_03007968 8 4 bhvRedCoin
+wmotr part coin_seg3_dl_03007990 8 4 bhvRedCoin
+wmotr part coin_seg3_dl_030079B8 8 4 bhvRedCoin
+wmotr part exclamation_box_outline_seg8_dl_08024F88 6 5 bhvExclamationBox
+wmotr part exclamation_box_outline_seg8_dl_080259F8 6 4 bhvExclamationBox
+wmotr part exclamation_box_outline_seg8_dl_08025F08 6 4 bhvRotatingExclamationMark
+wmotr part exclamation_box_seg8_dl_08019318 2 1 bhvExclamationBox
+wmotr part exclamation_box_seg8_dl_08019438 1 1 bhvExclamationBox
+wmotr part mist_seg3_dl_03000880 20 5 bhvWhitePuffExplosion
+wmotr part mushroom_1up_seg3_dl_0302A660 1 4 bhv1Up
+wmotr part sparkles_seg4_dl_0402A528 6 4 bhvCoinSparkles
+wmotr part sparkles_seg4_dl_0402A540 4 4 bhvCoinSparkles
+wmotr part sparkles_seg4_dl_0402A558 4 4 bhvCoinSparkles
+wmotr part sparkles_seg4_dl_0402A570 4 4 bhvCoinSparkles
+wmotr part star_seg3_dl_0302B870 1 1 bhvStarSpawnCoordinates
+wmotr part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
+wmotr part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
+wmotr solid cannon_lid_seg8_collision_08004950 1.00 1
+wmotr solid exclamation_box_outline_seg8_collision_08025F78 2.00 3

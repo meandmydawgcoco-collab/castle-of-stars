@@ -12,11 +12,13 @@
 #include "game/level_update.h"
 #include "game/save_file.h"
 #include "game/object_list_processor.h"
+#include "game/object_helpers.h"
 #include "game/interaction.h"
 #include "game/ingame_menu.h"
 #include "game/area.h"
 #include "game/camera.h"
 #include "game/mario.h"
+#include "game/mario_misc.h"
 #include "game/paintings.h"
 #include "engine/math_util.h"
 f32 dist_between_objects(struct Object *, struct Object *);
@@ -38,35 +40,93 @@ s32 core_all = 1, core_follow; static Follow FO; static Pad64 PA; static Piece P
 static void rdpad(OSContPad *p) { p->button |= PA.buttons | mash; if (PA.x || PA.y) { p->stick_x = PA.x; p->stick_y = PA.y; } } static void hi(void) {} static u32 rk(void) { return 0; } static void bye(void) {}
 struct ControllerAPI controller_sdl = { .init = hi, .read = rdpad, .rawkey = rk, .shutdown = bye };
 /* Dire, Dire Docks: two halves, and the tunnel between them is in both; the original swaps them under Mario and moves him by 8192. Outside of here it is one place: the second half stands 8192 further on */
-#define OX (gCurrLevelNum == LEVEL_DDD && gCurrAreaIndex == 2 ? 8192.f : 0.f)
-static void half(float x) {                                        /* the half for a place given from outside */
-    extern void change_area(s32), warp_camera(f32, f32, f32); struct MarioState *m = gMarioState; if (gCurrLevelNum != LEVEL_DDD || !m || !m->marioObj || !gCurrentArea) return; int to = gCurrAreaIndex == 1 && x > 4500 ? 2 : gCurrAreaIndex == 2 && x < 3700 ? 1 : 0; if (!to) return;
+#define OX (gCurrAreaIndex != 2 ? 0.f : gCurrLevelNum == LEVEL_DDD ? 8192.f : gCurrLevelNum == LEVEL_WDW ? 12288.f : 0.f)          /* (Wet-Dry World's town fills the same space as the level: 12288 further on, join_wdw.py) */
+/* Tall, Tall Mountain's slide: three parts the original moves him between; put where those moves say they are one (join_ttm.py) */
+static const float OFF_[3][2] = { { -10240, 1024 }, { -7168, -20480 }, { -10240, -13312 } };
+#define OFF(a) (gCurrLevelNum == LEVEL_TTM && gCurrAreaIndex > 2 && gCurrAreaIndex < 5 ? OFF_[a][gCurrAreaIndex - 3] : (a) == 0 ? OX : 0.f)
+static float FAR_[3]; static int FARIN;          /* where he is in the other game's one slide, and the part FO was told for */
+static void other_half(void);
+static void half(float x, float y, int moving) {                                        /* the half for a place given from outside */
+    extern void change_area(s32), warp_camera(f32, f32, f32); struct MarioState *m = gMarioState; if (gCurrLevelNum == LEVEL_WDW && m && m->marioObj && gCurrentArea && (gCurrAreaIndex == 1 ? x > 6500 : x < 6500)) { other_half(); return; } if (gCurrLevelNum == LEVEL_TTM && gCurrAreaIndex > 1 && m && m->marioObj && gCurrentArea) { int to = y > -517 ? 2 : y > -14360 ? 3 : 4; if (!moving && to != gCurrAreaIndex) { change_area(to); m->area = gCurrentArea; } return; }          /* (as he slides, the original itself does it where the parts meet, and who falls off dies in his own part; this is for a place given from outside) */
+    if (gCurrLevelNum != LEVEL_DDD || !m || !m->marioObj || !gCurrentArea) return; int to = gCurrAreaIndex == 1 && x > 4500 ? 2 : gCurrAreaIndex == 2 && x < 3700 ? 1 : 0; if (!to) return;
     f32 d = to == 2 ? -8192 : 8192; s16 yaw = gCurrentArea->camera ? gCurrentArea->camera->yaw : 0; m->pos[0] += d; m->marioObj->oPosX = m->pos[0]; change_area(to); m->area = gCurrentArea; warp_camera(d, 0, 0); if (gCurrentArea->camera) gCurrentArea->camera->yaw = yaw; }
+/* Wet-Dry World: both halves have the whole tunnel, and the original swaps them in its middle (x 384) without moving him. Seen from outside he is carried over: core_hop says how far, once */
+static float hop;
+static void other_half(void) { extern void change_area(s32), warp_camera(f32, f32, f32); s16 yaw = gCurrentArea->camera ? gCurrentArea->camera->yaw : 0; change_area(gCurrAreaIndex == 1 ? 2 : 1); gMarioState->area = gCurrentArea; warp_camera(0, 0, 0); if (gCurrentArea->camera) gCurrentArea->camera->yaw = yaw; }
+static void tunnel(int was) {          /* (was: the half before this tick; the original's own swap goes by the floor under him and is only 64 wide: a roll would go over it) */
+    struct MarioState *m = gMarioState; if (gCurrLevelNum != LEVEL_WDW || !m || !m->marioObj || !gCurrentArea || gCurrAreaIndex > 2) return;
+    if (gCurrAreaIndex == was && m->pos[1] < -400 && m->pos[2] > -3900 && m->pos[2] < -2750 && fabsf(m->pos[0] - 384) < 1500 && (was == 1 ? m->pos[0] < 384 : m->pos[0] >= 384)) other_half();
+    if (gCurrAreaIndex != was) hop = gCurrAreaIndex == 2 ? 12288 : -12288; }
+CORE float core_hop(void) { float h = hop; hop = 0; return h; }
+/* the endless stairs before the last Bowser: who has less than 70 stars is put back down by the floor he steps on, without seeing it. The original only moves its own Mario: the other game's (and the picture) has to go along */
+static float stair[3]; static int stairs;
+static void endless(void) {
+    struct MarioState *m = gMarioState; struct Surface *f = NULL; if (gCurrLevelNum != LEVEL_CASTLE || gCurrAreaIndex != 2 || !m || !m->marioObj || !gCurrentArea || !gCurrentArea->instantWarps || save_file_get_total_star_count(gCurrSaveFileNum - 1, COURSE_MIN - 1, COURSE_MAX - 1) >= 70) return;
+    if (core_follow) find_floor(FO.x, FO.y + 80, FO.z, &f); else f = m->floor; if (!f || f->type != SURFACE_INSTANT_WARP_1B) return;
+    struct InstantWarp *w = &gCurrentArea->instantWarps[0]; if (!w->id) return; for (int i = 0; i < 3; i++) stair[i] = w->displacement[i]; stairs = 1; }
+CORE int core_stairs(float *d) { int r = stairs; stairs = 0; if (r) for (int i = 0; i < 3; i++) d[i] = stair[i]; return r; }
+CORE void core_entry(float y) { extern float gPaintingMarioYEntry; gPaintingMarioYEntry = y; }          /* how high he jumped into the painting: Wet-Dry World's water stands by it */
 static int index_(const void *d) { static struct { const void *p; int i; } h[8192]; unsigned k = (unsigned)((uintptr_t)d >> 3) & 8191; static int in; if (!in) { in = 1; for (int i = 0; i < NPIECES; i++) { unsigned j = (unsigned)((uintptr_t)DLS[i].p >> 3) & 8191; while (h[j].p) j = (j + 1) & 8191; h[j].p = DLS[i].p; h[j].i = i; } } for (; h[k].p; k = (k + 1) & 8191) if (h[k].p == d) return h[k].i; return -1; }
 void core_piece(void *o, void *dl, Mat4 m, Mat4 *cam, s16 layer) {
     int ob = (struct Object *)o - gObjectPool, d = index_(dl); if (d < 0 || np == 6000 || ob < 0 || ob >= OBJECT_POOL_CAPACITY) return;
     Piece *q = &P[np]; q->dl = d; q->layer = layer; q->obj = ob; q->nth = 0; for (int i = np - 1; i >= 0 && P[i].obj == ob; i--) if (P[i].dl == d) q->nth++;
     float (*c)[4] = *cam, s = sqrtf(m[0][0]*m[0][0] + m[0][1]*m[0][1] + m[0][2]*m[0][2]); q->flat = fabsf(m[0][0] - s) < .002f * s && fabsf(m[1][1] - s) < .002f * s && s > 0 && !m[0][1] && !m[0][2] && !m[1][0] && !m[1][2] && !m[2][0] && !m[2][1];          /* (exact noughts: a thing that only happens to stand square to the camera is not a sprite: the left flap of the hatch to Bowser) */
-    for (int r = 0; r < 4; r++) for (int a = 0; a < 3; a++) { float v = 0; for (int k = 0; k < 3; k++) v += (m[r][k] - (r == 3 ? c[3][k] : 0)) * c[a][k]; q->m[r * 3 + a] = v; } q->m[9] += OX;     /* out of the camera's eyes, into the world */
+    for (int r = 0; r < 4; r++) for (int a = 0; a < 3; a++) { float v = 0; for (int k = 0; k < 3; k++) v += (m[r][k] - (r == 3 ? c[3][k] : 0)) * c[a][k]; q->m[r * 3 + a] = v; } for (int a = 0; a < 3; a++) q->m[9 + a] += OFF(a);     /* out of the camera's eyes, into the world */
     np++; }
 static Solid SO[64]; static int ns; static u32 sframe; static const char *shape(const void *d) { static const void *lp[64]; static const char *ln[64]; unsigned k = (unsigned)((uintptr_t)d >> 4) & 63; if (lp[k] == d) return ln[k]; for (unsigned i = 0; i < sizeof COLS / sizeof *COLS; i++) if (COLS[i].p == d) { lp[k] = d; return ln[k] = COLS[i].n; } return 0; }
 void core_solid_now(struct Object *o, void *data) {
     if (!data || !gMarioObject || dist_between_objects(o, gMarioObject) > (gCurrLevelNum == LEVEL_DDD ? 12000 : 3000)) return;          /* (Bowser's submarine is measured from the middle of the hall) */ const char *n = shape(data); if (!n) return; int i = 0; while (i < ns && SO[i].obj != o - gObjectPool) i++; if (i == 64) return; if (i == ns) ns++; Solid *q = &SO[i]; q->obj = o - gObjectPool; q->shape = n; Mat4 m; Vec3f p = { o->oPosX, o->oPosY, o->oPosZ }; Vec3s a = { o->oFaceAnglePitch, o->oFaceAngleYaw, o->oFaceAngleRoll }; mtxf_rotate_zxy_and_translate(m, p, a);
-    for (int r = 0; r < 4; r++) for (int c = 0; c < 3; c++) q->m[r * 3 + c] = m[r][c] * (r < 3 ? o->header.gfx.scale[r] : 1); q->m[9] += OX; }
+    for (int r = 0; r < 4; r++) for (int c = 0; c < 3; c++) q->m[r * 3 + c] = m[r][c] * (r < 3 ? o->header.gfx.scale[r] : 1); for (int a = 0; a < 3; a++) q->m[9 + a] += OFF(a); }
 CORE int core_solids(const Solid **o) { *o = SO; return ns; }
 static int special(u32 a) { return (a & ACT_GROUP_MASK) == ACT_GROUP_CUTSCENE || a == ACT_RIDING_HOOT || a == ACT_IN_CANNON || a == ACT_SHOT_FROM_CANNON || a == ACT_TORNADO_TWIRLING || a == ACT_CAUGHT_IN_WHIRLPOOL; }
+/* lifting, carrying, throwing, being lifted: also Mario 64's own, by the pad, whoever moves him otherwise; or the Big Bob-omb could not be beaten with the other game's moves */
+static int carry(struct MarioState *m) { u32 a = m->action; return m->heldObj || a == ACT_PICKING_UP || a == ACT_DIVE_PICKING_UP || a == ACT_PICKING_UP_BOWSER || a == ACT_HOLDING_BOWSER || a == ACT_RELEASING_BOWSER || a == ACT_THROWING || a == ACT_HEAVY_THROW || a == ACT_PLACING_DOWN || a == ACT_AIR_THROW || a == ACT_GRABBED || a == ACT_THROWN_FORWARD || a == ACT_THROWN_BACKWARD; }
+static struct Object *lift; CORE int core_lift(void) { return core_follow && lift && !gMarioState->heldObj; }          /* (then the button is not the other game's) */
+static struct Object *liftable(struct MarioState *m) {                        /* something to lift in front of him? (only then his hand goes out: it would hit everything else) */
+    for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (!o->activeFlags || !(o->oInteractType & INTERACT_GRABBABLE) || o->oIntangibleTimer) continue; f32 dx = o->oPosX - m->pos[0], dz = o->oPosZ - m->pos[2], dy = o->oPosY - m->pos[1]; if (o->oInteractionSubtype & INT_SUBTYPE_NOT_GRABBABLE || dx * dx + dz * dz > (o->hitboxRadius + 90) * (o->hitboxRadius + 90) || dy > 200 || dy < -200) continue; if (o->oInteractionSubtype & INT_SUBTYPE_GRABS_MARIO) { s16 b = atan2s(-dz, -dx) - o->oMoveAngleYaw; if (b > -0x2AAA && b < 0x2AAA) continue; }          /* (one that lifts Mario from the front: only from behind) */ s16 d = atan2s(dz, dx) - m->faceAngle[1]; if (d > -0x2AAA && d < 0x2AAA) return o; } return NULL; }
+/* Wind, moving sand, currents and whirlpools carry the other game's Mario too (mario_step.c, mario_actions_airborne.c, mario_actions_submerged.c): how far in this step. (The speed told is his own, without the last step's push) */
+static f32 blown[3], slid[3], updraft; CORE float core_updraft(void) { float u = core_follow && !busy ? updraft : 0; updraft = 0; return u; }          /* how fast the wind from below lifts at most (apply_vertical_wind) */
+ static int drained; CORE int core_drain(void) { int d = drained; drained = 0; return d; }
+static int wets(struct MarioState *m) { return FO.swim || FO.action & ACT_FLAG_SWIMMING || m->waterLevel - m->floorHeight > 100 && m->pos[1] < m->waterLevel - 60; }          /* (deeper than 100 he swims there, whatever the other game's Mario calls it) */
+static void blow(struct MarioState *m) {
+    f32 vx = FO.vx, vz = FO.vz; blown[0] = blown[1] = blown[2] = 0; struct Surface *f = m->floor; if (!f || gTimeStopState & TIME_STOP_ACTIVE) { slid[0] = slid[1] = slid[2] = 0; return; }
+    static const s16 SAND[] = { 12, 8, 4, 0 }, WATER[] = { 28, 12, 8, 4 }; s16 a = f->force << 8; int k = f->force >> 8 & 3, wet = wets(m), air = !wet && FO.action & ACT_FLAG_AIR; f32 push = 0;
+    if (!air || f->type != SURFACE_HORIZONTAL_WIND) slid[0] = slid[2] = 0; { f32 h = m->pos[1] + 1500; updraft = f->type == SURFACE_VERTICAL_WIND && FO.action != 0x008008A9 && h > -3000 && h < 2000 ? h >= 0 ? 10000 / (h + 200) : 50 : 0; }
+    if (wet) { if (f->type == SURFACE_FLOWING_WATER) push = WATER[k];
+        for (int i = 0; i < 2; i++) { struct Whirlpool *w = gCurrentArea->whirlpools[i]; if (!w) continue; f32 dx = w->pos[0] - m->pos[0], dy = w->pos[1] - m->pos[1], dz = w->pos[2] - m->pos[2], side = sqrtf(dx*dx + dz*dz), d = sqrtf(side*side + dy*dy), reach = w->strength >= 0 && gCurrLevelNum == LEVEL_DDD && gCurrAreaIndex == 2 ? 4000 : 2000, s = 0;
+            s16 pitch = atan2s(side, dy), yaw = atan2s(dz, dx); yaw -= (s16)(0x2000 * 1000.0f / (d + 1000.0f)); if (d < reach && (d >= 26 || w->strength < 0)) s = w->strength * (1 - d / reach); blown[0] += s * coss(pitch) * sins(yaw); blown[1] += s * sins(pitch); blown[2] += s * coss(pitch) * coss(yaw); } }
+    else if (air) {
+        if (f->type == SURFACE_HORIZONTAL_WIND) { slid[0] += 1.2f * sins(a); slid[2] += 1.2f * coss(a); f32 s = sqrtf(slid[0]*slid[0] + slid[2]*slid[2]); if (s > 48) slid[0] *= 48 / s, slid[2] *= 48 / s; blown[0] = slid[0]; blown[2] = slid[2]; } }
+    else if (f->type == SURFACE_DEEP_MOVING_QUICKSAND || f->type == SURFACE_SHALLOW_MOVING_QUICKSAND || f->type == SURFACE_MOVING_QUICKSAND || f->type == SURFACE_INSTANT_MOVING_QUICKSAND) push = m->pos[1] < m->floorHeight + 100 ? SAND[k] : 0;
+    else if (f->type == SURFACE_HORIZONTAL_WIND) { f32 v = sqrtf(vx*vx + vz*vz); push = v > 2 ? .5f * fabsf(vx * sins(a) + vz * coss(a)) : 3.2f + gGlobalTimer % 4; }
+    blown[0] += push * sins(a); blown[2] += push * coss(a);
+    if (f->type == SURFACE_HORIZONTAL_WIND || f->type == SURFACE_VERTICAL_WIND) { extern void spawn_wind_particles(s16, s16); spawn_wind_particles(f->type == SURFACE_VERTICAL_WIND, f->type == SURFACE_VERTICAL_WIND ? 0 : a); play_sound(SOUND_ENV_WIND2, m->marioObj->header.gfx.cameraToObject); } }
+CORE int core_blow(float *v) { int on = core_follow && !busy && (blown[0] || blown[1] || blown[2]); for (int i = 0; i < 3; i++) v[i] = on ? blown[i] : 0; if (!on) blown[0] = blown[1] = blown[2] = 0; return on; }
 s32 core_mario(struct MarioState *m) {                              /* the other game moves him: here he only meets things */
     struct Object *o = m->marioObj; if (!o) return 0; u32 was = m->action; f32 h;
-    if ((busy = m->action != FO.action && special(m->action))) return -1;              /* a talk, a ride, a shot, a warp of the original's: its own, by the pad */
+    if (gCurrLevelNum == LEVEL_TTM && FARIN != gCurrAreaIndex) { FO.x = FAR_[0] - OFF(0); FO.y = FAR_[1] - OFF(1); FO.z = FAR_[2] - OFF(2); FARIN = gCurrAreaIndex; }          /* (the original has just moved him to the slide's next part) */
+    static int fist; if (fist && m->action != ACT_PUNCHING && m->action != ACT_MOVE_PUNCHING && m->action != ACT_JUMP_KICK) fist = 0;
+    if ((busy = fist || m->action != FO.action && special(m->action) || carry(m) || m->capTimer > 0 && m->flags & (MARIO_WING_CAP | MARIO_METAL_CAP | MARIO_VANISH_CAP))) return -1;              /* a talk, a ride, a shot, a warp of the original's, a cap for as long as it lasts (flying, sinking, going through bars: the other game has none of it): its own, by the pad */
     m->prevAction = m->action; m->action = FO.action; if (was != FO.action) m->actionState = m->actionTimer = 0; else m->actionTimer++, m->actionState = m->actionTimer > 1;
     vec3f_set(m->pos, FO.x, FO.y, FO.z); vec3f_set(m->vel, FO.vx, FO.vy, FO.vz); m->faceAngle[0] = m->faceAngle[2] = 0; m->faceAngle[1] = FO.yaw * (65536 / 360.f); m->forwardVel = sqrtf(FO.vx*FO.vx + FO.vz*FO.vz); m->intendedYaw = m->faceAngle[1]; m->input = 0; m->squishTimer = 0;
     m->floorHeight = h = find_floor(m->pos[0], m->pos[1] + 100, m->pos[2], &m->floor); m->ceilHeight = 20000; m->waterLevel = find_water_level(m->pos[0], m->pos[2]); if (!m->floor) return 0;
-    m->flags |= MARIO_NORMAL_CAP | MARIO_CAP_ON_HEAD; m->flags &= ~(MARIO_PUNCHING | MARIO_KICKING | MARIO_TRIPPING); if (FO.punch) { m->action = ACT_PUNCHING; m->flags |= MARIO_PUNCHING; } m->health = 0x880;
-    u32 a = m->action; s16 hc = m->hurtCounter; f32 v = m->vel[1]; f32 y = m->pos[1], x = m->pos[0], z = m->pos[2]; m->collidedObjInteractTypes = o->collidedObjInteractTypes; m->flags &= 0xFFFFFF; mario_process_interactions(m);
+    { extern void check_death_barrier(struct MarioState *), pss_begin_slide(struct MarioState *), pss_end_slide(struct MarioState *); switch (m->floor->type) { case SURFACE_DEATH_PLANE: case SURFACE_VERTICAL_WIND: check_death_barrier(m); break; case SURFACE_TIMER_START: pss_begin_slide(m); break; case SURFACE_TIMER_END: pss_end_slide(m); break; } }          /* (mario_handle_special_floors: falling out costs a life, whoever moves him; the slide's clock) */
+    blow(m);
+    if (!(gTimeStopState & TIME_STOP_ACTIVE)) {          /* (update_mario_health: gas and freezing water take a piece in 64 and 85 steps, without a blow; at the top of other water he gets his health back. His air is the other game's affair) */
+        static int part; int wet = wets(m), snow = (m->area->terrainType & TERRAIN_MASK) == TERRAIN_SNOW, was_ = part;
+        if (m->pos[1] < find_poison_gas_level(m->pos[0], m->pos[2]) - 100) part += 4; else if (wet && snow) part += 3; else if (wet && m->pos[1] >= m->waterLevel - 200) part -= 0x1A; else if (!wet) part = 0;
+        if (part == was_ && part < 0) part = 0; if (part >= 0x100) part -= 0x100, drained++; if (part <= -0x100) part += 0x100, lasthurt--; }
+    m->flags |= MARIO_NORMAL_CAP | MARIO_CAP_ON_HEAD; m->flags &= ~(MARIO_PUNCHING | MARIO_KICKING | MARIO_TRIPPING); static int hand; if (m->controller->buttonPressed & B_BUTTON) { m->input |= INPUT_B_PRESSED; hand = 6; } else if (hand) hand--;          /* (signs, talks) */
+    lift = m->action & ACT_FLAG_AIR ? NULL : liftable(m); if (hand && lift) { m->action = ACT_PUNCHING; m->actionArg = 0; m->flags |= MARIO_PUNCHING; } m->health = 0x880;
+    { static int quarter; quarter += m->healCounter; if (quarter >= 4) { lasthurt -= quarter / 4; quarter %= 4; } m->healCounter = 0; }          /* (the spinning heart, since the last step: told as less than no harm; the coins' own is counted by the other game) */
+    u32 a = m->action; s16 hc = m->hurtCounter; f32 v = m->vel[1]; f32 y = m->pos[1], x = m->pos[0], z = m->pos[2]; m->collidedObjInteractTypes = o->collidedObjInteractTypes; m->flags &= 0xFFFFFF; mario_process_interactions(m); m->healCounter = 0; if (hand && lift && m->action == ACT_PUNCHING) { if (!(m->input & INPUT_INTERACT_OBJ_GRABBABLE)) m->interactObj = lift, m->input |= INPUT_INTERACT_OBJ_GRABBABLE; if (mario_check_object_grab(m)) hand = 0; }
     if (m->hurtCounter > hc) { lasthurt += m->hurtCounter - hc; m->hurtCounter = hc; m->invincTimer = 60; }
     if (m->vel[1] != v && m->vel[1] > 20) bounced = (int)m->vel[1];
-    if (m->pos[0] != x || m->pos[2] != z) pushed = 1;
-    if (m->action != a && !special(m->action)) { m->action = a; m->actionState = 0; } else if (m->action != a) busy = 1;
+    if (m->pos[0] != x || m->pos[2] != z) { f32 dx = m->pos[0] - x, dz = m->pos[2] - z, d = sqrtf(dx*dx + dz*dz); if (d > 40) dx *= 40 / d, dz *= 40 / d; pushed = 1; blown[0] += dx; blown[2] += dz; }          /* (Toads, bomb buddies, whatever one cannot walk through: aside he goes, a step at a time) */
+    if (FO.punch & 2 && !(a & ACT_FLAG_AIR)) m->flags |= MARIO_UNKNOWN_31;          /* (the stick is held: he leans against what is before him, and a metal box he touches gives way) */
+    if (m->action != a && !special(m->action) && !carry(m)) { m->action = a; m->actionState = 0; } else if (m->action != a) busy = 1;
+    if ((FO.punch & 1) && !busy && !lift && m->action == a && !(m->collidedObjInteractTypes & (INTERACT_TEXT | INTERACT_DOOR | INTERACT_WARP_DOOR)) && m->pos[1] > m->waterLevel - 80) {          /* a blow: his own, with its three in a row, its sound and its reach, till it is over */
+        fist = busy = 1; set_mario_action(m, a & ACT_FLAG_AIR ? ACT_JUMP_KICK : m->forwardVel > 8 ? ACT_MOVE_PUNCHING : ACT_PUNCHING, 0); return -1; }
     m->marioObj->header.gfx.node.flags &= ~GRAPH_RENDER_INVISIBLE; mario_update_hitbox_and_cap_model(m); vec3f_copy(o->header.gfx.pos, m->pos); vec3s_copy(o->header.gfx.angle, m->faceAngle);
     { static int stroke, part; if (!FO.swim) stroke = part = 0; else {          /* (the original's own order: the pull, the kick, then gliding; still: its end, then floating) */
         if (FO.swim != stroke) { part = FO.swim > 1 ? 1 : 3; stroke = FO.swim; o->header.gfx.unk38.animID = -1; }
@@ -81,17 +141,23 @@ static const char *const FX[] = { "env_bubble", "env_lava_0", "env_lava_1", "env
 static void bubbles(void) {                                        /* the air of a level: bubbles of a whirlpool or a jet stream, and of lava (envfx_bubbles.c draws them past everything else) */
     int lava = gEnvFxMode == ENVFX_LAVA_BUBBLES, many = lava ? 15 : gEnvFxMode == ENVFX_WHIRLPOOL_BUBBLES || gEnvFxMode == ENVFX_JETSTREAM_BUBBLES ? gEnvFxBubbleConfig[ENVFX_STATE_PARTICLECOUNT] : 0; if (!gEnvFxBuffer) return;
     for (int i = 0; i < many && np < 6000; i++) { struct EnvFxParticle *e = gEnvFxBuffer + i; if (!e->isAlive || e->animFrame < 0 || lava && e->animFrame > 7) continue; Piece *q = &P[np++]; memset(q, 0, sizeof *q); q->dl = NPIECES + (lava ? 1 + e->animFrame : 0); q->layer = LAYER_ALPHA; q->obj = OBJECT_POOL_CAPACITY - 1; q->nth = i; q->flat = 1; q->m[0] = q->m[4] = q->m[8] = 1; q->m[9] = e->xPos + OX; q->m[10] = e->yPos; q->m[11] = e->zPos; } }
+#include "game/level_update.h"
+extern struct CreditsEntry *gCurrCreditsEntry; static int ended;          /* the game is won: from the great star to the cake Mario 64 goes from level to level by itself, and the other game follows */
+CORE int core_ending(void) { return ended ? 2 : gCurrCreditsEntry || gMarioState && gMarioState->action == ACT_JUMBO_STAR_CUTSCENE ? 1 : 0; }          /* 2: only the last picture is left */
 static void one(void) { idle = 0; np = 0; if (!(gTimeStopState & TIME_STOP_ACTIVE)) ns = 0; game_loop_one_iteration(); for (int i = 0; i < ns; i++) { struct Object *o = &gObjectPool[SO[i].obj]; if (o->oAction && (o->behavior == bhvDoor || o->behavior == bhvStarDoor || o->behavior == bhvDoorWarp)) SO[i--] = SO[--ns]; } bubbles();        /* (an open door is no wall, though all else stands still) */
-    { gSequencePlayers[0].volumeScale = 0; gSequencePlayers[1].volumeScale = gSequencePlayers[1].seqId == 1 ? 0 : 1; }          /* (his tunes come from music.h, and so does the star's fanfare; the short ones in between and all sounds from here) */
+    { gSequencePlayers[0].volumeScale = core_ending() ? 1 : 0; gSequencePlayers[1].volumeScale = gSequencePlayers[1].seqId == 1 ? 0 : 1; }          /* (his tunes come from music.h, and so does the star's fanfare; the short ones in between and all sounds from here) */
     nab = 0; if (!apart) { create_next_audio_buffer(ab, 544); create_next_audio_buffer(ab + 1088, 528); nab = 1072; } }
 CORE int core_start(const char *res) {
     static u64 pool[0x165000 / 8 / 4 * sizeof(void *) * 2]; main_pool_init(pool, pool + sizeof pool / sizeof *pool); gEffectsMemoryPool = mem_pool_init(0x4000, MEMORY_POOL_LEFT); fs_init(sys_ropaths, res, res); gCLIOpts.SkipIntro = 1; configSkipIntro = 1; audio_init(); sound_init(); thread5_game_loop(NULL);
     for (int f = 0; f < 3000; f++) { mash = f % 20 < 3 ? START_BUTTON | A_BUTTON : 0; if (gMarioState && gMarioState->marioObj && gCurrLevelNum == 16) { mash = 0; for (int i = 0; i < 40; i++) one(); return 1; } one(); }
     return 0; }
+#define HUB(l) ((l) == LEVEL_CASTLE || (l) == LEVEL_CASTLE_GROUNDS || (l) == LEVEL_CASTLE_COURTYARD)          /* the castle's own places */
 extern struct SaveBuffer gSaveBuffer; static u8 had[COURSE_COUNT]; static u32 hadf;          /* the stars and keys the player really has, told by the other game */
 static void file(const u8 *c, u32 f) { struct SaveFile *s = &gSaveBuffer.files[gCurrSaveFileNum - 1][0]; if (s->flags & SAVE_FLAG_UNLOCKED_BASEMENT_DOOR) f &= ~SAVE_FLAG_HAVE_KEY_1;          /* (a key is used up) */
-    for (int i = 0; i < COURSE_COUNT; i++) s->courseStars[i] = (s->courseStars[i] & 0x80) | c[i]; s->flags = (s->flags & 0x00FFFFCF) | f | SAVE_FLAG_FILE_EXISTS; if (gMarioState) gMarioState->numStars = gMarioState->prevNumStarsForDialog = save_file_get_total_star_count(gCurrSaveFileNum - 1, COURSE_MIN - 1, COURSE_MAX - 1); }
-CORE void core_progress(const unsigned char *stars, unsigned flags) { memcpy(had, stars, COURSE_COUNT); hadf = flags & 0x7F000030; if (gCurrSaveFileNum) file(had, hadf); }
+    for (int i = 0; i < COURSE_COUNT; i++) s->courseStars[i] = (s->courseStars[i] & 0x80) | c[i]; s->flags = (s->flags & 0x00FFFFCF) | f | SAVE_FLAG_FILE_EXISTS; if (gMarioState) gMarioState->numStars = gMarioState->prevNumStarsForDialog = save_file_get_total_star_count(gCurrSaveFileNum - 1, COURSE_MIN - 1, COURSE_MAX - 1), gHudDisplay.stars = gMarioState->numStars; }          /* (the courtyard's ghosts ask the counter on the screen) */
+CORE void core_progress(const unsigned char *stars, unsigned flags) {
+    int c = gCurrCourseNum - 1; if (c >= 0 && c < 15 && stars[c] & ~had[c] & 0x40) for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (o->activeFlags && o->behavior == bhvSpawnedStarNoLevelExit && (o->oBehParams >> 24 & 31) == 6) obj_mark_for_deletion(o); }          /* (the star for a hundred coins: he has it now, and stays in the level) */
+    memcpy(had, stars, COURSE_COUNT); hadf = flags & 0x7F000030; if (gCurrSaveFileNum) file(had, hadf); }
 static f32 born[3]; static u32 born_as; static s16 born_yaw;          /* how the original lets him in: from above, with a spin */
 static int go(int level, int area, int node) {                      /* -> 1 when Mario stands there */
     extern s16 sDelayedWarpOp, sDelayedWarpTimer; sDelayedWarpOp = sDelayedWarpTimer = 0;        /* (a way out he was already on: a lost life, a fall) */
@@ -99,13 +165,14 @@ static int go(int level, int area, int node) {                      /* -> 1 when
     int from = gCurrLevelNum == level; initiate_warp(level, area, node, from && level == LEVEL_CCM && area == 1 ? 2 : 0);          /* (2: out on the door's other side) */
     if (!from) set_play_mode(4);
     for (int f = 0; f < 1500; f++) { struct Object *o = gMarioState ? gMarioState->marioObj : 0; int in = f > (from ? 40 : 3) && o && o->activeFlags && o->behavior == bhvMario && gCurrLevelNum == level && gCurrAreaIndex == area && gCurrentArea && (gMarioState->action & 0x1FF);
-        if (in) { mash = 0; vec3f_copy(born, gMarioState->pos); born_as = gMarioState->action; born_yaw = gMarioState->faceAngle[1]; one(); one(); there = level; return 1; } mash = f % 30 < 3 ? A_BUTTON : 0; one(); }
+        if (in) { mash = 0; vec3f_copy(born, gMarioState->pos); born_as = gMarioState->action; born_yaw = gMarioState->faceAngle[1]; if (level == LEVEL_TOTWC) { born_as = ACT_FLYING; }          /* (he is on the wing before anybody looks, and may have dropped by now) */
+            one(); one(); there = level; return 1; } mash = f % 30 < 3 ? A_BUTTON : 0; one(); }
     mash = 0; return 0; }
 static int go_(int level, int area, int act);
 static int started, over;                                                   /* game over: a new start with four lives */
 CORE int core_go(int level, int area, int act) {                    /* (the level's own board opens at the first star not taken: for the way in it is told so) */
     u8 c[COURSE_COUNT]; memcpy(c, had, sizeof c); int n = gLevelToCourseNumTable[level - 1]; if (n >= 1 && n <= 15) c[n - 1] = (1 << (act - 1)) - 1; file(c, hadf); int lives = gMarioState ? gMarioState->numLives : 4; int r = go_(level, area, act); file(had, hadf); if (r && over) lives = 4, over = 0; if (r && started) gMarioState->numLives = lives; started = 1;
-    if (r && gMarioState && (level == LEVEL_CASTLE || level == LEVEL_CASTLE_GROUNDS)) { gMarioState->health = 0x880; gMarioState->hurtCounter = gMarioState->healCounter = 0; } return r; }          /* (the original heals him while he flies out of the painting, star or lost life; that flight is not seen here) */
+    if (r && gMarioState && HUB(level)) { gMarioState->health = 0x880; gMarioState->hurtCounter = gMarioState->healCounter = 0; } return r; }          /* (the original heals him while he flies out of the painting, star or lost life; that flight is not seen here) */
 static int isstar(struct Object *o);
 static int hadit(struct Object *o) {                               /* a star he has already: see-through, and all Mario 64's own (dance, way out) */
     if (!isstar(o) || o->behavior == bhvBowserKey || gCurrCourseNum <= 0 || !gCurrSaveFileNum) return 0; return save_file_get_star_flags(gCurrSaveFileNum - 1, gCurrCourseNum - 1) >> (o->oBehParams >> 24 & 31) & 1; }
@@ -113,19 +180,20 @@ static int through(int area) {                                  /* the pyramid's
     extern void change_area(s32); struct MarioState *m = gMarioState; f32 y = area == 3 ? 160 : 420, z = area == 3 ? -1560 : -880; m->pos[0] = 0; m->pos[1] = y; m->pos[2] = z; vec3f_copy(gMarioObject->header.gfx.pos, m->pos); gMarioObject->oPosX = 0; gMarioObject->oPosY = y; gMarioObject->oPosZ = z;
     born_as = 0; change_area(area); m->area = gCurrentArea; one(); one(); return gCurrAreaIndex == area; }
 static int go_(int level, int area, int act) {
-    core_follow = 0; memset(&PA, 0, sizeof PA);
-    int within = gCurrLevelNum == level && gCurrAreaIndex != area && gCurrActNum == act && gMarioState && gMarioState->health > 0xFF ? level == LEVEL_CCM ? 0x14 : (level == LEVEL_JRB || level == LEVEL_LLL || level == LEVEL_SSL) && area == 2 ? 0x0A : 0 : 0;
+    if (gCurrCreditsEntry) sound_banks_enable(2, 0x03FF); gCurrCreditsEntry = NULL; ended = 0; core_follow = 0; memset(&PA, 0, sizeof PA);
+    int within = gCurrLevelNum == level && gCurrAreaIndex != area && gCurrActNum == act && gMarioState && gMarioState->health > 0xFF ? level == LEVEL_CCM ? 0x14 : level == LEVEL_THI ? 0x0A : level == LEVEL_TTM ? (area == 2 ? 0x0A : 0x14) : level == LEVEL_SL ? (area == 2 ? 0x0A : 0x0B) : (level == LEVEL_JRB || level == LEVEL_LLL || level == LEVEL_SSL) && area == 2 ? 0x0A : 0 : 0;
     if (level == LEVEL_SSL && (within || gCurrLevelNum == level && gCurrActNum == act && gMarioState && gMarioState->health > 0xFF) && (gCurrAreaIndex == 3 && area == 2 || gCurrAreaIndex == 2 && area == 3) && through(area)) goto in;
     if (within && go(level, area, within)) goto in;          /* another part of the same visit (slide, ship): coins and all he did are kept, as in the original */
     if (gCurrLevelNum == level) { if (!go(level == LEVEL_CASTLE ? LEVEL_CASTLE_GROUNDS : LEVEL_CASTLE, 1, 0)) return 0; }       /* (out and in again) */
-    if (!go(level, 1, level == LEVEL_CASTLE || level == LEVEL_CASTLE_GROUNDS ? 0 : 0x0A)) return 0;
-    if (level == LEVEL_SSL && area == 3) { if (!go(level, 2, 0x0A) || !through(3)) return 0; } else if (!(area == 1 || go(level, area, level == LEVEL_CASTLE ? 0 : level == LEVEL_JRB ? 0x0A : 0x14))) return 0;
+    if (!go(level, 1, level == LEVEL_CASTLE_COURTYARD ? 1 : HUB(level) ? 0 : 0x0A)) return 0;
+    if (level == LEVEL_SSL && area == 3) { if (!go(level, 2, 0x0A) || !through(3)) return 0; } else if (!(area == 1 || go(level, area, level == LEVEL_CASTLE ? 0 : level == LEVEL_JRB || level == LEVEL_SL || level == LEVEL_TTM || level == LEVEL_THI ? 0x0A : 0x14))) return 0;
 in: for (int f = 0, quiet = 0; f < 600 && quiet < 30; f++) { int said = get_dialog_id() >= 0 || (gTimeStopState & TIME_STOP_ACTIVE) || (gMarioState->action & ACT_GROUP_MASK) == ACT_GROUP_CUTSCENE; quiet = said ? 0 : quiet + 1; mash = said && f % 12 < 3 ? A_BUTTON : 0; one(); }        /* (its word of welcome) */
     mash = 0; return 1; }
 CORE int core_arrive(float *p) {                                    /* let him in once more as the original does, now that somebody looks -> 1, and where */
-    if (!gMarioState || !gMarioState->marioObj || gCurrLevelNum == LEVEL_CASTLE || gCurrLevelNum == LEVEL_CASTLE_GROUNDS || born_as != ACT_SPAWN_SPIN_AIRBORNE && born_as != ACT_SPAWN_NO_SPIN_AIRBORNE) return 0;
-    void core_place(float, float, float); int fight = gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2;          /* (the talk is over and Bowser on the move: Mario must be able to run at once) */
-    if (fight) { struct Surface *fl; f32 h = find_floor(born[0], born[1], born[2], &fl); if (fl && h > 0) born[1] = h + 20; else if (gCurrLevelNum == LEVEL_BOWSER_2) born[1] = 1250; set_mario_action(gMarioState, ACT_FREEFALL, 0); } else set_mario_action(gMarioState, born_as, 0); gMarioState->forwardVel = 0; gMarioState->faceAngle[1] = born_yaw; p[0] = born[0] + OX; p[1] = born[1]; p[2] = born[2]; born_as = 0; core_place(p[0], p[1], p[2]); return 1; }
+    if (!gMarioState || !gMarioState->marioObj || HUB(gCurrLevelNum) || born_as != ACT_SPAWN_SPIN_AIRBORNE && born_as != ACT_SPAWN_NO_SPIN_AIRBORNE && born_as != ACT_FLYING) return 0;
+    int flies = born_as == ACT_FLYING;
+    void core_place(float, float, float); int fight = gCurrLevelNum == LEVEL_BOWSER_1 || gCurrLevelNum == LEVEL_BOWSER_2 || gCurrLevelNum == LEVEL_BOWSER_3;          /* (the talk is over and Bowser on the move: Mario must be able to run at once) */
+    if (fight) { struct Surface *fl; f32 h = find_floor(born[0], born[1], born[2], &fl); if (fl && h > 0) born[1] = h + 20; else if (gCurrLevelNum == LEVEL_BOWSER_2) born[1] = 1250; set_mario_action(gMarioState, ACT_FREEFALL, 0); } else set_mario_action(gMarioState, born_as, 0); gMarioState->forwardVel = 0; gMarioState->faceAngle[1] = born_yaw; p[0] = born[0] + OFF(0); p[1] = born[1] + OFF(1); p[2] = born[2] + OFF(2); born_as = 0; core_place(p[0], p[1], p[2]); if (flies) { gMarioState->flags |= MARIO_WING_CAP | MARIO_CAP_ON_HEAD; gMarioState->capTimer = 1200; set_mario_action(gMarioState, ACT_FLYING, 2); }          /* (the tower: he comes in on the wing) */ return 1; }
 static int reads;                                                  /* the player reads for himself (else the talks run by) */
 static int letter(u8 c, unsigned short *out, int n) {             /* a letter of Mario 64's own set as one of ours, or several */
     static const struct { u8 c; const char *s; } W[] = { { 0x3E, "'" }, { 0x3F, "." }, { 0x50, "up" }, { 0x51, "down" }, { 0x52, "left" }, { 0x53, "right" }, { 0x54, "A" }, { 0x55, "Y" }, { 0x56, "C" }, { 0x57, "ZL" }, { 0x58, "R" }, { 0x6F, "," }, { 0x9E, " " }, { 0x9F, "-" }, { 0xD0, "  " }, { 0xD1, "the" }, { 0xD2, "you" }, { 0xE1, "(" }, { 0xE2, ")(" }, { 0xE3, ")" }, { 0xE4, "+" }, { 0xE5, "&" }, { 0xE6, ":" }, { 0xF2, "!" }, { 0xF3, "%" }, { 0xF4, "?" }, { 0xF5, "\"" }, { 0xF6, "\"" }, { 0xF7, "~" }, { 0xF9, "$" }, { 0xFB, "x" } };
@@ -138,61 +206,101 @@ CORE int core_title(int act, unsigned short *out, int max) {       /* the course
     out[n++] = '\n'; t = segmented_to_virtual(((void **)segmented_to_virtual(seg2_act_name_table))[(c - 1) * 6 + act - 1]); for (; *t != 0xFF && n < max - 8; t++) n = letter(*t, out, n);
     out[n] = 0; return n; }
 CORE int core_says(int on, unsigned short *out, int max) {          /* the page Mario 64 has open, as text -> 0: none; on: it waits for the player's A */
-    extern s32 gDialogVariable; extern s8 gDialogBoxState, gDialogLineNum, gLastDialogResponse; extern s16 gDialogTextPos, gLastDialogPageStrPos; extern void *seg2_dialog_table[]; reads = on; int id = get_dialog_id(); out[0] = 0; if (id < 0 || gDialogBoxState == 3) return 0;          /* (3: it closes) */
+    extern s32 gDialogVariable; extern s8 gDialogBoxState, gDialogLineNum, gLastDialogResponse; extern s16 gDialogTextPos, gLastDialogPageStrPos; extern void *seg2_dialog_table[]; reads = on; int id = get_dialog_id(); out[0] = 0;
+    if (core_ending()) { extern s16 gCutsceneMsgIndex; extern u8 *gEndCutsceneStringsEn[]; int n = 0; if (ended) return 0;          /* what Peach says, and the names of those who made it */
+        if (gCurrCreditsEntry && gMarioState->action == ACT_CREDITS_CUTSCENE) { if (gMarioState->actionTimer < 61 || !gCurrCreditsEntry->unk0C) return 0; const char **l = (const char **)gCurrCreditsEntry->unk0C; int k = **l - '0'; for (int i = 0; i < k && n < max - 40; i++) { if (i) out[n++] = '\n'; for (const char *q = l[i] + !i; *q && n < max - 2; q++) out[n++] = *q; } }
+        else if (gCutsceneMsgIndex >= 0) for (const u8 *t = segmented_to_virtual(gEndCutsceneStringsEn[gCutsceneMsgIndex]); *t != 0xFF && n < max - 6; t++) if (*t == 0xFE) out[n++] = '\n'; else n = letter(*t, out, n);
+        out[n] = 0; return 0; }
+    if (id < 0 || gDialogBoxState == 3) return 0;          /* (3: it closes) */
     struct DialogEntry *d = segmented_to_virtual(((void **)segmented_to_virtual(seg2_dialog_table))[id]); if (!d) return 0; const u8 *t = (const u8 *)segmented_to_virtual(d->str) + gDialogTextPos; int n = 0, line = 0, ask = gLastDialogResponse == 1, gap = 0, word = 0;
     for (; *t != 0xFF && n < max - 6; t++) { u8 c = *t; if (c == 0xFE) { if (++line >= d->linesPerBox) break; out[n++] = '\n'; gap = 0; continue; }
         if (c == 0xD0) gap++; else { if (gap && ask && ++word == gDialogLineNum && n) out[n - 1] = 0x25CF; gap = 0; }
         if (c == 0xE0) { char b[8]; snprintf(b, 8, "%d", gDialogVariable); for (char *q = b; *q; q++) out[n++] = *q; } else n = letter(c, out, n); }
     out[n] = 0; return 1 + id * 4096 + gDialogTextPos; }
 static int lakitu; static u32 doors; CORE void core_doors(unsigned m) { doors = m; }
-static int leads(struct Object *o) { return o->behavior == bhvDoorWarp && (gCurrLevelNum == LEVEL_CASTLE || gCurrLevelNum == LEVEL_CASTLE_GROUNDS) && ((o->oBehParams >> 24 & 255) || doors >> (o->oBehParams >> 16 & 31) & 1); }          /* (a door with a lock says so itself) */
+static int leads(struct Object *o) { return o->behavior == bhvDoorWarp && HUB(gCurrLevelNum) && ((o->oBehParams >> 24 & 255) || doors >> (o->oBehParams >> 16 & 31) & 1); }          /* (a door with a lock says so itself) */
 #define FORGOOD (SAVE_FLAG_UNLOCKED_BASEMENT_DOOR | SAVE_FLAG_UNLOCKED_UPSTAIRS_DOOR | SAVE_FLAG_DDD_MOVED_BACK | SAVE_FLAG_MOAT_DRAINED | SAVE_FLAG_UNLOCKED_PSS_DOOR | SAVE_FLAG_UNLOCKED_WF_DOOR | SAVE_FLAG_UNLOCKED_CCM_DOOR | SAVE_FLAG_UNLOCKED_JRB_DOOR | SAVE_FLAG_UNLOCKED_BITDW_DOOR | SAVE_FLAG_UNLOCKED_BITFS_DOOR | SAVE_FLAG_UNLOCKED_50_STAR_DOOR | SAVE_FLAG_HAVE_WING_CAP | SAVE_FLAG_HAVE_METAL_CAP | SAVE_FLAG_HAVE_VANISH_CAP)
-CORE unsigned core_castle(int set, unsigned f) { if (!gCurrSaveFileNum) return 0; u32 *g = &gSaveBuffer.files[gCurrSaveFileNum - 1][0].flags; if (set) { *g = *g & ~FORGOOD | f & FORGOOD;
+/* the eleven levels with a cannon to be opened, in the bits that the castle's own flags leave free */
+static const struct { u8 course, bit; } cannons[] = { { COURSE_BOB, 0 }, { COURSE_WF, 4 }, { COURSE_JRB, 5 }, { COURSE_CCM, 16 }, { COURSE_SSL, 17 }, { COURSE_SL, 18 }, { COURSE_WDW, 19 }, { COURSE_TTM, 21 }, { COURSE_THI, 22 }, { COURSE_RR, 23 }, { COURSE_WMOTR, 24 } };
+CORE unsigned core_castle(int set, unsigned f) { if (!gCurrSaveFileNum) return 0; u32 *g = &gSaveBuffer.files[gCurrSaveFileNum - 1][0].flags, open = 0; u8 *c = gSaveBuffer.files[gCurrSaveFileNum - 1][0].courseStars;
+    for (int i = 0; i < ARRAY_COUNT(cannons); i++) { u8 *o = &c[cannons[i].course]; if (set) *o = *o & 0x7F | (f >> cannons[i].bit & 1) << 7; if (*o & 0x80) open |= 1u << cannons[i].bit; }
+    if (set) { *g = *g & ~FORGOOD | f & FORGOOD;
         if (*g & SAVE_FLAG_MOAT_DRAINED && gCurrLevelNum == LEVEL_CASTLE_GROUNDS && gEnvironmentRegions) gEnvironmentRegions[6] = gEnvironmentRegions[12] = -800; }          /* (the grounds only look when they are loaded; the slot may be read after that) */
-    return *g & FORGOOD; }
+    return *g & FORGOOD | open; }
 extern u8 sSoundRequestCount, sNumProcessedSoundRequests;
 CORE void core_play(int which) { if (which < 0) { sNumProcessedSoundRequests = sSoundRequestCount; return; } play_sound(which ? SOUND_MENU_STAR_SOUND_LETS_A_GO : SOUND_MENU_CHANGE_SELECT, gDefaultSoundArgs); }          /* the star select's two sounds; -1: what waits to be heard (his arrival) is forgotten */
 CORE void core_behind(void) {                                      /* just put somewhere in the castle's grounds: his camera starts anew, behind him (the original's film at the start brings it there) */
     struct MarioState *m = gMarioState; if (!gCamera || !m || gCurrLevelNum != LEVEL_CASTLE_GROUNDS) return; int start = fabsf(m->pos[0] + 1328) < 100 && fabsf(m->pos[2] - 4664) < 100; vec3f_copy(gPlayerCameraState[0].pos, m->pos); vec3s_copy(gPlayerCameraState[0].faceAngle, m->faceAngle);
     if (start) gPlayerCameraState[0].faceAngle[1] += 0x8000; init_camera(gCamera); gPlayerCameraState[0].faceAngle[1] = m->faceAngle[1]; }
+f32 core_eye_at[3]; s32 core_eye_on;
+CORE void core_eye(int on, const float *p) { core_eye_on = on && !lakitu; if (on) { for (int a = 0; a < 3; a++) core_eye_at[a] = p[a] - OFF(a); } }          /* where the other game's camera stands: the amps come out in front of it */
 CORE int core_camera(int on, float *v) {                          /* on: his own camera decides where forward is (else the other game's, by the pad); v: where it stands, what it looks at, its roll. 1: there is one */
-    lakitu = on; if (!gCamera) return 0; for (int i = 0; i < 3; i++) v[i] = gLakituState.pos[i], v[3 + i] = gLakituState.focus[i]; v[0] += OX; v[3] += OX; v[6] = gLakituState.roll * (360 / 65536.f); return 1; }
+    lakitu = on; if (!gCamera) return 0; for (int i = 0; i < 3; i++) v[i] = gLakituState.pos[i], v[3 + i] = gLakituState.focus[i]; for (int i = 0; i < 6; i++) v[i] += OFF(i % 3); v[6] = gLakituState.roll * (360 / 65536.f); return 1; }
 CORE int core_tick(const Follow *f, const Pad64 *p, const Piece **out, State64 *s) {
-    static int talk; core_follow = f && f->on; if (f) { FO = *f; if (f->on) half(FO.x); FO.x -= OX; } memset(&PA, 0, sizeof PA); if (p) { PA = *p; } int said = get_dialog_id(); talk = said >= 0 ? talk + 1 : 0; mash = !reads && talk > 20 && talk % 12 < 3 ? A_BUTTON : 0; bounced = pushed = busy = 0; lasthurt = 0;
+    static int talk; core_follow = f && f->on; if (f) { FO = *f; if (f->on) half(FO.x, FO.y, 1); FAR_[0] = FO.x; FAR_[1] = FO.y; FAR_[2] = FO.z; FARIN = gCurrAreaIndex; FO.x -= OFF(0); FO.y -= OFF(1); FO.z -= OFF(2); } memset(&PA, 0, sizeof PA); if (p) { PA = *p; } int said = get_dialog_id(); talk = said >= 0 ? talk + 1 : 0; mash = !reads && talk > 20 && talk % 12 < 3 ? A_BUTTON : 0; bounced = pushed = busy = 0; lasthurt = 0;
     if (p && gCamera && !lakitu && (!f->on || p->camyaw)) { gCamera->yaw = p->camyaw * (65536 / 360.f); }
-    for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (o->activeFlags && !(!core_follow && hadit(o)) && !(o->oInteractType == INTERACT_WARP && o->behavior == bhvFadingWarp) && o->oInteractType != INTERACT_DOOR && !leads(o) && (o->oInteractType & (INTERACT_STAR_OR_KEY | INTERACT_WARP | INTERACT_WARP_DOOR | (core_follow ? INTERACT_POLE : 0)))) o->oInteractType = 0; }   /* stars, the ways into other levels and poles are the other game's */
-    int was = gCurrLevelNum, left = gMarioState->numLives, door = 0; one(); struct MarioState *m = gMarioState;
-    { extern s16 sDelayedWarpOp, sDelayedWarpTimer, sSourceWarpNodeId; if (sDelayedWarpOp == WARP_OP_WARP_DOOR) { door = 1 + sSourceWarpNodeId; sDelayedWarpOp = sDelayedWarpTimer = 0; } }          /* (the other game changes the place) */
+    for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (o->activeFlags && o->behavior != bhvGrandStar && !(!core_follow && hadit(o)) && !(o->oInteractType == INTERACT_WARP && o->behavior == bhvFadingWarp) && o->oInteractType != INTERACT_DOOR && !leads(o) && (o->oInteractType & (INTERACT_STAR_OR_KEY | INTERACT_WARP | INTERACT_WARP_DOOR | (core_follow ? INTERACT_POLE : 0)))) o->oInteractType = 0; }   /* stars, the ways into other levels and poles are the other game's */
+    if (HUB(gCurrLevelNum)) for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (o->activeFlags && o->behavior == bhvSpawnedStarNoLevelExit && hadf >> (24 + (o->oBehParams >> 24 & 31)) & 1) obj_mark_for_deletion(o); }          /* (a Toad's or the rabbit's star: he has it now, and stays where he is) */
+    int was = gCurrLevelNum, part = gCurrAreaIndex, left = gMarioState->numLives, door = 0; hop = 0; endless(); one(); struct MarioState *m = gMarioState; if (gCurrLevelNum == was) tunnel(part);
+    { extern s16 sDelayedWarpOp, sDelayedWarpTimer, sSourceWarpNodeId; if (sDelayedWarpOp == WARP_OP_WARP_DOOR) { door = 1 + sSourceWarpNodeId; sDelayedWarpOp = sDelayedWarpTimer = 0; } if (sDelayedWarpOp == WARP_OP_UNKNOWN_01 && gCurrLevelNum == LEVEL_CASTLE && sDelayedWarpTimer < 6) { door = 1 + 9; sDelayedWarpOp = sDelayedWarpTimer = 0; } if (sDelayedWarpOp == WARP_OP_UNKNOWN_02 && sDelayedWarpTimer < 6) { door = 1 + 5; sDelayedWarpOp = sDelayedWarpTimer = 0; } }
+    { extern struct Painting ddd_painting; static int in; const f32 *q = m->pos; int k = gCurrLevelNum != LEVEL_CASTLE ? 0 : gCurrAreaIndex == 3 && q[0] > ddd_painting.posX - 45 && q[0] < ddd_painting.posX + 450 && q[2] > 1587 && q[2] < 2406 && q[1] > -1090 && q[1] < -120 ? 12 : gCurrAreaIndex == 2 && q[2] > 7263 && q[2] < 7700 && q[0] > -409 && q[0] < 0 && q[1] > 2600 && q[1] < 3500 ? 13 : 0;
+        if (!k) in = 0; else if (++in == 2) door = 1 + k; }          /* the picture that moves back once the submarine is gone (12), and the clock (13; a step later, as its hand is read when he is in it): no place of the level's own can be the way in */          /* (the other game changes the place) */
+    { extern s16 sDelayedWarpOp, sDelayedWarpTimer; if (sDelayedWarpOp == WARP_OP_CREDITS_END) ended = 1, sDelayedWarpOp = sDelayedWarpTimer = 0; }
     { extern s16 sDelayedWarpOp, sSourceWarpNodeId; if (sDelayedWarpOp == WARP_OP_GAME_OVER) { over = 1; sDelayedWarpOp = WARP_OP_DEATH; sSourceWarpNodeId = 0xF1; /* WARP_NODE_DEATH */ } }          /* (none left: out of the painting too, not to the original's title, and four new ones) */
     if (gCurrLevelNum != was && (m->action == ACT_DEATH_EXIT || m->action == ACT_UNUSED_DEATH_EXIT || m->action == ACT_FALLING_DEATH_EXIT || m->action == ACT_SPECIAL_DEATH_EXIT)) m->numLives = left > 0 ? left - 1 : 0;          /* the original takes the life while he flies out of the painting (not seen here) */
-    *s = (State64){ gCurrLevelNum, gCurrLevelNum == LEVEL_DDD ? 1 : gCurrAreaIndex, gCurrActNum, lasthurt, bounced, said, m->numCoins, m->numStars, m->health >> 8, m->numLives, over ? 2 : 0, m->pos[0] + OX, m->pos[1], m->pos[2], m->faceAngle[1] * (360 / 65536.f), m->vel[1], m->forwardVel, m->action, pushed, busy, m->faceAngle[0] * (360 / 65536.f), door }; *out = P; return np; }
+    *s = (State64){ gCurrLevelNum, gCurrLevelNum == LEVEL_DDD || gCurrLevelNum == LEVEL_WDW ? 1 : gCurrLevelNum == LEVEL_TTM && gCurrAreaIndex > 2 ? 2 : gCurrAreaIndex, gCurrActNum, lasthurt, bounced, said, m->numCoins, m->numStars, m->health >> 8, m->numLives, over ? 2 : 0, m->pos[0] + OFF(0), m->pos[1] + OFF(1), m->pos[2] + OFF(2), m->faceAngle[1] * (360 / 65536.f), m->vel[1], m->forwardVel, m->action, pushed, busy, m->faceAngle[0] * (360 / 65536.f), door }; *out = P; return np; }
 CORE const char *core_dl(int i) { return i >= 0 && i < NPIECES ? DLS[i].n : i >= NPIECES && i < NPIECES + 9 ? FX[i - NPIECES] : ""; }
 CORE int core_solid(int i, const short **d, const char **n) { struct Object *o = &gObjectPool[i]; if (n) { *n = "?"; for (unsigned k = 0; k < sizeof BHV / sizeof *BHV; k++) if (BHV[k].p == o->behavior) *n = BHV[k].n; } if (d) *d = o->collisionData; return o->activeFlags; }
+static u32 asked[64]; static int nasked; CORE int core_asked(u32 *o) { int n = nasked > 64 ? 64 : nasked; memcpy(o, asked, sizeof asked); nasked = 0; return n; }          /* (for tests: which sounds; +0x10000: kept quiet) */
+static int hush; CORE void core_hush(int on) { hush = on; }
+s32 core_mute(u32 bits, f32 *pos) {                                /* the other game's sounds were chosen for Mario: his own steps, jumps and voice are not heard twice; jumping on something and hitting it are, nobody else would tell */
+    u32 bank = bits >> SOUNDARGS_SHIFT_BANK, id = bits >> SOUNDARGS_SHIFT_SOUNDID & 0xFF; int no = hush && gMarioState && gMarioState->marioObj && pos == gMarioState->marioObj->header.gfx.cameraToObject && bank < 3 && !(bank == 0 && (id == 0x44 || id == 0x59)); asked[nasked++ & 63] = bits >> 16 | (no ? 0x10000 : 0); return no; }
 CORE int core_sound(const short **o) { *o = ab; return nab; }
 CORE int core_hear(const short **o) { static int odd; int k = (odd ^= 1) ? 528 : 544; apart = 1; if (++idle > 8 && odd) audio_signal_game_loop_tick();          /* (new sounds are begun only when the game has moved: while it stands still, on the star select, it is told so) */
     create_next_audio_buffer(ab, k); *o = ab; return k; }          /* what the last core_tick sounded like (32 kHz, two channels) */
 CORE void core_face(float yaw) { if (gMarioState) { gMarioState->faceAngle[1] = (s16)(s32)(yaw * (65536 / 360.f)); if (gMarioState->marioObj) gMarioState->marioObj->header.gfx.angle[1] = gMarioState->faceAngle[1]; } }          /* (for tests) */
 CORE void core_heal(void) { if (gMarioState && gMarioState->health > 0xFF) gMarioState->health = 0x880; }          /* (for tests) */
+CORE void core_won(void) { if (gMarioState) set_mario_action(gMarioState, ACT_JUMBO_STAR_CUTSCENE, 0); }          /* (for tests: as if he had the great star) */
+CORE int core_clock(void) { extern s16 gTTCSpeedSetting; return gTTCSpeedSetting; }          /* how fast the clock's inside goes: 0 slow, 1 fast, 2 now so now so, 3 stopped */
+CORE void core_coins(int n) { if (gMarioState) gMarioState->numCoins = gHudDisplay.coins = n; }          /* (for tests) */
+CORE int core_stays(void) {                                        /* does the star nearest to him leave him in the level? (a hundred coins; Bowser's red coins; the castle's own) */
+    struct Object *b = 0; f32 near = 1e9f; if (!gMarioObject) return 0; if (HUB(gCurrLevelNum) || gCurrLevelNum == LEVEL_BITDW || gCurrLevelNum == LEVEL_BITFS || gCurrLevelNum == LEVEL_BITS) return 1; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (!isstar(o)) continue; f32 d = dist_between_objects(o, gMarioObject); if (d < near) near = d, b = o; } return b && b->behavior == bhvSpawnedStarNoLevelExit; }
 CORE void core_lives(int n) { if (gMarioState) gMarioState->numLives = n; }
-CORE void core_place(float x, float y, float z) { half(x); x -= OX; vec3f_set(gMarioState->pos, x, y, z); if (!core_follow && !special(gMarioState->action)) { int has = gMarioState->heldObj != 0; set_mario_action(gMarioState, y < find_water_level(x, z) - 100 ? has ? ACT_HOLD_WATER_IDLE : ACT_WATER_IDLE : has ? ACT_HOLD_FREEFALL : ACT_FREEFALL, 0); } vec3f_set(gMarioState->vel, 0, 0, 0); FO.x = x; FO.y = y; FO.z = z; if (gMarioState->marioObj) { gMarioState->marioObj->oPosX = x; gMarioState->marioObj->oPosY = y; gMarioState->marioObj->oPosZ = z; } }
+CORE int core_lookup(void) {                                       /* he looks straight up with the other game's camera: into the light, by the original's own rule for it */
+    extern s16 sDelayedWarpOp; struct MarioState *m = gMarioState; struct Surface *f; if (!m || gCurrLevelNum != LEVEL_CASTLE || gCurrAreaIndex != 1 || sDelayedWarpOp || m->forwardVel > 1 || m->numStars < 10) return 0;
+    f32 h = find_floor(m->pos[0], m->pos[1] + 50, m->pos[2], &f); if (!f || f->type != SURFACE_LOOK_UP_WARP || m->pos[1] > h + 10) return 0; level_trigger_warp(m, WARP_OP_UNKNOWN_01); return 1; }
+CORE void core_place(float x, float y, float z) { half(x, y, 0); x -= OFF(0); y -= OFF(1); z -= OFF(2); vec3f_set(gMarioState->pos, x, y, z); if (!core_follow && !special(gMarioState->action) && !(gCurrLevelNum == LEVEL_TOTWC && gMarioState->action == ACT_FLYING)) { int has = gMarioState->heldObj != 0; set_mario_action(gMarioState, y < find_water_level(x, z) - 100 ? has ? ACT_HOLD_WATER_IDLE : ACT_WATER_IDLE : has ? ACT_HOLD_FREEFALL : ACT_FREEFALL, 0); } vec3f_set(gMarioState->vel, 0, 0, 0); FO.x = x; FO.y = y; FO.z = z; if (gMarioState->marioObj) { gMarioState->marioObj->oPosX = x; gMarioState->marioObj->oPosY = y; gMarioState->marioObj->oPosZ = z; } }
 static int isstar(struct Object *o) { return o->activeFlags && (o->behavior == bhvBowserKey && o->oAction == 1 || o->behavior == bhvStar || o->behavior == bhvStarSpawnCoordinates || o->behavior == bhvSpawnedStar || o->behavior == bhvSpawnedStarNoLevelExit); }
 CORE int core_starat(int n, float *p) {                            /* where star n stands; 2: it is Bowser's key */
-    for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (isstar(o) && (o->oBehParams >> 24 & 31) == n) { p[0] = o->oPosX + OX; p[1] = o->oPosY; p[2] = o->oPosZ; return o->behavior == bhvBowserKey ? 2 : 1; } } return 0; }
-CORE int core_objat(int i, float *p) { struct Object *o = &gObjectPool[i]; if (i < 0 || i >= OBJECT_POOL_CAPACITY || !o->activeFlags) return 0; p[0] = o->oPosX + OX; p[1] = o->oPosY; p[2] = o->oPosZ; return 1; }          /* (for the survey) where object i stands */
+    for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (isstar(o) && (o->oBehParams >> 24 & 31) == n) { p[0] = o->oPosX + OFF(0); p[1] = o->oPosY + OFF(1); p[2] = o->oPosZ + OFF(2); return o->behavior == bhvBowserKey ? 2 : 1; } } return 0; }
+CORE int core_objat(int i, float *p) { struct Object *o = &gObjectPool[i]; if (i < 0 || i >= OBJECT_POOL_CAPACITY || !o->activeFlags) return 0; p[0] = o->oPosX + OFF(0); p[1] = o->oPosY + OFF(1); p[2] = o->oPosZ + OFF(2); return 1; }          /* (for the survey) where object i stands */
+/* how solid a thing is drawn, 255 fully: Mario by his own state (the vanish cap, warps), a creature by its opacity if its picture asks for that (geo_update_layer_transparency) */
+static int fades(struct GraphNode *g, int deep) {
+    extern Gfx *geo_update_layer_transparency(s32, struct GraphNode *, void *); struct GraphNode *n = g; if (!g || deep > 24) return 0;
+    do { if ((n->type == GRAPH_NODE_TYPE_GENERATED_LIST || n->type == GRAPH_NODE_TYPE_SWITCH_CASE) && (void *)((struct FnGraphNode *)n)->func == (void *)geo_update_layer_transparency || n->children && fades(n->children, deep + 1)) return 1; n = n->next; } while (n && n != g); return 0; }
+CORE int core_alpha(int obj) {
+    if (obj < 0 || obj >= OBJECT_POOL_CAPACITY) return 255; struct Object *o = &gObjectPool[obj]; if (!(o->activeFlags & ACTIVE_FLAG_ACTIVE)) return 255;
+    if (o == gMarioObject) { int s = gBodyStates[0].modelState; return s & 0x100 ? s & 0xFF : 255; }
+    static struct { struct GraphNode *g; int yes; } was[OBJECT_POOL_CAPACITY]; static int lv, ar; if (lv != gCurrLevelNum || ar != gCurrAreaIndex) { lv = gCurrLevelNum; ar = gCurrAreaIndex; memset(was, 0, sizeof was); } struct GraphNode *g = o->header.gfx.sharedChild; if (was[obj].g != g) { was[obj].g = g; was[obj].yes = g && fades(g, 0); }
+    return !was[obj].yes ? 255 : o->oOpacity < 0 ? 0 : o->oOpacity > 255 ? 255 : o->oOpacity; }
 CORE int core_find(const char *name, float *p) {                    /* (for tests) the object of that name nearest to Mario: place, yaw, action, health, held */
     struct Object *b = 0; f32 near = 1e9f; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (!o->activeFlags) continue; for (unsigned k = 0; k < sizeof BHV / sizeof *BHV; k++) if (BHV[k].p == o->behavior && !strcmp(BHV[k].n, name)) { f32 d = gMarioObject ? dist_between_objects(o, gMarioObject) : 0; if (d < near) near = d, b = o; } }
-    if (!b) return 0; p[0] = b->oPosX + OX; p[1] = b->oPosY; p[2] = b->oPosZ; p[3] = b->oMoveAngleYaw * (360 / 65536.f); p[4] = b->oAction; p[5] = b->oHealth; p[6] = b->oHeldState; return 1; }
+    if (!b) return 0; p[0] = b->oPosX + OFF(0); p[1] = b->oPosY + OFF(1); p[2] = b->oPosZ + OFF(2); p[3] = b->oMoveAngleYaw * (360 / 65536.f); p[4] = b->oAction; p[5] = b->oHealth; p[6] = b->oHeldState; return 1; }
 CORE int core_touch(float *p) {
     struct Object *a = gMarioObject; if (!a) return 0; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (!isstar(o) || o->oIntangibleTimer || hadit(o)) continue; f32 dx = o->oPosX - a->oPosX, dz = o->oPosZ - a->oPosZ, r = (o->hitboxRadius > 0 ? o->hitboxRadius : 80) + a->hitboxRadius, h = o->hitboxHeight > 0 ? o->hitboxHeight : 50, y = o->oPosY - o->hitboxDownOffset;
-        if (dx * dx + dz * dz < r * r && a->oPosY <= y + h && a->oPosY + a->hitboxHeight >= y) { p[0] = o->oPosX + OX; p[1] = o->oPosY; p[2] = o->oPosZ; return 1; } } return 0; }
+        if (dx * dx + dz * dz < r * r && a->oPosY <= y + h && a->oPosY + a->hitboxHeight >= y) { p[0] = o->oPosX + OFF(0); p[1] = o->oPosY + OFF(1); p[2] = o->oPosZ + OFF(2); return 1; } } return 0; }
 CORE float core_ray(const float *a, const float *b) {               /* how far it is free from a towards b; -1: all the way */
-    extern void find_surface_on_ray(Vec3f, Vec3f, struct Surface **, Vec3f); Vec3f o = { a[0] - OX, a[1], a[2] }, d = { b[0] - a[0], b[1] - a[1], b[2] - a[2] }, h; struct Surface *s = 0; if (!gMarioState || !gMarioState->marioObj) return -1;
+    extern void find_surface_on_ray(Vec3f, Vec3f, struct Surface **, Vec3f); Vec3f o = { a[0] - OFF(0), a[1] - OFF(1), a[2] - OFF(2) }, d = { b[0] - a[0], b[1] - a[1], b[2] - a[2] }, h; struct Surface *s = 0; if (!gMarioState || !gMarioState->marioObj) return -1;
     find_surface_on_ray(o, d, &s, h); if (!s || s->flags & SURFACE_FLAG_NO_CAM_COLLISION) return -1; h[0] -= o[0]; h[1] -= o[1]; h[2] -= o[2]; return sqrtf(h[0] * h[0] + h[1] * h[1] + h[2] * h[2]); }
 CORE int core_near(float *p) {                                      /* a star he does not touch yet but the other game's Mario might */
     struct Object *a = gMarioObject; if (!a) return 0; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (!isstar(o) || hadit(o)) continue; f32 dx = o->oPosX - a->oPosX, dz = o->oPosZ - a->oPosZ, dy = o->oPosY - a->oPosY;
-        if (dx * dx + dz * dz < 280 * 280 && dy < 450 && dy > -300) { p[0] = o->oPosX + OX; p[1] = o->oPosY; p[2] = o->oPosZ; return 1; } } return 0; }
+        if (dx * dx + dz * dz < 280 * 280 && dy < 450 && dy > -300) { p[0] = o->oPosX + OFF(0); p[1] = o->oPosY + OFF(1); p[2] = o->oPosZ + OFF(2); return 1; } } return 0; }
 CORE unsigned core_had(void) { unsigned m = 0; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (isstar(o) && hadit(o)) m |= 1u << (o->oBehParams >> 24 & 31); } return m; }
 CORE unsigned core_stars(void) { unsigned m = 0; for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if (isstar(o)) m |= 1u << (o->oBehParams >> 24 & 31); } return m; }
 
-CORE float core_sea(int r) { extern s16 *gEnvironmentRegions; extern struct Painting ddd_painting; if (r < 0) return gCurrLevelNum == LEVEL_CASTLE && gCurrAreaIndex == 3 ? ddd_painting.posX : 0; if (!r) return gMarioState ? find_water_level(gMarioState->pos[0], gMarioState->pos[2]) : -11000; return gEnvironmentRegions && gEnvironmentRegions[0] * 6 >= r ? gEnvironmentRegions[r] : -11000; }          /* how high the level's first water stands (the ship's runs out, Wet-Dry World's goes up and down) */
+CORE int core_room(void) { extern s16 gMarioCurrentRoom; static int last; if (gCurrLevelNum == LEVEL_WDW) return gCurrAreaIndex; if (gMarioCurrentRoom > 0) last = gMarioCurrentRoom; return last; }          /* (a floor of no room leaves the picture as it was) */
+CORE float core_sea(int r) { extern s16 *gEnvironmentRegions; extern struct Painting ddd_painting; if (r == -2) return gCurrLevelNum == LEVEL_CASTLE && gCurrAreaIndex == 1 && gMarioState && gMarioState->numStars >= 10 && !(save_file_get_flags() & SAVE_FLAG_HAVE_WING_CAP);          /* (-2: is the light in the hall there?) */
+    if (gCurrLevelNum == LEVEL_WDW && r) { extern float gPaintingMarioYEntry; int k = r > 0 ? r : r == -2 ? 0 : r, town = k > 6; static const float box[2][4] = { { -3839, -3839, 4608, 4608 }, { 8449, -3839, 16896, 4608 } };          /* (6: the level's water, 12: the town's; the half he is not in is filled anew when he comes: by the height he jumped in at) */
+        if (k < 1 || k > 12) return 0; int j = (k - 1) % 6; if (j == 0) return town; if (j < 5) return box[town][j - 1]; if (gCurrAreaIndex == town + 1 && gEnvironmentRegions) return gEnvironmentRegions[6]; return gPaintingMarioYEntry <= 1382.4f ? 31 : gPaintingMarioYEntry >= 1600 ? 2816 : 1024; }
+    if (r < 0) return gCurrLevelNum == LEVEL_CASTLE && gCurrAreaIndex == 3 ? ddd_painting.posX : 0; if (!r) return gMarioState ? find_water_level(gMarioState->pos[0], gMarioState->pos[2]) : -11000; return gEnvironmentRegions && gEnvironmentRegions[0] * 6 >= r ? gEnvironmentRegions[r] : -11000; }          /* how high the level's first water stands (the ship's runs out, Wet-Dry World's goes up and down) */
 f32 core_fov; void core_view(void) {}
