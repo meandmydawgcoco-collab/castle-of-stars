@@ -269,6 +269,12 @@ def pool(st, course, area):
             few = max((few + 1) // 2, 1)
             for i in range(few): L.append(f"part {dl}_mir " + ' '.join('%g %g %g' % park(st, n) for n in made['mirror', dl]))
         for i in range(few): L.append(f"part {dl} " + ' '.join('%g %g %g' % park(st, n) for n in made[key]))
+    if 'shade' not in made:                                                # the dark spots under things, 100 wide, for all levels the same
+        made['shade'] = []
+        for w in ('circle', 'square'):
+            im = np.array(Image.open(SRC / f'textures/segment2/shadow_quarter_{w}.ia8.png').convert('LA')); im = np.concatenate([im, im[:, ::-1]], 1); im = np.concatenate([im, im[::-1]], 0); im = np.dstack([im[:, :, :1]] * 3 + [im[:, :, 1:]])
+            n = name21(f'SM64Shade{w}'); MOVE.add(n); save(n, [quad((-50, 0, 50), (100, 0, 0), (0, 0, -100), Image.fromarray(im.astype(np.uint8), 'RGBA'), (1, 1), 180 / 255, True)], clip=20000, shadow=False); made['shade'].append(n)
+    for w, n, few in zip(('round', 'square'), made['shade'], (28, 8)): L += [f'part shade_{w} ' + '%g %g %g' % park(st, n) for _ in range(few)]
     if (course, area) in SKY:                                             # waiting where the first look into the level goes (as sky() in director.c), or it stands about as a blue board until the camera is found
         e = node(json.loads((SM / f'{course}/area_{level.of(course, area)}_objects.json').read_text()), 10); (x, y, z), yaw = (e[0], e[1]) if e else ((0, 0, 0), 0); a = math.radians(yaw); s, c = math.sin(a), math.cos(a)
         o = (math.fmod(1280 - 1280 * ((yaw + 180) % 360 - 180) / 360 + 160 + 1280, 1280) - 640) * SKYPX; at = (float(round(x + s * SKYFAR + c * o)), float(round(y + 300)), float(round(z + c * SKYFAR - s * o)))
@@ -684,7 +690,7 @@ def ways(st, course, area, d, col, V):
                 continue
             if o['beh'] == 'bhvWarpPipe': go((x - 95, y + 175, z - 95), (x + 95, y + 330, z + 95), w); continue          # (standing on it)
             if o['pos'] == [2013, 768, -2014]: go((1760, 750, -2190), (2080, 950, -1950), w); continue            # (the slide's alcove is a little low for this Mario: its mouth is enough)
-            if w and (LEVEL.get(w[0], w[0]), w[1]) != here: go((x - r, y - 10, z - r), (x + r, y + (220 if r < 400 else 120), z + r), w)      # (a hole's: only down in it)
+            if w and (LEVEL.get(w[0], w[0]), w[1]) != here: door = o['beh'] == 'bhvDoorWarp' or o['pos'] == [1963, 819, 1280]; go((x - r, y - (160 if o['pos'] == [6735, 3681, 99] else 10), z - r), (x + r, y + (220 if door else 50), z + r), w)      # (a hole's: only down in it, as low as the original's own 50: at 220 the cabin's chimney took him from the roof)
     if (course, area) == ('castle_inside', 1) and ('totwc', 1) in STAGE: go((16000 + 45000 - 2000, 25000, -2000), (16000 + 45000 + 2000, 29000, 2000), ('totwc', 1, 10))          # (way 9: up into the light)
     for ar, n, lv in ((3, 12, 'ddd'), (2, 13, 'ttc')):          # (core.c says when he is in these two pictures)
         if (course, area) == ('castle_inside', ar) and (lv, 1) in STAGE: go((16000 + 5000 * n - 2000, 25000, -2000), (16000 + 5000 * n + 2000, 29000, 2000), (lv, 1, 10))

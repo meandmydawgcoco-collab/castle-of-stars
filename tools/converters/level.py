@@ -84,6 +84,7 @@ def parts_of(mats, moves=False):
         # Mario 64's own light goes in the colours; Odyssey's sun then lights every side alike
         shade = np.where(L > 1, light(nor), 1.); col = c[:, 5:9].copy(); col[L > 1, 3] = c[L > 1, 8] if not moves and (not m['file'] or m.get('fade')) and 'TRANSPARENT' in m['layer'] else 255          # (a light's fourth number isn't see-through, but for plain glass: the big clock's)
         thin = np.ptp(pos, 0).min() < 1 if len(pos) else True
+        if moves and m['file'] and 'star_surface' in m['file']: nor = np.tile([0., 1., 0.], (len(pos), 1))          # (a star shines by itself: the blue light from below made it green)
         if not moves or thin: col[:, :3] *= shade[:, None]; nor = np.tile([0., 1., 0.], (len(pos), 1))
         if moves and not m['file'] and not thin and m['layer'] in GLASSY and not m.get('see') and len(np.unique(c[:, 5:9], axis=0)) == 1 and c[0, 8] < 255:          # (see-through in one plain colour: the boxes whose switch is still to be pressed)
             yield thinner({'glass': True, 'image': Image.new('RGBA', (32, 32), tuple(int(v) for v in c[0, 5:9])), 'wrap': ('clamp', 'clamp'), 'pos': pos, 'nor': nor, 'col': np.full((len(pos), 4), 255.), 'uv': np.full((len(pos), 2), .5), 'name': 'plain'}, 1.4); continue

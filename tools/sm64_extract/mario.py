@@ -11,6 +11,9 @@ for n in list(c.dl):
 for n in names:
     for k, l in LIT.items():
         if k + '_shared_dl' in n: c.dl[n] = [('gsSPLight', [f'&{l}.l', '1']), ('gsSPLight', [f'&{l}.a', '2'])] + c.dl[n]
+for n in names:
+    l = 'red' if 'cap_on_eyes' in n or 'hand_cap' in n else 'blue' if n == 'mario_torso' else ''
+    if l: c.dl[n] = [('gsSPLight', [f'&mario_{l}_lights_group.l', '1']), ('gsSPLight', [f'&mario_{l}_lights_group.a', '2'])] + c.dl[n]          # (behind the M and the buttons: the colour of the piece drawn just before, shirt or trousers; on their own they came out white)
 print(len(names))
 for n in names:
     out = {}; c.draw(n, 'LAYER_ALPHA' if 'wings' in n else 'LAYER_OPAQUE', np.eye(4), out); m = [{'layer': l, 'texture': t, 'file': tx.get(t) if t else None, 'wrap': cm, 'over': fade == 'over', 'corners': q['corners']} for (l, t, cm, fade), q in out.items() if q['corners']]

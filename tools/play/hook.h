@@ -18,9 +18,13 @@ static void hide_now(uint64_t *c, int on) {
     memcpy(c, keep, sizeof keep); }
 /* With Odyssey's moves he has eight too, counted here: Mario 64's creatures take what they take there (hit8, set by the director), coins give one back, Odyssey's own dangers take three.
  * A hit is Odyssey's own: the mark an enemy of its leaves on him, and the game does the rest (the reaction, the flashing). Its three are kept full until the last of ours is gone. */
-static volatile LONG eight = 8, hit8, heal8, gas8, bounce; static volatile uint64_t hp_at;
+static volatile LONG eight = 8, hit8, heal8, gas8, bounce, dead8;          /* (dead8: none left; the director takes the life) */
+ static volatile uint64_t hp_at;
 static void eight_now(void) {
-    static uint64_t who; static int real_was, mine, give; uint64_t m = *(uint64_t *)(B + MARIO), h = hp_at, tr, kp; if (opt(O_MOVES) == 0) { hit8 = heal8 = gas8 = 0; eight = 8; who = 0; return; }
+    static uint64_t who; static int real_was, mine, give; uint64_t m = *(uint64_t *)(B + MARIO), h = hp_at, tr, kp; if (opt(O_MOVES) == 0) { hit8 = heal8 = gas8 = 0; eight = 8; who = 0;
+        /* Mario 64's health alone counts. Odyssey's Mario is carried along and its lava burns him too: his three are kept full, or the third burn began the level anew with health left */
+        if (h && m && !IsBadReadPtr((void *)(m + 0x198), 8) && !IsBadReadPtr((void *)h, 0x14)) { int *own = (int *)(h + 12), all = ((uint8_t *)h)[8] ? 6 : 3; if (*own > 0 && *own < all) { if (LOG) fprintf(LOG, "Odyssey's own health %d: full again\n", *own); *own = all; } }
+        return; }
     /* a stomp's push: his speed is behind his place; Odyssey pulls 1.5 a frame and Mario 64 4 a tick, so .61 of it goes as high */
     LONG up_ = InterlockedExchange(&bounce, 0); if (up_ && m && !IsBadReadPtr((void *)(m + 0x50), 8)) { uint64_t pose = *(uint64_t *)(m + 0x50); if (pose && !IsBadReadPtr((void *)pose, 0x48)) *(float *)(pose + 0x40) = up_ * .61f; }
     if (!h || !m || IsBadReadPtr((void *)(m + 0x198), 8) || IsBadReadPtr((void *)h, 0x14) || !(tr = *(uint64_t *)(m + 0x140)) || !(kp = *(uint64_t *)(m + 0x198)) || IsBadReadPtr((void *)tr, 4) || IsBadReadPtr((void *)kp, 0x18)) return;
@@ -28,7 +32,7 @@ static void eight_now(void) {
     if (*real < real_was) { if (mine) mine = 0; else eight -= 3 * (real_was - *real); give = 0; if (LOG) fprintf(LOG, "hurt: Odyssey's %d -> %d, ours %ld\n", real_was, *real, eight); } else if (*real > real_was) eight += 3 * (*real - real_was);
     LONG up = InterlockedExchange(&heal8, 0), d = InterlockedExchange(&hit8, 0); if (up && eight > 0) { if (LOG && eight < 8) fprintf(LOG, "healed: %ld -> %ld\n", eight, eight + up > 8 ? 8 : eight + up); eight += up; } if (d && *(int *)(kp + 0x14) <= 0 && eight > 0 && !give) { eight -= d; give = 6; mine = 1; } if (eight > 8) eight = 8;
     { LONG g = InterlockedExchange(&gas8, 0); if (g && eight > 0) { eight -= g; if (LOG) fprintf(LOG, "gas or cold: %ld left\n", eight); } }          /* (no blow: he does not flinch, only the last one ends it) */
-    if (*real > 0) { if (eight > 0) *real = full; else { *real = 1; if (!give) give = 6, mine = 1; } }
+    if (*real > 0) { *real = full; if (eight <= 0 && !dead8) { dead8 = 1; if (LOG) fprintf(LOG, "no health left\n"); }          /* (not Odyssey's own death: that began the level anew, with all his lives) */ }
     if (give) { *(uint32_t *)tr |= 1 << 2; if (!--give) mine = 0; } real_was = *real; }
 /* What Mario 64's people and signs say: a box of our own in the layout of the lives counter (title.py, talk()), as that one is always there. Set on the game's own thread. */
 static volatile uint64_t talk_in, hud_in; static unsigned short talk_text[2][512]; static volatile LONG talk_ver, talk_open;
@@ -72,18 +76,27 @@ static void page_now(uint64_t *c) {
     ver = v; memcpy(c, keep, sizeof keep); }
 /* The settings page (title.py, settings()): the director says what is on it (setting()), here it is put there. Minus opens it, in place of Odyssey's map, which knows nothing of these levels */
 #define SET_ROWS 14
-typedef struct { int on, n, at, arrows; char l[SET_ROWS][64], r[SET_ROWS][64], title[64], help[64]; } Board;
+typedef struct { int on, n, at, arrows, big; char l[SET_ROWS][64], r[SET_ROWS][64], title[64], help[64]; } Board;
 static Board board[4]; static volatile LONG board_ver, want_set;
 static void set_now(uint64_t *c) {
     static uint64_t in, of, box, bar, arrow[2], rule, says; static LONG ver; static Board was; uint64_t m = *(uint64_t *)(B + MARIO), l = talk_in; if (!l) return; if (l != in || of != m) { in = l; of = m; box = 0; ver = 0; memset(&was, 0, sizeof was); }
     LONG v = board_ver; if (v == ver) return; const Board *p = &board[v & 3]; if (!p->on && !box) { ver = v; return; } void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep);
     if (!box) { c[0] = l + 8; call(c, *(uint64_t *)(*(uint64_t *)(l + 8) + 8)); uint64_t root = *(uint64_t *)(*(uint64_t *)(c[0] + 0x10) + 0x18); box = pane_of(c, call, root, "Set"); bar = pane_of(c, call, root, "PicSetBar"); arrow[0] = pane_of(c, call, root, "PicSetLess"); arrow[1] = pane_of(c, call, root, "PicSetMore"); rule = pane_of(c, call, root, "PicWhite"); says = pane_of(c, call, root, "Talk"); if (LOG) fprintf(LOG, "settings: %llx\n", (unsigned long long)box); }
-    if (box && p->on) { hud_find(c, call, l); char n[32]; unsigned short w[64];
+    if (box && p->on) { hud_find(c, call, l); char n[32]; unsigned short w[64]; c[0] = l + 8; call(c, *(uint64_t *)(*(uint64_t *)(l + 8) + 8)); uint64_t root_ = *(uint64_t *)(*(uint64_t *)(c[0] + 0x10) + 0x18);
         for (int i = 0; i < 2 * SET_ROWS + 2; i++) { const char *s = i < 2 * SET_ROWS ? (i & 1 ? p->r : p->l)[i / 2] : i & 1 ? p->help : p->title; char *o = i < 2 * SET_ROWS ? (i & 1 ? was.r : was.l)[i / 2] : i & 1 ? was.help : was.title; if (was.on && !strcmp(s, o)) continue; strcpy(o, s);
             if (i < 2 * SET_ROWS) snprintf(n, 32, "TxtSet%c%d", i & 1 ? 'R' : 'L', i / 2); else strcpy(n, i & 1 ? "TxtSetHelp" : "TxtSetTitle"); int k = 0; memset(w, 0, sizeof w); for (; s[k] && k < 63; k++) w[k] = (unsigned char)s[k]; SAY_(n, w, k) }
-        was.on = 1; pane_put(bar, 1, 0, 256 - 38 * p->at, 1, 1); for (int i = 0; i < 2; i++) pane_put(arrow[i], p->arrows, i ? 435 : 5, 256 - 38 * p->at, i ? 1 : -1, 1); }
+        { uint64_t back = pane_of(c, call, root_, "PicSetBack"), head = pane_of(c, call, root_, "TxtSetTitle"); pane_put(back, 1, 0, p->big == 2 ? 205 : 0, p->big == 2 ? 1 : p->big ? 2.2f : 1, p->big == 2 ? .43f : p->big ? 1.9f : 1); if (back) *(uint8_t *)(back + 0x59) = p->big == 1 ? 255 : p->big ? 205 : 235; pane_put(head, 1, 0, p->big == 1 ? 20 : 306, p->big == 1 ? 2.6f : 1, p->big == 1 ? 2.6f : 1); }          /* (big: one line over the whole picture) */
+        was.on = 1; pane_put(bar, !p->big, 0, 256 - 38 * p->at, 1, 1); for (int i = 0; i < 2; i++) pane_put(arrow[i], p->arrows, i ? 435 : 5, 256 - 38 * p->at, i ? 1 : -1, 1); }
     if (box) { pane_put(box, p->on, 0, 0, 1, 1); if (rule) { uint8_t *f = (uint8_t *)(rule + 0x58); *f = p->on ? *f & ~1 : *f | 1; } if (says) { uint8_t *f = (uint8_t *)(says + 0x58); *f = !p->on && talk_open ? *f | 1 : *f & ~1; } for (int i = 0; i < hud_n; i++) { uint8_t *f = (uint8_t *)(hud_root[i] + 0x58); *f = p->on ? *f & ~1 : *f | 1; } }
     ver = v; memcpy(c, keep, sizeof keep); }
+/* Mario 64's own dance for a star: his picture has no words on it. All of the scene's displays go, Odyssey's "you got" among them, and are back if he stays in the level */
+static volatile LONG dance_on;
+static volatile uint64_t dance_says[14]; static volatile LONG ndance;          /* (the layers named MoonGet: water.h finds them) */
+static void dance_text(uint64_t *c) {
+    static int was; static uint64_t of; static uint64_t root[14]; static uint8_t shown_[14]; uint64_t m = *(uint64_t *)(B + MARIO), l = talk_in; int on = dance_on; if (of != m) was = 0; if (!l || !on && !was) return; of = m;
+    if (on && !was) { void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31], same = *(uint64_t *)(*(uint64_t *)(l + 8) + 8); memcpy(keep, c, sizeof keep); int k = 0;
+        for (int i = 0; i < 14; i++) root[i] = 0; for (int i = 0; i < ndance && i < 14; i++) { hud_n = 0; if (hud_one(c, call, dance_says[i], same, l)) { shown_[k] = *(uint8_t *)(hud_root[0] + 0x58) & 1; root[k++] = hud_root[0]; } } hud_n = 0; memcpy(c, keep, sizeof keep); if (LOG) fprintf(LOG, "the star's words: %d of %ld layers\n", k, ndance); }
+    for (int i = 0; i < 14; i++) if (root[i]) { uint8_t *f = (uint8_t *)(root[i] + 0x58); *f = on ? *f & ~1 : *f | shown_[i]; } was = on; }
 static int ending64;          /* Mario 64's end: its own tunes, in step with what is seen, and no counters on the screen */
 static void end_now(uint64_t *c) {
     static uint64_t in, of, mine[5]; static int was; uint64_t m = *(uint64_t *)(B + MARIO), l = talk_in; if (!l || !ending64 && !was) return; void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL);
@@ -106,7 +119,7 @@ static void anim_now(uint64_t *c) {
     void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep); static uint64_t str[2]; str[0] = anim_table; str[1] = (uint64_t)n; c[0] = animator; c[1] = (uint64_t)str; anim_mine = 1; call(c, 0x7000000000ull + STARTANIM); anim_mine = 0; memcpy(c, keep, sizeof keep); }
 /* While Odyssey holds everything still (a star), one thing of ours may go on: its place is taken over by Odyssey's own step for it (al::LiveActor::calcAnim), on the game's thread */
 #define CALCANIM 0x67f700
-static volatile uint64_t still_go, still_all[128]; static volatile LONG still_n, still_for;          /* still_all: these too, for still_for more pictures (Mario's parts, put away as the star is taken: Odyssey may have stopped them a moment before) */
+static volatile uint64_t still_go, still_all[1024]; static volatile LONG still_n, still_for;          /* still_all: these too, for still_for more pictures (Mario's parts, put away as the star is taken: Odyssey may have stopped them a moment before) */
 static void still_one(uint64_t *c, uint64_t a) {
     uint64_t t; if (!a || IsBadReadPtr((void *)a, 0x108) || (t = *(uint64_t *)a) < 0x7000000000ull || t >= 0x7008000000ull || *(uint64_t *)(t + 64) != 0x7000000000ull + CALCANIM) return;
     void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep); c[0] = a; call(c, 0x7000000000ull + CALCANIM); memcpy(c, keep, sizeof keep); }
@@ -122,7 +135,7 @@ static void faint_now(uint64_t *c) {
     memcpy(c, keep, sizeof keep); memcpy(c + 64, vec, sizeof vec); }
 static volatile LONG punch_want; static volatile int keeps; static volatile uint64_t keeps_until;          /* 1: something to lift is before him, 2: somebody talks to him */
 static void pad_ours(uint64_t *c) {
-    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), set_now(c), end_now(c), anim_now(c); still_now(c); eight_now(); } }
+    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), set_now(c), dance_text(c), end_now(c), anim_now(c); still_now(c); eight_now(); } }
     int *ax = (int *)(s + 16); uint64_t *b = (uint64_t *)(s + 8); PADNOW.b = *b; PADNOW.lx = ax[0]; PADNOW.ly = ax[1]; PADNOW.rx = ax[2]; PADNOW.ry = ax[3];
     if (page_[page_ver & 3].on || board[board_ver & 3].on) { *b = 0; ax[0] = ax[1] = ax[2] = ax[3] = 0; return; }          /* (the star select has the pad for itself) */
     if ((*b & 0x810) == 0x810) { want_out = 1; *b &= ~0x810ull; }                          /* minus and the left stick pressed: exit course (the settings have it too) */
@@ -137,8 +150,18 @@ static volatile float view_reach, view_head[3], view_own[6]; static volatile int
 static volatile float view_raw[6];          /* Odyssey's own eye and aim for the last picture, whatever was drawn instead */
 static volatile float view_seen[6];          /* the eye the last picture was really drawn from, and where it looked */
 static void (*cam_was)(uint64_t *);
+static int r64_ok(uint64_t at) { return !IsBadReadPtr((void *)at, 0x100); }
+/* the projection beside Odyssey's camera (al::CameraPoseUpdater, the place and look first, then al::Projection; there are two, 856 bytes apart): every matrix and number in it that comes from the angle */
+static volatile float view_wide; static volatile uint64_t wide_at;
+static void wide(void) {
+    static uint64_t did; uint64_t at = wide_at; float want = view_wide; if (!at || !want && did != at) return; if (!want) want = 40; want *= .0174532925f;
+    for (int b = 0; b < 2; b++) { float *f = (float *)(at + b * 856); if (IsBadReadPtr(f, 700)) return; float is = f[90], asp = f[94]; if (!(is > .05f && is < 2.5f) || !(asp > 1 && asp < 4) || fabsf(f[93] - tanf(is / 2)) > .001f || fabsf(f[103] * f[93] - 1) > .002f) { static int n; if (LOG && n++ < 3) fprintf(LOG, "width: another layout (%g %g %g %g)\n", is, asp, f[93], f[103]); continue; }
+        if (fabsf(is - want) < .0005f) continue; float t = tanf(want / 2), k = t / f[93]; static const short div[] = { 212, 232, 276, 296, 392, 412, 520, 540 }, mul[] = { 456, 476, 584, 604, 648, 652, 660, 664 };
+        for (int i = 0; i < 8; i++) f[div[i] / 4] /= k, f[mul[i] / 4] *= k; f[90] = f[168] = want; f[91] = sinf(want / 2); f[92] = cosf(want / 2); f[93] = f[169] = t; { static int n; if (LOG && n++ < 4) fprintf(LOG, "width: %.1f was %.1f\n", want * 57.29578f, is * 57.29578f); } }
+    did = view_wide ? at : 0; }
 static void cam_ours(uint64_t *c) {
-    cam_was(c); float r = view_reach; int own = view_mine; uint64_t at = c[29] - 0xf0; if (at < 0x10000 || IsBadReadPtr((void *)(at + 8), 0x54)) return; float *e = (float *)(at + 0x38), d[3], l = 0; { float xy[2]; memcpy(xy, &c[8], 8); view_seen[0] = xy[0]; view_seen[1] = xy[1]; for (int i = 2; i < 6; i++) view_seen[i] = e[i]; for (int i = 0; i < 6; i++) view_raw[i] = view_seen[i]; } if (r <= 0 && !own) return; memcpy(e, &c[8], 8);          /* (its x and y are still on their way there) */
+    wide();
+    cam_was(c); float r = view_reach; int own = view_mine; uint64_t at = c[29] - 0xf0; if (at < 0x10000 || IsBadReadPtr((void *)(at + 8), 0x54)) return; { static int n; if (LOG && n < 3 && r64_ok(at)) { n++; fprintf(LOG, "seen from %llx:", (unsigned long long)at); for (int i = 0x38; i < 0xf0; i += 4) fprintf(LOG, " %x=%.5g", i, *(float *)(at + i)); fprintf(LOG, "\n"); } } float *e = (float *)(at + 0x38), d[3], l = 0; { float xy[2]; memcpy(xy, &c[8], 8); view_seen[0] = xy[0]; view_seen[1] = xy[1]; for (int i = 2; i < 6; i++) view_seen[i] = e[i]; for (int i = 0; i < 6; i++) view_raw[i] = view_seen[i]; } if (r <= 0 && !own) return; memcpy(e, &c[8], 8);          /* (its x and y are still on their way there) */
     { static int n; if (LOG && !own && n < 6) n++, fprintf(LOG, "drawn from %.0f %.0f %.0f to %.0f %.0f %.0f, head %.0f %.0f %.0f, free %.0f\n", e[0], e[1], e[2], e[3], e[4], e[5], view_head[0], view_head[1], view_head[2], r); }
     for (int i = 0; i < 3; i++) d[i] = e[i] - view_head[i], l += d[i] * d[i]; l = sqrtf(l); if (own) { if (l > 9000 && !view_hop) return; for (int i = 0; i < 3; i++) e[i] = view_own[i], e[3 + i] = view_own[3 + i], e[6 + i] = i == 1; } else { if (l <= r || l > 6000) return; for (int i = 0; i < 3; i++) e[i] = view_head[i] + d[i] * r / l; if (r < 500) e[1] += (500 - r) * .6f; float far_ = 0; for (int i = 0; i < 3; i++) far_ += (e[3 + i] - view_head[i]) * (e[3 + i] - view_head[i]); if ((far_ = sqrtf(far_)) > 300) for (int i = 0; i < 3; i++) e[3 + i] = view_head[i] + (e[3 + i] - view_head[i]) * 300 / far_; }          /* (where it looks trails behind after a jump: near him now, or it would turn there) */
     for (int i = 0; i < 6; i++) view_seen[i] = e[i];          /* (close to him: a little from above) */

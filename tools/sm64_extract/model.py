@@ -77,7 +77,7 @@ class Course:
             nor = [c - 256 if c > 127 else c for c in (r, g, b)] if st['lit'] and (r, g, b) != (255, 255, 255) else None          # (all white is a colour, no direction: pictures without light)
             if st.get('gen') and tex and nor: u, v = (nor[0] / 254 + .5) * 32 * st['size'][0] / st.get('uv', (1, 1))[0], (.5 - nor[1] / 254) * 32 * st['size'][1] / st.get('uv', (1, 1))[1]      # (a mirror: seen from the front)
             if st['comb'] == 'G_CC_FADEA' and tex: r, g, b = st.get('envc', (255, 255, 255))          # (the picture in the colour that is set, not the corners': flames, the glow of torches)
-            if 'DECAL' in st['comb'] and tex: r = g = b = 255; nor = nor if st.get('gen') else None          # (the bare picture: what stands at the corners is not looked at. The wings of the cap have black there; metal is a mirror and stays round)
+            if 'DECAL' in st['comb'] and tex: r = g = b = 255; nor = nor if st.get('gen') and not tex.startswith('star_') else None          # (the bare picture: what stands at the corners is not looked at. The wings of the cap have black there; metal is a mirror and stays round; a star shines by itself, or a blue light makes it green)
             row.append([x, y, z, u / 32 * st.get('uv', (1, 1))[0] / st['size'][0], v / 32 * st.get('uv', (1, 1))[1] / st['size'][1], *(st['col'] if nor and st['comb'] != 'G_CC_FADEA' else (r, g, b)), al, *(nor or (0, 0, 0))])
         m['corners'] += row + (row[::-1] if st.get('two') else [])
 

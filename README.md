@@ -60,9 +60,10 @@ Long jump: run, crouch, then jump. Backflip: stand still, crouch, then jump. You
 
 Where both games have their own version of something, you can pick. So far:
 
-- Sky, trees and coins
+- Sky, trees, coins and shadows
 - The camera: Mario 64's or Odyssey's
-- The star select page before a course
+- The star select page before a course, and the page after a star
+- The star pickup: Mario 64's dance or Odyssey's
 - Cappy's remarks
 - Mario's moves
 - How swimming looks
@@ -76,9 +77,7 @@ A window asks you before the first start. Open `Choices.exe` to change your mind
 
 ## What is still missing
 
-- The game over screen, and Mario falling out of a painting. He is simply back in the castle, with four new lives after the last one.
-- Mario 64's own star dance. You see Odyssey's.
-- A choice of shadows and Mario's look, and pictures in the choices window.
+- A choice of Mario's look, and pictures in the choices window.
 
 Known problems:
 

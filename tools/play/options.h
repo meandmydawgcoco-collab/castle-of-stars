@@ -7,12 +7,15 @@
     X(MOVES, "moves", "Mario's moves", "Mario 64|Odyssey", 0, 0, 1) \
     X(SLIDES, "slides", "Moves on the long slides", "Mario 64|As everywhere else", 0, 0, 0) \
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
+    X(SHADOWS, "shadows", "Shadows", "Round spots (Mario 64)|Cast by the light (Odyssey)", 0, 1, 1) \
     X(HUD, "hud", "Health display", "Mario 64|Odyssey", 0, 0, 1) \
     X(SOUND, "sound", "Sound effects", "Mario 64|Odyssey|Both", 0, 0, 1) \
     X(CAMERA, "camera", "Camera", "Mario 64 (Lakitu)|Free (right stick)", 0, 1, 1) \
     X(TALK, "talk", "Speech", "On screen|Skipped", 0, 0, 0) \
     X(TITLE, "title", "Star name at the start", "Shown|Not shown", 0, 0, 0) \
     X(SELECT, "select", "Star select", "Choose a star (Mario 64)|Straight to the next star", 0, 0, 1) \
+    X(PAGE, "page", "After a star", "Score page (Mario 64)|Straight on", 0, 0, 1) \
+    X(DANCE, "dance", "Star pickup", "Mario 64|Odyssey", 0, 0, 1) \
     X(CAPPY, "cappy", "Cappy's remarks", "None (Mario 64)|Shown (Odyssey)", 0, 0, 1) \
     X(THROW, "throw", "Throwing Cappy", "No Cappy (Mario 64)|Yes (Odyssey)", 0, 0, 1) \
     X(TEXTURES, "textures", "Textures (from the next start)", "Mario 64|Render96", 0, 0, 0)
