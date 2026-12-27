@@ -7,3 +7,4 @@ ObjectData/CubeMapSeaWorldHomeRsvStage.szs
 ObjectData/CubeMapSnowWorldRace000Stage.szs
 ObjectData/PeachWorldCostumeRoom.szs
 ObjectData/PeachWorldHomeTree000.szs
+ObjectData/PictureBossForest.szs

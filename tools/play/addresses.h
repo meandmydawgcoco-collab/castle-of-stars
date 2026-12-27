@@ -17,6 +17,7 @@ static const uint64_t POUND[] = { 0x12b2e80 };
 #define HP_NOW 0x4e48e0             /* PlayerHitPointData: health now, the most (3, 6 or 9), the usual most; Odyssey 1.4.1 */
 #define HP_MOST 0x4e48f0
 #define HP_USUAL 0x4e4930
+#define KIDS 0x4ddb90          /* is it assist mode? (asked by a layout) */
 #define AIR 0x190                    /* in Odyssey's Mario: his air (1 full .. 0), then how many frames he is under water */
 #define TURNPOSE 0x12ef950           /* what a pose of place, turn and size begins with (its table of functions) */
 #define BODYPOSE 0x12efe90          /* the kind of place record Mario's drawn body has: place, turn, down, size */

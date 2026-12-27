@@ -18,7 +18,7 @@ for p in SITE.iterdir():
 add(ROOT / 'external/cc/small', 'compiler')
 for n in list(F):
     if '/include/c++/' in n: del F[n]          # (C only)
-add(ROOT / 'tools', 'tools', ('bot.py', 'watch.py', 'compare.py', 'sheet.py', 'reach.py', 'run.sh', 'near.sh', 'at.sh', 'try.sh', 'play/winmm.dll', 'play/start', 'play/a64.py', 'play/slowtest.py', 'play/stars.py', 'play/startable.py', 'original/sm64_save_file.bin', 'original/window.cpp', 'original/lives.py', 'converters/test_kcl.py', 'builder/pack.py', 'builder/setup.c', 'smo_inspect/look.py', 'ways'))
+add(ROOT / 'tools', 'tools', ('bot.py', 'watch.py', 'compare.py', 'sheet.py', 'reach.py', 'run.sh', 'near.sh', 'at.sh', 'try.sh', 'play/winmm.dll', 'play/start', 'play/a64.py', 'play/slowtest.py', 'play/stars.py', 'play/startable.py', 'original/sm64_save_file.bin', 'original/window.cpp', 'original/lives.py', 'converters/test_kcl.py', 'builder/pack.py', 'builder/packzip.py', 'builder/setup.c', 'smo_inspect/look.py', 'ways'))
 for n in ('README.md', 'for-nerds.md', 'LICENSE'): (ROOT / 'public' / n).is_file() and add(ROOT / 'public' / n, n)
 # --- nothing of the games ---
 OURS = {'.py', '.c', '.h', '.txt', '.def', '.png', '.cpp'}; BAD = (b'\x80\x37\x12\x40', b'\x37\x80\x40\x12', b'\x40\x12\x37\x80', b'Yaz0', b'SARC', b'FRES', b'BNTX', b'FSHA', b'PFS0', b'NSO0', b'HEAD')

@@ -26,6 +26,7 @@ def found(path):
     if n == 1: return im
     a = np.asarray(big).astype(float); a[..., :3] *= a[..., 3:] / 255; q = np.dstack([np.asarray(Image.fromarray(a[..., c].astype(np.float32)).resize((w * n, h * n), Image.BOX if big.width % (w * n) == 0 and big.height % (h * n) == 0 else Image.LANCZOS)) for c in range(4)])          # (weighed by how solid it is, or edges turn dark)
     flat = np.asarray(big.convert('RGB').resize((w * n, h * n), Image.BOX)).astype(float); q[..., :3] = np.where(q[..., 3:] > 1, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), flat)
+    if np.asarray(im)[..., 3].min() > 247: q[..., 3] = 255          # (solid in Mario 64, so solid here: the pack's walls of Jolly Roger Bay are not quite, at their edges)
     return Image.fromarray(np.clip(q, 0, 255).round().astype(np.uint8), 'RGBA')
 def together(paths):
     """pictures that belong together (halves, layers): (how many times the old size, the same for all; the pictures)"""

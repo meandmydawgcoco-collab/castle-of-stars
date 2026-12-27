@@ -12,16 +12,24 @@
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
     X(AIR, "air", "Air under water", "Slowly, one piece at a time (Mario 64)|Odyssey", 0, 0, 1) \
     X(SHADOWS, "shadows", "Shadows", "Round spots (Mario 64)|Cast by the light (Odyssey)", 0, 1, 1) \
+    X(BELLY, "belly", "Sliding with Odyssey's moves", "Odyssey|Mario 64, with belly slides", 1, 1, 1) \
+    X(STEER, "steer", "Steering while sliding", "Mario 64|Easier", 0, 1, 1) \
+    X(FAR, "far", "Things far away", "Hidden (Mario 64)|Always seen", 1, 1, 1) \
     X(HUD, "hud", "Health display", "Mario 64|Odyssey", 0, 0, 1) \
     X(SOUND, "sound", "Sound effects", "Mario 64|Odyssey|Both", 0, 0, 1) \
     X(CAMERA, "camera", "Camera", "Mario 64 (Lakitu)|Free (right stick)", 0, 1, 1) \
     X(TALK, "talk", "Speech", "On screen|Skipped", 0, 0, 0) \
     X(TITLE, "title", "Star name at the start", "Shown|Not shown", 0, 0, 0) \
     X(SELECT, "select", "Star select", "Choose a star (Mario 64)|Straight to the next star", 0, 0, 1) \
+    X(STAY, "stay", "A star was taken", "Back to the castle (Mario 64)|Same level again, for the next star", 0, 0, 0) \
     X(PAGE, "page", "After a star", "Score page (Mario 64)|Straight on", 0, 0, 1) \
     X(DANCE, "dance", "Star pickup", "Mario 64|Odyssey", 0, 0, 1) \
     X(CAPPY, "cappy", "Cappy's remarks", "None (Mario 64)|Shown (Odyssey)", 0, 0, 1) \
     X(THROW, "throw", "Throwing Cappy", "No Cappy (Mario 64)|Yes (Odyssey)", 0, 0, 1) \
+    X(HOLD, "hold", "Cappy stays while Y is held", "2 seconds (Odyssey)|6 seconds|As long as held", 1, 1, 1) \
+    X(POUND, "pound", "Y after a ground pound", "Throws Cappy (Odyssey)|Rolls, for half a second|Rolls, for a second", 0, 0, 0) \
+    X(DIVE, "dive", "Into a painting", "Mario 64: at once|Odyssey: he dives in", 0, 0, 1) \
+    X(GUIDE, "guide", "Arrow to the star", "Only in assist mode|Always|Never", 0, 0, 0) \
     X(TEXTURES, "textures", "Textures (from the next start)", "Mario 64|Render96", 0, 0, 0)
 enum {
 #define X(id, key, label, choices, a, b, c) O_##id,
@@ -42,7 +50,7 @@ static wchar_t opt_file[MAX_PATH];
 static int opt_count(int o) { int n = 1; for (const char *p = OPT[o].choices; *p; p++) n += *p == '|'; return n; }
 static void opt_set(const char *k, int v) { for (int i = 0; i < O_COUNT; i++) if (!strcmp(k, OPT[i].key) && v >= 0 && v < opt_count(i)) OPT[i].v = v; }
 static void opt_other(void) { const wchar_t *e = _wgetenv(L"CASTLE_OPTIONS"); if (e && *e) wcsncpy(opt_file, e, MAX_PATH - 1); }          /* (the Setup's warm-up has its own: the player's stay untouched whatever happens to it) */
-static void opt_load(void) { FILE *f = _wfopen(opt_file, L"r"); char k[40]; int v; if (f) { while (fscanf(f, "%39s %d", k, &v) == 2) opt_set(k, v); fclose(f); }
+static void opt_load(void) { FILE *f = _wfopen(opt_file, L"r"); char k[40]; int v; if (f) { int told = 0; while (fscanf(f, "%39s %d", k, &v) == 2) opt_set(k, v), told |= !strcmp(k, "dive"); fclose(f); if (!told) OPT[O_DIVE].v = OPT[O_MOVES].v; }          /* (a file from before there was a dive: whose moves he has decides) */
     const char *e = getenv("SM64_OPT"); if (e) { char b[400]; snprintf(b, 400, "%s", e); for (char *p = strtok(b, ","); p; p = strtok(0, ",")) if (sscanf(p, "%39[^=]=%d", k, &v) == 2) opt_set(k, v); } }
 /* the pictures of the player's own Render96 pack are a second mod folder that goes before ours; with a dot in front of its name the port passes it by. Called before the game looks for mods */
 static void opt_textures(HINSTANCE me) {

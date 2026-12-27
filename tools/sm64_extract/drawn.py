@@ -22,5 +22,6 @@ for k, d in P.items():
         if 'transparent_star' in dl: m = [dict(x, see=120) for x in m]          # (a star he has already: its display list says 120 of 255)
         D['pieces'][dl] = {'n': n, 'who': d['who'][dl], 'materials': m}
     for q, n in d['solid'].items():
+        if q.startswith('rod'): continue          # (the poles that move: world.py makes those itself)
         name, s = q.rsplit(' ', 1); v, t, w = collision.read(M[name]); D['solid'][q] = {'n': n, 'scale': float(s), 'vertices': v, 'triangles': t}
     (OUT / f'{k}.json').write_text(json.dumps(D)); print(k, len(D['pieces']), 'pieces', len(D['solid']), 'solids', 'EMPTY' if bad else '', *bad, '| no picture:', *{m['texture'] for p in D['pieces'].values() for m in p['materials'] if m['texture'] and not m['file']})
