@@ -69,5 +69,8 @@ class Window:
         threading.Thread(target=work, daemon=True).start(); look()
     def preset(s, i): [s.v[k].set(p[i]) for k, _, _, p in s.T if k not in ('costume', 'cap')]; s.save()
     def save(s): write({k: v.get() for k, v in s.v.items()})
-    def go(s): s.save(); subprocess.Popen([str(HOME / 'Play Castle of Stars.exe')], cwd=HOME); s.t.destroy()
+    def go(s):
+        s.save()
+        if not os.environ.get('CASTLE_STARTED'): subprocess.Popen([str(HOME / 'Play Castle of Stars.exe')], cwd=HOME)          # (else the program that opened us goes on by itself)
+        s.t.destroy()
 if __name__ == '__main__': Window('--first' in sys.argv).t.mainloop()

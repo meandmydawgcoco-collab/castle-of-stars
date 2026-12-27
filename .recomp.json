@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Super Mario 64",
+  "system": "N64",
+  "type": "recomp",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "approach": "Super Mario 64's decompiled code, compiled natively, runs inside the Super Mario Odyssey PC recompilation; levels are converted on the player's PC from their own two games",
+  "original": { "region": "USA" },
+  "launchers": [{ "path": "recomplauncher.json" }],
+  "help": ["Playtesting and bug reports", "Feature requests"],
+  "maintainers": [{ "name": "meandmydawgcoco-collab", "link": "https://github.com/meandmydawgcoco-collab" }]
+}

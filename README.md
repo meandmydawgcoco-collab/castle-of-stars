@@ -14,6 +14,10 @@ You bring both games yourself. Nothing from either game is in this download.
 
 ## How to install
 
+**With RecompLauncher:** install Castle of Stars there, choose your two games, and it builds the rest by itself.
+
+**On your own:**
+
 1. Download `Castle-of-Stars-Setup.exe` and put it in a folder of its own.
 2. Double-click it.
 3. Pick your Mario 64 ROM, then the folder that holds `SuperOdysseyRecomp.exe`.

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Castle of Stars (Super Mario 64 in Super Mario Odyssey)",
+  "repo": "meandmydawgcoco-collab/castle-of-stars",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your own Super Mario 64 ROM, the US version (.z64, .n64 or .v64)",
+      "formats": [{ "type": "file", "extensions": ["z64", "n64", "v64"] }],
+      "check": { "n64_id": "SM" }
+    },
+    {
+      "id": "port",
+      "label": "Your Super Odyssey PC Recomp 1.6.0 folder",
+      "help": "The folder with SuperOdysseyRecomp.exe, set up with your own Super Mario Odyssey 1.4.1 and started at least once. It stays as it is.",
+      "role": "other",
+      "formats": [{ "type": "folder" }]
+    },
+    {
+      "id": "pack",
+      "label": "Render96 HD texture pack (not needed)",
+      "help": "Only if you already have its .zip: sharper pictures, switched on and off in the game's settings.",
+      "role": "other",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["zip"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["Castle of Stars.exe"],
+    "args": ["--prepare", "--game={input:game}", "--port={input:port}", "--pack={input:pack}"],
+    "label": "Building the game from your own two games (15 to 45 minutes, needs 6 GB free)",
+    "done": ["{data}/built.txt"],
+    "options": [
+      {
+        "id": "source",
+        "label": "Fetch Mario 64's open program code",
+        "note": "About 11 MB from GitHub (Render96ex). The build needs it; no game files are in it.",
+        "args": ["--source"],
+        "required": true
+      }
+    ]
+  },
+  "start": { "program": ["Castle of Stars.exe"], "args": ["--play"], "opens": "game" },
+  "saves": ["{data}/save/save_0", "{data}/port/sm64_save_file.bin", "{data}/port/mario64-options.txt"],
+  "folders": { "logs": [{ "path": "{data}" }] },
+  "actions": [
+    { "id": "logs", "label": "Log folder", "help": "build-log.txt is the build's, save/last-run.txt the last run's. Please add them when you report a bug.", "open": "logs" }
+  ],
+  "mods": false,
+  "system": { "windows": { "version": "10", "graphics": { "vulkan": "1.3" } } },
+  "exit_codes": { "0": "ok" }
+}

@@ -1,8 +1,9 @@
 /* Play Mario 64 in Odyssey.exe: starts the port with the mod, its own save and its own settings */
 #include <windows.h>
 #include <stdio.h>
-static wchar_t H[MAX_PATH];
+static wchar_t H[MAX_PATH], I[MAX_PATH];          /* H: where the game is built and saved; I: where this program, its Python and its tools are. The same folder, but not under RecompLauncher (RECOMPLAUNCHER_DATA) */
 static wchar_t *at(const wchar_t *p) { static wchar_t b[8][MAX_PATH]; static int i; wchar_t *q = b[i = (i + 1) & 7]; swprintf(q, MAX_PATH, L"%ls\\%ls", H, p); return q; }
+static wchar_t *in(const wchar_t *p) { static wchar_t b[4][MAX_PATH]; static int i; wchar_t *q = b[i = (i + 1) & 3]; swprintf(q, MAX_PATH, L"%ls\\%ls", I, p); return q; }
 static int there(const wchar_t *p) { return GetFileAttributesW(p) != INVALID_FILE_ATTRIBUTES; }
 /* A slow start (the graphics driver builds what it needs, above all the first time) is black: after a few seconds a small window says so, until the game says that Mario stands there (director.c, CASTLE_READY) */
 static LRESULT CALLBACK says(HWND w, UINT m, WPARAM a, LPARAM b) {
@@ -16,10 +17,21 @@ static void slow_start(HANDLE game, HANDLE ready, HINSTANCE in) {
     HWND w = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, k.lpszClassName, L"Castle of Stars", WS_POPUP, (GetSystemMetrics(SM_CXSCREEN) - x) / 2, (GetSystemMetrics(SM_CYSCREEN) - y) / 2, x, y, 0, 0, in, 0); if (!w) return; ShowWindow(w, SW_SHOWNOACTIVATE);
     for (DWORD t = GetTickCount(); GetTickCount() - t < 600000;) { DWORD r = MsgWaitForMultipleObjects(2, h, FALSE, 1000, QS_ALLINPUT); if (r == WAIT_OBJECT_0 || r == WAIT_OBJECT_0 + 1) break; MSG m; while (PeekMessageW(&m, 0, 0, 0, PM_REMOVE)) TranslateMessage(&m), DispatchMessageW(&m); SetWindowPos(w, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE); }
     DestroyWindow(w); }
+/* one of our Python tools; wait: until it is done, its messages go where ours go */
+static int tool(const wchar_t *exe, const wchar_t *py, const wchar_t *args, int wait) {
+    static wchar_t w[32768]; if (!there(in(exe)) || !there(in(py))) return -1; if (swprintf(w, 32768, L"\"%ls\" -u \"%ls\" %ls", in(exe), in(py), args) < 0) return -1;
+    SetEnvironmentVariableW(L"CASTLE_HOME", H); SetEnvironmentVariableW(L"PYTHONHOME", 0); SetEnvironmentVariableW(L"PYTHONPATH", 0); SetEnvironmentVariableW(L"PYTHONUTF8", L"1"); SetEnvironmentVariableW(L"PYTHONDONTWRITEBYTECODE", L"1");
+    STARTUPINFOW s = {sizeof s}; PROCESS_INFORMATION p; s.dwFlags = STARTF_USESTDHANDLES; s.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE); s.hStdError = GetStdHandle(STD_ERROR_HANDLE);
+    HANDLE j = 0; if (wait) { j = CreateJobObjectW(0, 0); JOBOBJECT_EXTENDED_LIMIT_INFORMATION l = {0}; l.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(j, JobObjectExtendedLimitInformation, &l, sizeof l); }          /* (stopped with us) */
+    if (!CreateProcessW(0, w, 0, 0, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, 0, I, &s, &p)) return -1; if (j) AssignProcessToJobObject(j, p.hProcess); ResumeThread(p.hThread); if (!wait) return 0;
+    DWORD r = 1; WaitForSingleObject(p.hProcess, INFINITE); GetExitCodeProcess(p.hProcess, &r); return r; }
 int WINAPI wWinMain(HINSTANCE a, HINSTANCE b, PWSTR c, int d) {
-    GetModuleFileNameW(0, H, MAX_PATH); *wcsrchr(H, L'\\') = 0;
+    GetModuleFileNameW(0, I, MAX_PATH); *wcsrchr(I, L'\\') = 0; DWORD n_ = GetEnvironmentVariableW(L"RECOMPLAUNCHER_DATA", H, MAX_PATH); int led = n_ > 0 && n_ < MAX_PATH; if (!led) wcscpy(H, I); for (wchar_t *q = H; *q; q++) if (*q == L'/') *q = L'\\';
+    if (!wcsncmp(c, L"--prepare", 9)) return tool(L"python\\python.exe", L"tools\\builder\\launcher.py", c, 1);
+    if (!led && !there(at(L"port\\SuperOdysseyRecomp.exe")) && !tool(L"python\\pythonw.exe", L"tools\\builder\\window.py", L"", 0)) return 0;          /* (not built yet, and nobody else does it: the builder's window) */
     if (!there(at(L"port\\SuperOdysseyRecomp.exe")) || !there(at(L"port\\mods\\SM64InOdyssey\\romfs"))) { MessageBoxW(0, L"The game's folder isn't complete: 'port' with the mod inside should be next to this file.", L"Castle of Stars", MB_ICONERROR); return 1; }
     wchar_t me_[MAX_PATH]; GetModuleFileNameW(0, me_, MAX_PATH); int ask = !_wcsicmp(wcsrchr(me_, L'\\') + 1, L"Choices.exe");          /* the same program under a second name opens the choices */
+    if (led && !ask && !there(at(L"port\\mario64-options.txt"))) { SetEnvironmentVariableW(L"CASTLE_STARTED", L"1"); tool(L"python\\pythonw.exe", L"tools\\builder\\choices.py", L"--first", 1); if (!there(at(L"port\\mario64-options.txt"))) return 0; }          /* (the launcher waits for us, so we wait for the choices and go on) */
     if ((ask || !there(at(L"port\\mario64-options.txt"))) && there(at(L"python\\pythonw.exe")) && there(at(L"tools\\builder\\choices.py"))) {
         STARTUPINFOW s = {sizeof s}; PROCESS_INFORMATION p; wchar_t w[MAX_PATH * 3]; swprintf(w, MAX_PATH * 3, L"\"%ls\" \"%ls\"%ls", at(L"python\\pythonw.exe"), at(L"tools\\builder\\choices.py"), ask ? L"" : L" --first");
         SetEnvironmentVariableW(L"CASTLE_HOME", H); SetEnvironmentVariableW(L"PYTHONHOME", 0); SetEnvironmentVariableW(L"PYTHONPATH", 0); if (CreateProcessW(0, w, 0, 0, FALSE, 0, 0, H, &s, &p) || ask) return 0; }
@@ -39,5 +51,6 @@ int WINAPI wWinMain(HINSTANCE a, HINSTANCE b, PWSTR c, int d) {
     STARTUPINFOW s = {sizeof s}; PROCESS_INFORMATION p; s.dwFlags = STARTF_USESTDHANDLES; s.hStdOutput = s.hStdError = l; wchar_t cmd[MAX_PATH + 4]; swprintf(cmd, MAX_PATH + 4, L"\"%ls\"", at(L"port\\SuperOdysseyRecomp.exe"));
     if (!CreateProcessW(0, cmd, 0, 0, TRUE, CREATE_NO_WINDOW, 0, at(L"port"), &s, &p)) { MessageBoxW(0, L"The game didn't start.", L"Castle of Stars", MB_ICONERROR); return 1; }
     if (ready) slow_start(p.hProcess, ready, a);
+    if (led) { DWORD r = 0; WaitForSingleObject(p.hProcess, INFINITE); GetExitCodeProcess(p.hProcess, &r); return r; }          /* (its play time ends with the game) */
     return 0;
 }
