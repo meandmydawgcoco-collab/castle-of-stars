@@ -684,12 +684,12 @@ def ways(st, course, area, d, col, V):
     for o in d['objects']:
         if o['beh'] == 'bhvExitPodiumWarp': x, y, z = o['pos']; go((x - 101, y - 10, z - 101), (x + 102, y + 150, z + 102), ['ttm', 1, 20]); continue          # (down in the hole on the stand at the slide's end)
         if o['beh'] in ('bhvDoorWarp', 'bhvWarp', 'bhvWarpPipe') and o['from'] in ('special', 'script'):
-            n = (o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']; w = d['warps'].get(str(n)); r = 135 if o['beh'] == 'bhvDoorWarp' else max(((o['param'] >> 24) & 255) * 10 if o['from'] == 'script' else 60, 60); x, y, z = o['pos']
+            n = (o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']; w = d['warps'].get(str(n)); r = 115 if o['beh'] == 'bhvDoorWarp' else max(((o['param'] >> 24) & 255) * 10 if o['from'] == 'script' else 60, 60); x, y, z = o['pos']
             if o['beh'] == 'bhvDoorWarp' and CORE_ and course in ('castle_inside', 'castle_grounds', 'castle_courtyard'):          # (Mario 64's own door: told to be shut, unlocked, opened; once he is through, director.c puts him into a zone far above)
                 if w and (LEVEL.get(w[0], w[0]), w[1]) in STAGE: go((16000 + 5000 * n - 2000, 25000, -2000), (16000 + 5000 * n + 2000, 29000, 2000), w); POOL.append(f'stage {st.name} 0 0'); POOL.append(f'door {n}')
                 else: print('   closed:', course, w)
                 continue
-            if o['beh'] == 'bhvWarpPipe': go((x - 95, y + 175, z - 95), (x + 95, y + 330, z + 95), w); continue          # (standing on it)
+            if o['beh'] == 'bhvWarpPipe': go((x - 87, y - 10, z - 87), (x + 87, y + 50, z + 87), w); continue          # (it is hollow: down in it, as the original's, 50 wide and high and he 37; on its rim he only stands)
             if o['pos'] == [2013, 768, -2014]: go((1760, 750, -2190), (2080, 950, -1950), w); continue            # (the slide's alcove is a little low for this Mario: its mouth is enough)
             if w and (LEVEL.get(w[0], w[0]), w[1]) != here: door = o['beh'] == 'bhvDoorWarp' or o['pos'] == [1963, 819, 1280]; go((x - r, y - (160 if o['pos'] == [6735, 3681, 99] else 10), z - r), (x + r, y + (220 if door else 50), z + r), w)      # (a hole's: only down in it, as low as the original's own 50: at 220 the cabin's chimney took him from the roof)
     if (course, area) == ('castle_inside', 1) and ('totwc', 1) in STAGE: go((16000 + 45000 - 2000, 25000, -2000), (16000 + 45000 + 2000, 29000, 2000), ('totwc', 1, 10))          # (way 9: up into the light)

@@ -11,9 +11,13 @@ static struct { uint64_t actor, name; int hid; } BODY[64]; static volatile LONG 
 static int living(uint64_t m) { uint64_t t, k, v; if (!m || IsBadReadPtr((void *)m, 0x98)) return 0; t = *(uint64_t *)m; k = *(uint64_t *)(m + 0x90); if (t < 0x7000000000ull || t >= 0x7008000000ull || !k || (k & 7) || IsBadReadPtr((void *)k, 0x1c)) return 0; v = *(uint64_t *)(k + 8); return v >= 0x7000000000ull && v < 0x7008000000ull && *(uint32_t *)(k + 24) < 10000000; }
 static volatile int lives_ours, goes_on;          /* 1: this is one of our levels, 2: and it is played */
 static int lives(void) { static uint32_t was; uint64_t m = *(uint64_t *)(B + MARIO), k; if (hide_off || !living(m) || IsBadReadPtr((void *)(m + 0x90), 8) || !(k = *(uint64_t *)(m + 0x90)) || IsBadReadPtr((void *)(k + 24), 4)) return 0; uint32_t s = *(uint32_t *)(k + 24); int on = s != was || show_now; was = s; return on; }
+/* the metal cap on Odyssey's Mario: a second Mario in Odyssey's own metal outfit, made with him and hidden (metal_make, below) */
+static volatile int metal_on; static struct { uint64_t him, of; volatile int n; struct { uint64_t actor, name; int hid; } a[48]; } METAL_;
+static void metal_now(uint64_t *c, int on);
 static void hide_now(uint64_t *c, int on) {
     if (!on || bodies_busy || !nbodies || *(uint64_t *)(B + MARIO) != body_of) return; void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep);
     for (int i = 0; i < nbodies; i++) { uint64_t a = BODY[i].actor, fl; if (IsBadReadPtr((void *)a, 0x108) || *(uint64_t *)(a + 0x48) != BODY[i].name) continue; fl = *(uint64_t *)(a + 0x100); if (IsBadReadPtr((void *)fl, 8)) continue; int hidden = ((uint8_t *)fl)[5], want = hide_want;
+        if (metal_on && METAL_.n) want = 1;          /* (the metal one stands for him) */
         if (want && !hidden) { c[0] = a; call(c, 0x7000000000ull + HIDEMODEL); BODY[i].hid = 1; } else if (!want && hidden && BODY[i].hid) { c[0] = a; call(c, 0x7000000000ull + SHOWMODEL); BODY[i].hid = 0; } }
     memcpy(c, keep, sizeof keep); }
 /* With Odyssey's moves he has eight too, counted here: Mario 64's creatures take what they take there (hit8, set by the director), coins give one back, Odyssey's own dangers take three.
@@ -140,7 +144,11 @@ static void still_now(uint64_t *c) {
 /* our parts more or less see-through, by Odyssey's own way (its Mario before the camera): the director queues, the game's thread tells them */
 static struct { uint64_t actor, name; float a; } FAINT[1024]; static volatile LONG faint_in, faint_out;
 static volatile int body_solid = 255; static void (*solid_was)(uint64_t *);          /* (Odyssey tells its own Mario in every picture how solid he is, before the camera: never more than the vanish cap lets him) */
-static void solid_ours(uint64_t *c) { float *v = (float *)(c + 64); int b = body_solid; if (b < 255 && v[0] > b / 255.f) for (int i = 0; i < nbodies; i++) if (BODY[i].actor == c[0]) { v[0] = b / 255.f; break; } solid_was(c); }
+/* Odyssey sets its Mario upright in every picture. Where Mario 64's leans (in flight, in water), his turn is written on the game's own thread, after that and before he is drawn: from ours it was chance who came last, and he jumped between the two */
+static struct { volatile LONG ver; volatile uint64_t mario, until; float q[4]; } LEAN;
+static void lean_now(uint64_t actor) {          /* (the drawn body and its outline have a turn of their own of the same kind as his; what hangs on them, hair and hat, follows by itself) */
+    LONG v = LEAN.ver; uint64_t me = LEAN.mario, pose = r64(actor + 0x50); float q[4]; if (!me || v & 1 || r64(B + FRAME) > LEAN.until || r64(B + MARIO) != me || r64(pose) != 0x7000000000ull + BODYPOSE) return; memcpy(q, LEAN.q, 16); MemoryBarrier(); if (v == LEAN.ver) wr(pose + 0x14, q, 16); }
+static void solid_ours(uint64_t *c) { if (LEAN.mario) for (int i = 0; i < nbodies; i++) if (BODY[i].actor == c[0]) { lean_now(c[0]); break; } float *v = (float *)(c + 64); int b = body_solid; if (b < 255 && v[0] > b / 255.f) for (int i = 0; i < nbodies; i++) if (BODY[i].actor == c[0]) { v[0] = b / 255.f; break; } solid_was(c); }
 static void faint_now(uint64_t *c) {
     if (faint_in == faint_out) return; void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31], vec[64]; memcpy(keep, c, sizeof keep); memcpy(vec, c + 64, sizeof vec);
     for (int n = 0; faint_out != faint_in && n < 200; n++) { int i = faint_out & 1023; uint64_t a = FAINT[i].actor, t, m; float v[4] = { FAINT[i].a }; 
@@ -149,7 +157,7 @@ static void faint_now(uint64_t *c) {
     memcpy(c, keep, sizeof keep); memcpy(c + 64, vec, sizeof vec); }
 static volatile LONG punch_want; static volatile int keeps; static volatile uint64_t keeps_until;          /* 1: something to lift is before him, 2: somebody talks to him */
 static void pad_ours(uint64_t *c) {
-    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), aim_now(c), set_now(c), dance_text(c), end_now(c), fade_now(c), anim_now(c); still_now(c); eight_now(); } }
+    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); metal_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), aim_now(c), set_now(c), dance_text(c), end_now(c), fade_now(c), anim_now(c); still_now(c); eight_now(); } }
     int *ax = (int *)(s + 16); uint64_t *b = (uint64_t *)(s + 8);
     { static int warm = -1, walk; if (warm < 0) warm = getenv("CASTLE_WARM") != 0; if (warm) { uint64_t f = *(volatile uint64_t *)(B + FRAME); if (!lives_ours) { if (f > 800 && f % 120 < 8) *b |= 1; } else if (goes_on && f % 30 == 0) walk = GetFileAttributesA(getenv("CASTLE_WARM")) != INVALID_FILE_ATTRIBUTES; if (goes_on && !walk) { float l = hypotf(view_raw[3] - view_raw[0], view_raw[5] - view_raw[2]); if (l > 1 && view_raw[1] - view_raw[4] > .04f * l) ax[3] = 16000; }          /* (up, that the sky is in the pictures) */ if (walk && goes_on) { ax[0] = f % 400 < 200 ? 13000 : -13000; ax[1] = f % 800 < 400 ? 16000 : -16000; } } }          /* (the Setup's last step, warm.py: nobody is there to press A, and he looks around once the file it names is there, after the pictures) */
     PADNOW.b = *b; PADNOW.lx = ax[0]; PADNOW.ly = ax[1]; PADNOW.rx = ax[2]; PADNOW.ry = ax[3];
@@ -252,6 +260,69 @@ static void hook_cappy(void) {
     if (!f || memcmp(f, head, 12) || !(t = VirtualAlloc(0, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE))) { if (LOG) { fprintf(LOG, "Cappy: another version"); for (int i = 0; f && i < 16; i++) fprintf(LOG, " %02x", f[i]); fprintf(LOG, "\n"); } return; }
     uint64_t back = (uint64_t)f + 12, to = (uint64_t)cap_ours; memcpy(t, head, 12); memcpy(t + 12, "\xFF\x25\0\0\0\0", 6); memcpy(t + 18, &back, 8); cap_was = (void *)t; uint8_t j[12] = { 0x48, 0xB8 }; memcpy(j + 2, &to, 8); j[10] = 0xFF; j[11] = 0xE0;
     if (VirtualProtect(f, 12, PAGE_EXECUTE_READWRITE, &o)) { memcpy(f, j, 12); VirtualProtect(f, 12, o, &o); FlushInstructionCache(H, f, 12); if (LOG) fprintf(LOG, "Cappy: ours\n"); } }
+/* what Mario wears: two functions of Odyssey's tell the name of his outfit and of his cap out of the save, to all who build him. The names there are the player's choice, just before they are read */
+static void (*wear_was[2])(uint64_t *);
+static const char *worn(int cap) {
+    const char *cloth = CLOTHES[opt(O_COSTUME)]; if (!cap) return cloth; if (opt(O_CAP)) return CAPS[opt(O_CAP)];
+    for (int i = 1; i < (int)(sizeof CAPS / sizeof *CAPS); i++) if (!strcmp(CAPS[i], cloth)) return cloth; return "Mario"; }
+static void wear(uint64_t *c, int cap) {
+    uint64_t file = r64(c[0] + 0x20), text = file ? r64(file + (cap ? 0x778 : 0x720)) : 0; const char *n = worn(cap); char is[40] = { 0 };
+    if (text && rd(text, is, 39) && !memcmp(is, "Mario", 5) && strcmp(is, n)) { wr(text, n, strlen(n) + 1); if (LOG) fprintf(LOG, "wears: %s %s, was %s\n", cap ? "cap" : "outfit", n, is), fflush(LOG); } }
+static void wear_cloth(uint64_t *c) { wear(c, 0); wear_was[0](c); }
+static void wear_cap(uint64_t *c) { wear(c, 1); wear_was[1](c); }
+static void hook_wear(void) {
+    static const uint8_t head[15] = { 0x55, 0x41, 0x56, 0x56, 0x57, 0x53, 0x48, 0x83, 0xEC, 0x20, 0x48, 0x8D, 0x6C, 0x24, 0x20 }; static const uint32_t at[2] = { 0x4d67f0, 0x4d6840 }; void *ours[2] = { wear_cloth, wear_cap }; if (!GetModuleHandleW(L"odyssey_game.dll")) return;
+    for (int k = 0; k < 2; k++) { uint8_t *f = compiled(at[k]), *t; DWORD o;
+        if (!f || memcmp(f, head, 15) || !(t = VirtualAlloc(0, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE))) { if (LOG) { fprintf(LOG, "outfits: another version"); for (int i = 0; f && i < 24; i++) fprintf(LOG, " %02x", f[i]); fprintf(LOG, "\n"); } return; }
+        uint64_t back = (uint64_t)f + 15, to = (uint64_t)ours[k]; memcpy(t, head, 15); memcpy(t + 15, "\xFF\x25\0\0\0\0", 6); memcpy(t + 21, &back, 8); wear_was[k] = (void *)t; uint8_t j[12] = { 0x48, 0xB8 }; memcpy(j + 2, &to, 8); j[10] = 0xFF; j[11] = 0xE0;
+        if (VirtualProtect(f, 12, PAGE_EXECUTE_READWRITE, &o)) { memcpy(f, j, 12); VirtualProtect(f, 12, o, &o); FlushInstructionCache(H, f, 12); if (LOG) fprintf(LOG, "outfits: ours\n"); } } }
+/* one of the game's functions goes to ours first; was: the way to the original. Only the usual beginnings (registers put away, room made) are moved, whole instructions, 12 bytes at least */
+static int hook_any(const char *what, uint32_t at, void *ours, void *was) {
+    uint8_t *f = GetModuleHandleW(L"odyssey_game.dll") ? compiled(at) : 0, *t; DWORD o; int n = 0; while (f && n < 12) { uint8_t *b = f + n; int l = b[0] >= 0x50 && b[0] < 0x58 ? 1 : b[0] == 0x41 && b[1] >= 0x50 && b[1] < 0x58 ? 2 : b[0] == 0x48 && b[1] == 0x83 && b[2] == 0xEC ? 4 : b[0] == 0x48 && b[1] == 0x81 && b[2] == 0xEC ? 7 : b[0] == 0x48 && b[1] == 0x8D && b[2] == 0x6C && b[3] == 0x24 ? 5 : b[0] == 0x48 && b[1] == 0x8D && b[2] == 0xAC && b[3] == 0x24 ? 8 : (b[0] | 5) == 0x4D && b[1] == 0x89 && b[2] >= 0xC0 ? 3 : 0; if (!l) break; n += l; }
+    if (n < 12 || !(t = VirtualAlloc(0, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE))) { if (LOG) { fprintf(LOG, "%s: another version", what); for (int i = 0; f && i < 32; i++) fprintf(LOG, " %02x", f[i]); fprintf(LOG, "\n"); } return 0; }
+    uint64_t back = (uint64_t)f + n, to = (uint64_t)ours; memcpy(t, f, n); memcpy(t + n, "\xFF\x25\0\0\0\0", 6); memcpy(t + n + 6, &back, 8); *(void **)was = t; uint8_t j[12] = { 0x48, 0xB8 }; memcpy(j + 2, &to, 8); j[10] = 0xFF; j[11] = 0xE0;
+    if (!VirtualProtect(f, 12, PAGE_EXECUTE_READWRITE, &o)) return 0; memcpy(f, j, 12); VirtualProtect(f, 12, o, &o); FlushInstructionCache(H, f, 12); if (LOG) fprintf(LOG, "%s: ours\n", what); return 1; }
+/* Odyssey makes its Mario with one function (object, how things begin, outfit, cap, sounds, closet). Right after him the same once more, in its metal outfit. Whoever made him hears nothing of it */
+#define BUILDMARIO 0x3e6700
+#define GAMENEW 0x93e810
+#define JOINTMTX 0x663690            /* the place of a joint by its name, twelve numbers in the model's own memory */
+static void (*build_was)(uint64_t *), (*calc_was)(uint64_t *);
+static void metal_make(uint64_t *c) {
+    void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t in[31], out[31]; memcpy(in, c, sizeof in); METAL_.n = 0; build_was(c); memcpy(out, c, sizeof out);
+    c[0] = 0x108; call(c, 0x7000000000ull + GAMENEW); uint64_t a = c[0]; if (!a) { memcpy(c, out, sizeof out); return; } LONG n0 = made_n;
+    static char name[] = "Metal Mario", cloth[] = "Mario64Metal"; memcpy(c, in, sizeof in); c[0] = a; c[1] = (uint64_t)name; call(c, 0x7000000000ull + MAKEACTOR);
+    memcpy(c, in, sizeof in); c[0] = a; c[2] = c[3] = (uint64_t)cloth; build_was(c); int n = 0; METAL_.a[n].actor = a; METAL_.a[n].hid = 0; METAL_.a[n++].name = r64(a + 0x48);
+    for (LONG i = n0; i < made_n && n < 48; i++) { uint64_t v = made[i & 65535]; if (v == a || !v) continue; METAL_.a[n].actor = v; METAL_.a[n].hid = 0; METAL_.a[n++].name = r64(v + 0x48); }
+    METAL_.him = in[0]; METAL_.of = 0; METAL_.n = n; memcpy(c, out, sizeof out); if (LOG) { fprintf(LOG, "metal Mario: %d parts beside %llx\n", n, (unsigned long long)in[0]); for (int i = 0; i < n; i++) { char t[40] = { 0 }; rd(METAL_.a[i].name, t, 39); uint8_t f[8] = { 0 }; rd(r64(METAL_.a[i].actor + 0x100), f, 8); fprintf(LOG, "   %llx %s flags %d %d %d %d %d %d\n", (unsigned long long)METAL_.a[i].actor, t, f[0], f[1], f[2], f[3], f[4], f[5]); } fflush(LOG); } }
+/* he moves as the other does: after every step of the one's joints they are copied, and what hangs on them (head, hands, face) follows */
+/* His bones: laid over the metal one's at the end of every calculation of the metal model, whoever asked for it (four places in the game do). */
+static uint32_t MODELCALC = 0x6b9ec0; static void (*model_was)(uint64_t *);
+static void bones_ours(uint64_t *c) {
+    uint64_t mk = c[0]; model_was(c); static int in, told; if (in || !metal_on || !METAL_.n) return; uint64_t me = METAL_.a[0].actor, a = METAL_.him; if (mk != r64(me + 0x88)) return; in = 1; uint64_t keep[31], vec[64]; memcpy(keep, c, sizeof keep); memcpy(vec, c + 64, sizeof vec); void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL);
+    static const char *const J[] = { "AllRoot", "JointRoot", "Hip", "Spine1", "Spine2", "Head", "ShoulderL", "ArmL1", "ArmL2", "HandL", "ShoulderR", "ArmR1", "ArmR2", "HandR", "LegL1", "LegL2", "FootL", "ToeL", "LegR1", "LegR2", "FootR", "ToeR" }; int n = 0; uint64_t sk = r64(r64(r64(mk + 0x10)) + 0x38), w = r64(sk + 0x20), nb = r64(sk + 0x50) & 0xffff;
+    for (int i = 0; i < 22; i++) { uint64_t p[2]; for (int k = 0; k < 2; k++) { c[0] = k ? me : a; c[1] = (uint64_t)J[i]; call(c, 0x7000000000ull + JOINTMTX); p[k] = c[0]; } float m[12], t[16]; uint64_t at = (p[1] - r64(mk + 0x58)) / 48; if (!p[0] || !p[1] || at >= nb || !rd(p[0], m, 48)) continue;
+        for (int k = 0; k < 16; k++) t[k] = k % 4 < 3 ? m[k % 4 * 4 + k / 4] : k == 15; wr(p[1], m, 48); wr(w + 64 * at, t, 64); n++; }          /* (the table he is drawn from stands the other way round) */
+    if (LOG && !told++) fprintf(LOG, "metal Mario: %d joints follow, of %d\n", n, (int)nb), fflush(LOG); memcpy(c, keep, sizeof keep); memcpy(c + 64, vec, sizeof vec); in = 0; }
+static void metal_calc(uint64_t *c) {
+    uint64_t a = c[0]; calc_was(c); static int in; if (in || !metal_on || !METAL_.n || a != METAL_.him && a != METAL_.a[0].actor) return;          /* (Odyssey steps the metal one too, by himself he only stretches out his arms: copied after that as well) */ in = 1; uint64_t keep[31], vec[64], me = METAL_.a[0].actor; int self = a == me; a = METAL_.him; memcpy(keep, c, sizeof keep); memcpy(vec, c + 64, sizeof vec); void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL);
+    wr(me + 0x50, (uint64_t *)(a + 0x50), 8); if (!self) c[0] = me, call(c, 0x7000000000ull + CALCANIM);
+    for (int i = 1; i < METAL_.n; i++) { uint64_t v = METAL_.a[i].actor, t, fn; if (r64(v + 0x48) != METAL_.a[i].name || (t = r64(v)) < 0x7000000000ull || t >= 0x7008000000ull) continue; fn = r64(t + 64); if (fn < 0x7000000000ull || fn >= 0x7008000000ull) continue; c[0] = v; call(c, fn); }
+    memcpy(c, keep, sizeof keep); memcpy(c + 64, vec, sizeof vec); in = 0; }
+static void metal_now(uint64_t *c, int on) {          /* seen or not: on the game's thread, beside hide_now */
+    if (!on || !METAL_.n || !lives_ours) return; void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep); int see = metal_on && !hide_want;
+    { static uint64_t of; static int up; uint64_t me = METAL_.a[0].actor, t; if (of != me) of = me, up = 0; if (see != up && !IsBadReadPtr((void *)me, 0x108) && *(uint64_t *)(me + 0x48) == METAL_.a[0].name && (t = *(uint64_t *)me) >= 0x7000000000ull && t < 0x7008000000ull) { up = see; wr(me + 0x50, (uint64_t *)(METAL_.him + 0x50), 8); c[0] = me; call(c, *(uint64_t *)(t + (see ? 32 : 48))); if (LOG) fprintf(LOG, "metal Mario %s\n", see ? "wakes" : "sleeps"), fflush(LOG); } }          /* (al::LiveActor::makeActorAlive, makeActorDead: his parts go with him) */
+    for (int i = 0; i < METAL_.n; i++) { uint64_t a = METAL_.a[i].actor, fl; if (IsBadReadPtr((void *)a, 0x108) || *(uint64_t *)(a + 0x48) != METAL_.a[i].name || !*(uint64_t *)(a + 0x88)) continue; fl = *(uint64_t *)(a + 0x100); if (IsBadReadPtr((void *)fl, 8)) continue; int hidden = ((uint8_t *)fl)[5]; char eye[13] = { 0 }; if (rd(METAL_.a[i].name, eye, 12) && !memcmp(eye, "\xe3\x81\x8f\xe3\x81\xa3\xe3\x81\xa4\xe3\x81\x8d", 12)) { if (!hidden) { c[0] = a; call(c, 0x7000000000ull + HIDEMODEL); } continue; }          /* (the googly eyes of a cap he does not wear) */
+        if (!see && !hidden) { c[0] = a; call(c, 0x7000000000ull + HIDEMODEL); METAL_.a[i].hid = 1; } else if (see && hidden && METAL_.a[i].hid) { c[0] = a; call(c, 0x7000000000ull + SHOWMODEL); METAL_.a[i].hid = 0; } }
+    memcpy(c, keep, sizeof keep); }
+/* PlayerOxygen::reduce (its one caller is Mario's own step): how long the air lasts, whether it is gone, how long it has been gone. In our levels it stays full when Mario 64's rule is chosen: the core takes the pieces then (core_air) */
+#define AIRLESS 0x401f10
+static void air_ours(uint64_t *c) {
+    int32_t *i = (int32_t *)c[0]; float *f = (float *)c[0]; if (lives_ours && !opt(O_AIR)) { f[0] = 1; i[1] = i[2] = 0; return; }
+    if (i[1]++ < i[3]) return; if (!(f[0] > 0)) i[2]++; f[0] -= 1.f / (i[4] ? i[4] : 1); if (f[0] < 0) f[0] = 0; }
+static void hook_air(void) {
+    uint32_t w[2] = { 0 }; uint8_t *f = GetModuleHandleW(L"odyssey_game.dll") ? compiled(AIRLESS) : 0; DWORD o; if (!f || !rd(0x7000000000ull + AIRLESS, w, 8) || w[0] != 0xB9400408 || w[1] != 0x11000509) { if (LOG) fprintf(LOG, "air: another version (%p %08x %08x)\n", f, w[0], w[1]); return; }
+    uint64_t to = (uint64_t)air_ours; uint8_t j[12] = { 0x48, 0xB8 }; memcpy(j + 2, &to, 8); j[10] = 0xFF; j[11] = 0xE0; if (VirtualProtect(f, 12, PAGE_EXECUTE_READWRITE, &o)) { memcpy(f, j, 12); VirtualProtect(f, 12, o, &o); FlushInstructionCache(H, f, 12); if (LOG) fprintf(LOG, "air: ours\n"); } }
+static void hook_metal(void) { if (hook_any("Mario's making", BUILDMARIO, metal_make, &build_was) && (!hook_any("Mario's joints", CALCANIM, metal_calc, &calc_was) || !hook_any("Mario's bones", MODELCALC, bones_ours, &model_was))) if (LOG) fprintf(LOG, "metal Mario: stands still\n"); }
 static void hook_anim(void) {
     static const uint8_t head[12] = { 0x55, 0x56, 0x57, 0x48, 0x83, 0xEC, 0x20, 0x48, 0x8D, 0x6C, 0x24, 0x20 }; uint8_t *f = GetModuleHandleW(L"odyssey_game.dll") ? compiled(STARTANIM) : 0, *t; DWORD o;
     if (!f || memcmp(f, head, 12) || !(t = VirtualAlloc(0, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE))) { if (LOG) fprintf(LOG, "animations: another version\n"); return; }

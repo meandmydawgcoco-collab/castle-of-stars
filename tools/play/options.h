@@ -6,8 +6,11 @@
     X(COINS, "coins", "Coins", "2D (Mario 64)|3D", 0, 1, 1) \
     X(MOVES, "moves", "Mario's moves", "Mario 64|Odyssey", 0, 0, 1) \
     X(BODY, "body", "Mario's body", "Follows his moves|Always Odyssey's", 0, 0, 1) \
+    X(COSTUME, "costume", "Odyssey Mario's outfit", "Mario|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Boxer shorts|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Skeleton|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Hakama|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa", 0, 0, 0) \
+    X(CAP, "cap", "Odyssey Mario's cap", "Goes with the outfit|Mario|Captain|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|No hat|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa|8-bit", 0, 0, 0) \
     X(SLIDES, "slides", "Moves on the long slides", "Mario 64|As everywhere else", 0, 0, 0) \
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
+    X(AIR, "air", "Air under water", "Slowly, one piece at a time (Mario 64)|Odyssey", 0, 0, 1) \
     X(SHADOWS, "shadows", "Shadows", "Round spots (Mario 64)|Cast by the light (Odyssey)", 0, 1, 1) \
     X(HUD, "hud", "Health display", "Mario 64|Odyssey", 0, 0, 1) \
     X(SOUND, "sound", "Sound effects", "Mario 64|Odyssey|Both", 0, 0, 1) \
@@ -30,7 +33,11 @@ static struct { const char *key, *label, *choices; int preset[3], v; } OPT[] = {
 OPTIONS
 #undef X
 };
+/* the outfits' own names in Odyssey, in the order of the two lists above */
+static const char *const CLOTHES[] = { "Mario", "MarioTailCoat", "MarioPrimitiveMan", "MarioPoncho", "MarioGunman", "MarioSwimwear", "MarioExplorer", "MarioScientist", "MarioPilot", "MarioMaker", "MarioGolf", "MarioSnowSuit", "MarioAloha", "MarioSailor", "MarioCook", "MarioPainter", "MarioArmor", "MarioHappi", "MarioSpaceSuit", "Mario64", "MarioShopman", "MarioUnderwear", "MarioNew3DS", "MarioMechanic", "MarioSuit", "MarioPirate", "MarioClown", "MarioFootball", "MarioColorClassic", "MarioBone", "MarioColorLuigi", "MarioDoctor", "MarioColorWaluigi", "MarioDiddyKong", "MarioColorWario", "MarioHakama", "MarioKoopa", "MarioPeach", "MarioTuxedo", "MarioColorGold", "Mario64Metal", "MarioKing", "MarioBandman", "MarioSunshine", "MarioArmorWestern", "MarioSatellite", "MarioBatter", "MarioRacer", "MarioTopper", "MarioRango", "MarioHariet", "MarioSpewart", "MarioConductor", "MarioZombie", "MarioSanta" };
+static const char *const CAPS[] = { "", "Mario", "MarioCaptain", "MarioTailCoat", "MarioPrimitiveMan", "MarioPoncho", "MarioGunman", "MarioSwimwear", "MarioExplorer", "MarioScientist", "MarioPilot", "MarioMaker", "MarioGolf", "MarioSnowSuit", "MarioAloha", "MarioSailor", "MarioCook", "MarioPainter", "MarioArmor", "MarioHappi", "MarioSpaceSuit", "Mario64", "MarioShopman", "MarioNew3DS", "MarioMechanic", "MarioSuit", "MarioPirate", "MarioClown", "MarioFootball", "MarioColorClassic", "MarioColorLuigi", "MarioDoctor", "MarioColorWaluigi", "MarioDiddyKong", "MarioColorWario", "MarioKoopa", "MarioPeach", "MarioTuxedo", "MarioColorGold", "Mario64Metal", "MarioKing", "MarioInvisible", "MarioBandman", "MarioSunshine", "MarioArmorWestern", "MarioSatellite", "MarioBatter", "MarioRacer", "MarioTopper", "MarioRango", "MarioHariet", "MarioSpewart", "MarioConductor", "MarioZombie", "MarioSanta", "MarioDot3d" };
 #define opt(o) (OPT[o].v)
+#define fun(i) ((i) == O_COSTUME || (i) == O_CAP)          /* (what he wears is no matter of one game's way or the other's: "everything at once" leaves it alone) */
 static wchar_t opt_file[MAX_PATH];
 static int opt_count(int o) { int n = 1; for (const char *p = OPT[o].choices; *p; p++) n += *p == '|'; return n; }
 static void opt_set(const char *k, int v) { for (int i = 0; i < O_COUNT; i++) if (!strcmp(k, OPT[i].key) && v >= 0 && v < opt_count(i)) OPT[i].v = v; }

@@ -2,7 +2,7 @@
 
 **Super Mario 64, playable inside Super Mario Odyssey on PC.**
 
-This is a fan project and an early beta. It is free, and it is not made or approved by Nintendo.
+This is a fan project and an early beta. It is free, and it is not made or approved by Nintendo. **Expect bugs, and please [report them](https://github.com/meandmydawgcoco-collab/castle-of-stars/issues). Feature requests are welcome too.**
 
 ## What you need
 

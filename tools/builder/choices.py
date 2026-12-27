@@ -3,7 +3,7 @@ import os, re, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; HOME = Path(os.environ.get('CASTLE_HOME') or HERE.parents[1]); FILE = HOME / 'port/mario64-options.txt'
 WHAT = {'sky': 'The original painted skies, or Odyssey\'s.', 'trees': 'Flat trees that turn to you, or full ones.', 'coins': 'Flat spinning coins, or full ones.',
-        'moves': 'How Mario runs, jumps and fights.', 'body': 'With Odyssey\'s moves, Mario 64 takes over for talks, cannons, punches and carrying, in his old body. Or Odyssey\'s Mario is seen all the time.', 'slides': 'Odyssey\'s Mario hardly slides on them, and loses the race against the penguin.', 'swim': 'How swimming looks. Works with either game\'s moves.',
+        'moves': 'How Mario runs, jumps and fights.', 'body': 'With Odyssey\'s moves, Mario 64 takes over for talks, cannons, punches and carrying, in his old body. Or Odyssey\'s Mario is seen all the time.', 'costume': 'With Odyssey\'s moves. He changes at the next door or level.', 'slides': 'Odyssey\'s Mario hardly slides on them, and loses the race against the penguin.', 'swim': 'How swimming looks. Works with either game\'s moves.',
         'hud': 'The power meter with eight pieces, or Odyssey\'s ring. Eight health either way.', 'talk': 'What signs and characters say.', 'textures': 'The original pictures, or those of your Render96 pack.'}
 SHOTS = HOME / 'previews'          # (taken by warm.py in the player's own game: base.png is Mario 64's way, sky.png the same place with only the sky changed)
 PRESET = ['Just like Mario 64', 'A little nicer', 'More like Odyssey']
@@ -34,7 +34,10 @@ class Window:
         s.v = {}; s.pics = {p.stem: tk.PhotoImage(file=str(p)) for p in SHOTS.glob('*.png')} if (SHOTS / 'base.png').is_file() else {}; s.look = ttk.Frame(s.t, padding=(4, 14, 18, 6))
         for k, label, c, _ in s.T:
             r = f.grid_size()[1]; ttk.Label(f, text=label, font=('Segoe UI', 10, 'bold')).grid(row=r, column=0, sticky='w', pady=(8, 0), padx=(0, 24)); q = ttk.Frame(f); q.grid(row=r, column=1, sticky='w', pady=(8, 0)); s.v[k] = tk.IntVar(value=now[k])
-            for i, n in enumerate(c):
+            if len(c) > 5:          # (the outfits: a list to pull down)
+                x = ttk.Combobox(q, values=c, state='readonly', width=26, height=20); x.current(now[k]); x.grid(row=0, column=0); x.bind('<<ComboboxSelected>>', lambda e, k=k: (s.v[k].set(e.widget.current()), s.save())); x.bind('<MouseWheel>', lambda e: 'break')          # (the wheel scrolls the window, it dresses nobody)
+            else:
+              for i, n in enumerate(c):
                 x = ttk.Radiobutton(q, text=n, value=i, variable=s.v[k], command=s.save); x.grid(row=0, column=i, padx=(0, 14))
                 if k in s.pics: [x.bind(e, lambda _, k=k: s.show(k)) for e in ('<Enter>', '<FocusIn>')]
             if k in WHAT: ttk.Label(f, text=WHAT[k], foreground='#666').grid(columnspan=2, sticky='w')
@@ -64,7 +67,7 @@ class Window:
             if s.done: s.hot.state(['!disabled'])
             else: s.t.after(300, look)
         threading.Thread(target=work, daemon=True).start(); look()
-    def preset(s, i): [s.v[k].set(p[i]) for k, _, _, p in s.T]; s.save()
+    def preset(s, i): [s.v[k].set(p[i]) for k, _, _, p in s.T if k not in ('costume', 'cap')]; s.save()
     def save(s): write({k: v.get() for k, v in s.v.items()})
     def go(s): s.save(); subprocess.Popen([str(HOME / 'Play Castle of Stars.exe')], cwd=HOME); s.t.destroy()
 if __name__ == '__main__': Window('--first' in sys.argv).t.mainloop()

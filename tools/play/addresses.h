@@ -19,6 +19,7 @@ static const uint64_t POUND[] = { 0x12b2e80 };
 #define HP_USUAL 0x4e4930
 #define AIR 0x190                    /* in Odyssey's Mario: his air (1 full .. 0), then how many frames he is under water */
 #define TURNPOSE 0x12ef950           /* what a pose of place, turn and size begins with (its table of functions) */
+#define BODYPOSE 0x12efe90          /* the kind of place record Mario's drawn body has: place, turn, down, size */
 #define FALLS 0x40                   /* in the pose of his: his speed upwards (-35 when he falls, -3 on the floor) */
 #define COLLIDER 0x170               /* of the player: -> +0x30 -> +0x28 the place his collision sweeps from */
 #define MAKEACTOR 0x67f170          /* al::LiveActor::LiveActor(name): every object there is begins here; Odyssey 1.4.1 */

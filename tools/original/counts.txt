@@ -3014,3 +3014,14 @@ wmotr part star_seg3_dl_0302BA18 1 4 bhvStarSpawnCoordinates
 wmotr part transparent_star_seg3_dl_0302C620 3 5 bhvRedCoinStarMarker bhvStar
 wmotr solid cannon_lid_seg8_collision_08004950 1.00 1
 wmotr solid exclamation_box_outline_seg8_collision_08025F78 2.00 3
+rr solid rr_seg7_collision_07029924 1.00 1
+rr solid rr_seg7_collision_07029C1C 1.00 1
+rr solid rr_seg7_collision_07029FA4 1.00 1
+rr solid rr_seg7_collision_0702A32C 1.00 1
+rr part rr_seg7_dl_0701E670 1 1 bhvAnimatesOnFloorSwitchPress
+rr part rr_seg7_dl_07021100 1 1 bhvAnimatesOnFloorSwitchPress
+rr part rr_seg7_dl_07023B90 1 1 bhvAnimatesOnFloorSwitchPress
+rr part rr_seg7_dl_07026630 1 1 bhvAnimatesOnFloorSwitchPress
+bitfs solid bitfs_seg7_collision_07015288 1.00 9
+bitfs part bitfs_seg7_dl_0700FF90 9 1 bhvTumblingBridgePlatform
+hmc solid dorrie_seg6_collision_0600FBB8 1.00 1

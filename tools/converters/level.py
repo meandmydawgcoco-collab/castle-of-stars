@@ -96,6 +96,13 @@ def parts_of(mats, moves=False):
             continue
         wrap = [('clamp' if 'CLAMP' in w else 'mirror' if 'MIRROR' in w and 'NOMIRROR' not in w else 'wrap') for w in (m['wrap'] or ('', ''))]
         if 'DECAL' in m['layer']: pos = pos + flat * 3
+        if not moves and m['file'] and not m.get('over') and m['layer'] not in GLASSY:          # (a strongly coloured light goes into the picture, only its strength stays on the corners: Odyssey dims a strong blue painted there to black. The whole Secret Aquarium was)
+            of = c[:, 5:8]; hi = of.max(1); k = (L > 1) & (hi > 100) & (of.min(1) < .35 * hi); k = np.repeat(k.reshape(-1, 3).all(1), 3); px = np.asarray(im).astype(float)
+            for rgb in np.unique(of[k].round().astype(int), axis=0):
+                j = k & (of.round().astype(int) == rgb).all(1); j = np.repeat(j.reshape(-1, 3).all(1), 3); q = px.copy(); q[..., :3] *= rgb / rgb.max(); w = np.full((j.sum(), 4), 255.); w[:, :3] *= (rgb.max() / 255 * shade[j])[:, None]
+                if j.any(): yield {'glass': False, 'image': Image.fromarray(q.round().astype(np.uint8)), 'wrap': wrap, 'pos': pos[j], 'nor': nor[j], 'col': w, 'uv': c[j][:, 3:5], 'name': m['texture'] + '_%02x%02x%02x' % tuple(rgb)}
+            if k.any(): c, pos, nor, col, flat, shade, L = (v[~k] for v in (c, pos, nor, col, flat, shade, L))
+            if not len(c): continue
         if m.get('over') and m['file'] and m['layer'] not in GLASSY:          # (the picture lies over the body's colour, which shows where it is see-through: eyes, moustache)
             of = c[:, 5:8].round().astype(int); px = np.asarray(im).astype(float); a = px[..., 3:] / 255
             for rgb in np.unique(of, axis=0):
