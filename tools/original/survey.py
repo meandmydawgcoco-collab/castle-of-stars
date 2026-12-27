@@ -87,7 +87,8 @@ def run(k):
 if __name__ == '__main__':
     with mp.Pool(6, maxtasksperchild=1) as P:
      J = {k: P.apply_async(run, (k,)) for k in (sys.argv[1:] or LEVELS)}; R = []          # (survey.py castle1: only that one, the others stay)
-     for k, j in J.items():
+     for n_, (k, j) in enumerate(J.items()):
+      print('@', n_, len(J), flush=True)          # (for the builder's bar)
       try: R.append(j.get())
       except Exception as e: print(k, 'FAILED', str(e)[:80])
     out = {k: {'level': LEVELS[k], 'max': b, 'who': w, 'layer': l, 'solid': z} for k, b, w, l, z in R}; J_ = ROOT / 'external/pieces.json'; out = {**(json.loads(J_.read_text()) if sys.argv[1:] else {}), **out}; J_.write_text(json.dumps(out, indent=1))

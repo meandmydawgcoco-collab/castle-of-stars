@@ -5,6 +5,7 @@
     X(TREES, "trees", "Trees", "2D (Mario 64)|3D (Odyssey)", 0, 1, 1) \
     X(COINS, "coins", "Coins", "2D (Mario 64)|3D", 0, 1, 1) \
     X(MOVES, "moves", "Mario's moves", "Mario 64|Odyssey", 0, 0, 1) \
+    X(BODY, "body", "Mario's body", "Follows his moves|Always Odyssey's", 0, 0, 1) \
     X(SLIDES, "slides", "Moves on the long slides", "Mario 64|As everywhere else", 0, 0, 0) \
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
     X(SHADOWS, "shadows", "Shadows", "Round spots (Mario 64)|Cast by the light (Odyssey)", 0, 1, 1) \
@@ -33,11 +34,12 @@ OPTIONS
 static wchar_t opt_file[MAX_PATH];
 static int opt_count(int o) { int n = 1; for (const char *p = OPT[o].choices; *p; p++) n += *p == '|'; return n; }
 static void opt_set(const char *k, int v) { for (int i = 0; i < O_COUNT; i++) if (!strcmp(k, OPT[i].key) && v >= 0 && v < opt_count(i)) OPT[i].v = v; }
+static void opt_other(void) { const wchar_t *e = _wgetenv(L"CASTLE_OPTIONS"); if (e && *e) wcsncpy(opt_file, e, MAX_PATH - 1); }          /* (the Setup's warm-up has its own: the player's stay untouched whatever happens to it) */
 static void opt_load(void) { FILE *f = _wfopen(opt_file, L"r"); char k[40]; int v; if (f) { while (fscanf(f, "%39s %d", k, &v) == 2) opt_set(k, v); fclose(f); }
     const char *e = getenv("SM64_OPT"); if (e) { char b[400]; snprintf(b, 400, "%s", e); for (char *p = strtok(b, ","); p; p = strtok(0, ",")) if (sscanf(p, "%39[^=]=%d", k, &v) == 2) opt_set(k, v); } }
 /* the pictures of the player's own Render96 pack are a second mod folder that goes before ours; with a dot in front of its name the port passes it by. Called before the game looks for mods */
 static void opt_textures(HINSTANCE me) {
-    wchar_t on[MAX_PATH], off[MAX_PATH]; GetModuleFileNameW(me, opt_file, MAX_PATH); wcscpy(wcsrchr(opt_file, L'\\') + 1, L"mario64-options.txt");
+    wchar_t on[MAX_PATH], off[MAX_PATH]; GetModuleFileNameW(me, opt_file, MAX_PATH); wcscpy(wcsrchr(opt_file, L'\\') + 1, L"mario64-options.txt"); opt_other();
     GetModuleFileNameW(me, on, MAX_PATH); wcscpy(wcsrchr(on, L'\\') + 1, L"mods\\SM64-Render96"); GetModuleFileNameW(me, off, MAX_PATH); wcscpy(wcsrchr(off, L'\\') + 1, L"mods\\.SM64-Render96");
     int is_on = GetFileAttributesW(on) != INVALID_FILE_ATTRIBUTES, is_off = GetFileAttributesW(off) != INVALID_FILE_ATTRIBUTES; if (!is_on && !is_off) OPT[O_TEXTURES].choices = "Mario 64 (no Render96 pack added)"; opt_load();
     if (opt(O_TEXTURES) && !is_on && is_off) MoveFileW(off, on); else if (!opt(O_TEXTURES) && is_on && !is_off) MoveFileW(on, off); }

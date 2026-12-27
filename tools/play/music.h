@@ -75,7 +75,7 @@ static int wasapi(FILE *dump) {
         int ok = SUCCEEDED(IMMDeviceEnumerator_GetDefaultAudioEndpoint(en, eRender, eConsole, &d)) && SUCCEEDED(IMMDevice_GetId(d, &id)) && SUCCEEDED(IMMDevice_Activate(d, &IAC, CLSCTX_ALL, 0, (void **)&c))
             && SUCCEEDED(IAudioClient_Initialize(c, AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_EVENTCALLBACK | 0x80000000 | 0x08000000 /* (Windows makes it the device's own rate) */, 250000, 0, &f, 0)) && SUCCEEDED(IAudioClient_SetEventHandle(c, ev)) && SUCCEEDED(IAudioClient_GetBufferSize(c, &size)) && SUCCEEDED(IAudioClient_GetService(c, &IRC, (void **)&r)) && SUCCEEDED(IAudioClient_Start(c));
         if (ok && !played++ && LOG) fprintf(LOG, "sound: %u samples at a time at most\n", size), fflush(LOG); if (ok) none = 0;
-        for (int n = 0; ok; n++) { UINT32 used; BYTE *b; WaitForSingleObject(ev, 200); if (FAILED(IAudioClient_GetCurrentPadding(c, &used))) break; UINT32 k = size - used; if (k > 1024) k = 1024;
+        for (int n = 0, quiet = 0; ok; n++) { UINT32 used; BYTE *b; if (WaitForSingleObject(ev, 200) == WAIT_TIMEOUT) { if (++quiet > 10) { if (LOG) fprintf(LOG, "sound: the device asks for nothing any more, opened anew\n"), fflush(LOG); break; } } else quiet = 0;          /* (after the PC slept) */ if (FAILED(IAudioClient_GetCurrentPadding(c, &used))) break; UINT32 k = size - used; if (k > 1024) k = 1024;
             if (k) { if (FAILED(IAudioRenderClient_GetBuffer(r, k, &b))) break; mix((short *)b, k); if (dump) { fwrite(b, 4, k, dump); memset(b, 0, 4 * k); } IAudioRenderClient_ReleaseBuffer(r, k, 0); }
             if (n % 200 == 199) { IMMDevice *e = 0; LPWSTR i2 = 0; int same = 1; if (SUCCEEDED(IMMDeviceEnumerator_GetDefaultAudioEndpoint(en, eRender, eConsole, &e))) { if (SUCCEEDED(IMMDevice_GetId(e, &i2))) same = !wcscmp(id, i2), CoTaskMemFree(i2); IMMDevice_Release(e); } if (!same) break; } }
         if (r) IAudioRenderClient_Release(r); if (c) { IAudioClient_Stop(c); IAudioClient_Release(c); } if (id) CoTaskMemFree(id); if (d) IMMDevice_Release(d);
@@ -101,11 +101,13 @@ static int pad(void) {                                              /* MINUS and
     if (!list || !get || !btn || !fr) return 0; int n = 0, on = 0; unsigned *l = (unsigned *)list(&n); for (int i = 0; l && i < n; i++) { void *g = get(l[i]); if (g && btn(g, 4) && btn(g, 8)) on = 1; } if (l) fr(l); return on; }
 static const char *over_tune;                                       /* a boss's */
 static void preload(const char *id) { Song *s = song(id); int k = kind; if (s) ready(s, &k); }
-static void music(const char *stage) {                              /* now and then, from the director */
+static void music(const char *stage, int his) {                              /* now and then, from the director */
     if (!mready) return; static int was; DWORD pid = 0; GetWindowThreadProcessId(GetForegroundWindow(), &pid); int mine = pid == GetCurrentProcessId(), now = (mine && GetAsyncKeyState(VK_F7) < 0) | (mine && GetAsyncKeyState(VK_F6) < 0) << 1 | pad();
     const char *flip = getenv("SM64_FLIP"); if (flip && ticks == atoi(flip)) now = 1, ticks++;
     if ((now & 1) && !(was & 1)) { kind ^= 1; keep(1); if (LOG) fprintf(LOG, "%d music: %s\n", ticks, kind ? "remastered" : "original"), fflush(LOG); }
     if ((now & 2) && !(was & 2)) { volume += GetAsyncKeyState(VK_SHIFT) < 0 ? -10 : 10; volume = volume > 100 ? 100 : volume < 0 ? 0 : volume; keep(1); }
     was = now; const char *t = over_tune; for (unsigned i = 0; !t && i < sizeof WHERE / sizeof *WHERE; i++) if (!strcmp(stage, WHERE[i][0])) t = WHERE[i][1];
+    static char id[4]; if (t && his && !over_tune) { snprintf(id, 4, "%02X", his); if (song(id)) t = id; }          /* (what Mario 64 plays now: Koopa's race, a boss, a cap; the list is for when it plays nothing) */
+    { static char w[4]; if (t && strcmp(w, t)) { snprintf(w, 4, "%s", t); if (LOG) fprintf(LOG, "%d tune %s in %s, his %02X\n", ticks, t, stage, his), fflush(LOG); } }
     if (ending64) t = 0; preload("01"); if (t) { strcpy(wanted, t); start(t, 0); } else { *wanted = 0; for (int i = 0; i < 3; i++) voice[i].to = 0; }
     static int n; if (!(++n % 64)) { EnterCriticalSection(&ML); drop(); LeaveCriticalSection(&ML); } }

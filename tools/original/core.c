@@ -122,6 +122,10 @@ s32 core_mario(struct MarioState *m) {                              /* the other
     vec3f_set(m->pos, FO.x, FO.y, FO.z); vec3f_set(m->vel, FO.vx, FO.vy, FO.vz); m->faceAngle[0] = m->faceAngle[2] = 0; m->faceAngle[1] = FO.yaw * (65536 / 360.f); m->forwardVel = sqrtf(FO.vx*FO.vx + FO.vz*FO.vz); m->intendedYaw = m->faceAngle[1]; m->input = 0; m->squishTimer = 0;
     m->floorHeight = h = find_floor(m->pos[0], m->pos[1] + 100, m->pos[2], &m->floor); m->ceilHeight = 20000; m->waterLevel = find_water_level(m->pos[0], m->pos[2]); if (!m->floor) return 0;
     { extern void check_death_barrier(struct MarioState *), pss_begin_slide(struct MarioState *), pss_end_slide(struct MarioState *); switch (m->floor->type) { case SURFACE_DEATH_PLANE: case SURFACE_VERTICAL_WIND: check_death_barrier(m); break; case SURFACE_TIMER_START: pss_begin_slide(m); break; case SURFACE_TIMER_END: pss_end_slide(m); break; } }          /* (mario_handle_special_floors: falling out costs a life, whoever moves him; the slide's clock) */
+    if (!(gTimeStopState & TIME_STOP_ACTIVE)) {          /* (mario_update_quicksand: the deadly sand takes him at once, the deep one after 160 of depth, a half a step standing and a quarter walking; off it he is free again. The scene is the original's own) */
+        static f32 deep; int k = m->floor->type, in = m->pos[1] < h + 20 && !wets(m), now = k == SURFACE_INSTANT_QUICKSAND || k == SURFACE_INSTANT_MOVING_QUICKSAND, slow = k == SURFACE_DEEP_QUICKSAND || k == SURFACE_DEEP_MOVING_QUICKSAND;
+        if (in && slow) deep += m->forwardVel > 2 ? .25f : .5f; else deep = 0;
+        if (in && now || deep >= 160) { deep = 0; m->pos[1] = h; m->quicksandDepth = 1.1f; busy = 1; drop_and_set_mario_action(m, ACT_QUICKSAND_DEATH, 0); return -1; } }
     blow(m);
     if (!(gTimeStopState & TIME_STOP_ACTIVE)) {          /* (update_mario_health: gas and freezing water take a piece in 64 and 85 steps, without a blow; at the top of other water he gets his health back. His air is the other game's affair) */
         static int part; int wet = wets(m), snow = (m->area->terrainType & TERRAIN_MASK) == TERRAIN_SNOW, was_ = part;
@@ -311,6 +315,13 @@ CORE void core_paged(void) { OW.paged = 1; gSaveOptSelectIndex = 4; }
 CORE int core_flight(int go) { if (go) OW.wait = 0; return OW.wait || gMarioState && exits(gMarioState->action); }
 CORE int core_lost(void) {          /* Odyssey's moves, no health left: a life less by the original's rule -> 1: there was none left, game over (go_ gives four new ones) */
     struct MarioState *m = gMarioState; if (!m) return 0; if (m->numLives > 0) m->numLives--; else over = 1; return over; }
+/* the end's scenes: how covered is the picture now, 0 to 255, and 256 more when it is with white, once a step (area.c, render_game; its circles and stars as a plain fade) */
+CORE int core_fade(void) {
+    extern struct WarpTransition gWarpTransition; extern s16 gWarpTransDelay; static int type, n, was; struct WarpTransition *w = &gWarpTransition; int white = w->data.red > 127 ? 256 : 0; if (w->pauseRendering) { was = 0; return 255 + white; } if (!w->isActive) { was = 0; return 0; }
+    if (!was || type != w->type) was = 1, type = w->type, n = 0; if (gWarpTransDelay > 0) return type & 1 ? 0 : 255 + white; n++; int t = w->time > 0 ? w->time : 1, a = n >= t ? 255 : n * 255 / t; a = type & 1 ? a : 255 - a; return a ? a + white : 0; }
+CORE unsigned core_timer(int set, unsigned v) { unsigned was = gGlobalTimer; if (set) gGlobalTimer = v; return was; }          /* (tests: bats and the like wobble by the time since the console was switched on) */
+CORE int core_cap(void) { return gMarioState ? (gMarioState->flags & (MARIO_VANISH_CAP | MARIO_METAL_CAP | MARIO_WING_CAP)) | gMarioState->capTimer << 8 : 0; }          /* which cap he wears, and how long still (for the route search) */
+CORE int core_boss(int i, int *v) { struct Object *o = &gObjectPool[i]; if (i < 0 || i >= OBJECT_POOL_CAPACITY || !o->activeFlags) return 0; v[0] = o->oHealth; v[1] = o->oAction; v[2] = o->oSubAction; v[3] = o->oHeldState; return 1; }          /* (for the route search) how much it still takes, and what it does */
 CORE void core_lives(int n) { if (gMarioState) gMarioState->numLives = n; }
 CORE int core_lookup(void) {                                       /* he looks straight up with the other game's camera: into the light, by the original's own rule for it */
     extern s16 sDelayedWarpOp; struct MarioState *m = gMarioState; struct Surface *f; if (!m || gCurrLevelNum != LEVEL_CASTLE || gCurrAreaIndex != 1 || sDelayedWarpOp || m->forwardVel > 1 || m->numStars < 10) return 0;
@@ -357,4 +368,7 @@ CORE float core_sea(int r) { extern s16 *gEnvironmentRegions; extern struct Pain
     if (gCurrLevelNum == LEVEL_WDW && r) { extern float gPaintingMarioYEntry; int k = r > 0 ? r : r == -2 ? 0 : r, town = k > 6; static const float box[2][4] = { { -3839, -3839, 4608, 4608 }, { 8449, -3839, 16896, 4608 } };          /* (6: the level's water, 12: the town's; the half he is not in is filled anew when he comes: by the height he jumped in at) */
         if (k < 1 || k > 12) return 0; int j = (k - 1) % 6; if (j == 0) return town; if (j < 5) return box[town][j - 1]; if (gCurrAreaIndex == town + 1 && gEnvironmentRegions) return gEnvironmentRegions[6]; return gPaintingMarioYEntry <= 1382.4f ? 31 : gPaintingMarioYEntry >= 1600 ? 2816 : 1024; }
     if (r < 0) return gCurrLevelNum == LEVEL_CASTLE && gCurrAreaIndex == 3 ? ddd_painting.posX : 0; if (!r) return gMarioState ? find_water_level(gMarioState->pos[0], gMarioState->pos[2]) : -11000; return gEnvironmentRegions && gEnvironmentRegions[0] * 6 >= r ? gEnvironmentRegions[r] : -11000; }          /* how high the level's first water stands (the ship's runs out, Wet-Dry World's goes up and down) */
+CORE int core_tune(void) { u16 q = get_current_background_music(); return q == 0xFFFF || !gSequencePlayers[0].enabled ? 0 : q & 0x7F; }          /* the tune he plays now: the level's, or a race's, a boss's, a cap's, a shell's over it */
+/* does he look out of the cannon? (hud.c draws its cross then, not yet while the view goes in) */
+CORE int core_aiming(void) { return gCurrentArea && gCurrentArea->camera && gCurrentArea->camera->mode == CAMERA_MODE_INSIDE_CANNON; }
 f32 core_fov; void core_view(void) {}

@@ -17,7 +17,7 @@ You bring both games yourself. Nothing from either game is in this download.
 1. Download `Castle-of-Stars-Setup.exe` and put it in a folder of its own.
 2. Double-click it.
 3. Pick your Mario 64 ROM, then the folder that holds `SuperOdysseyRecomp.exe`.
-4. Press **Build** and wait. It took about 10 minutes on our test PC, and about 10 more with the Render96 textures.
+4. Press **Build** and wait. It takes 15 to 45 minutes, depending on the PC, and a little longer with the Render96 textures. The window shows how far it is.
 5. Start **Play Castle of Stars**.
 
 To update from an older beta, put the new setup into the same folder, start it and press **Build** again. Your save and your choices stay.
@@ -81,9 +81,7 @@ A window asks you before the first start. Open `Choices.exe` to change your mind
 
 Known problems:
 
-- The very first start can stay black for about a minute.
-- Odyssey's Mario can show for a moment when you arrive in a level.
-- The ending has no fades between its scenes yet.
+- The very first start can take a few minutes on a slower PC. A small window tells you when that happens.
 - With Odyssey's moves, the camera got stuck under the ground once after a star. We could not make it happen again; leaving the level helps.
 - The map (the - button) shows Odyssey's own Mushroom Kingdom.
 

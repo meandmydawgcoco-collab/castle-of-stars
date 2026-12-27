@@ -63,7 +63,8 @@ if __name__ == '__main__':
     more = '--more' in sys.argv; sys.argv = [a for a in sys.argv if a != '--more']; from survey import LEVELS; G = {k: {'at': v[:2]} for k, v in LEVELS.items()} if more else given(); G = {k: v for k, v in G.items() if not [a for a in sys.argv[1:] if a[0] != '-'] or k in sys.argv[1:]}; J = [(k, v['at'], a, late) for late in (0, 1) for k, v in G.items() for a in ((1, 2, 3, 4, 5, 6) if v['at'][0] in (9, 24, 12, 5, 7, 22, 8, 23, 4, 10, 11, 36, 13, 14, 15) else (1,))]
     O = {}; W = {}; X = {}; Y = {}; N = {}; nothing = tris()
     with mp.Pool(6, maxtasksperchild=1) as P:
-        for st, act, b, s, w, cut, y, fx in P.imap_unordered(run, J, 1):
+        for n_, (st, act, b, s, w, cut, y, fx) in enumerate(P.imap_unordered(run, J, 1)):
+            print('@', n_ + 1, len(J), flush=True)          # (for the builder's bar)
             o = O.setdefault(st, {'part': collections.Counter(), 'solid': collections.Counter()}); Y.setdefault(st, {}).update(y); N.setdefault(st, set()).update(fx); [W.setdefault(st, {}).setdefault(k, set()).update(v) for k, v in w.items()]
             for k, v in b.items(): o['part'][k] = max(o['part'][k], v)
             for k, v in s.items(): o['solid'][k] = max(o['solid'][k], v)

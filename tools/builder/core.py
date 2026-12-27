@@ -14,8 +14,9 @@ def main(tree, cc):
     Path('names.h').write_text('#include "behavior_data.h"\nstatic const struct { const void *p; const char *n; } BHV[] = {\n' + ''.join(f'{{ {n}, "{n}" }},\n' for n in L) + '};\n')
     for f in ('core.c', 'core.h'): shutil.copy(O / f, f)
     shutil.copy(H / 'stubs.c', 'stubs.c'); S = (H / 'files.txt').read_text().split() + ['core.c', 'stubs.c']; Path('o').mkdir(exist_ok=True)
+    done = []
     def one(f):
-        o = Path('o') / (f.replace('/', '_') + '.o'); r = run(*cc, *F, f, '-o', o); return (f, r.stderr.decode('utf8', 'replace')[-600:]) if r.returncode else None
+        o = Path('o') / (f.replace('/', '_') + '.o'); r = run(*cc, *F, f, '-o', o); done.append(f); print('@', len(done), len(S), flush=True); return (f, r.stderr.decode('utf8', 'replace')[-600:]) if r.returncode else None
     with ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4) - 2))) as P: bad = [b for b in P.map(one, S) if b]
     if bad: raise SystemExit(f'{len(bad)} files did not compile, first {bad[0][0]}:\n{bad[0][1]}')
     Path('o.rsp').write_text('\n'.join('o/' + f.replace('/', '_') + '.o' for f in S)); r = run(*cc, '-shared', '-static', '-s', '@o.rsp', '-o', 'sm64core.dll', '-lm')

@@ -126,6 +126,7 @@ def save(name, group, tri=None, at=None, kinds=(), clip=30000, shadow=True):
     if name in FAINT and not all(p['glass'] for p in group): b = By.from_binary(w.files['InitExecutor.byml']); b['Drawer'].append(Hash({'CategoryName': 'Ｚプリパス[ディザ]'})); w.files['InitExecutor.byml'] = By.to_binary(b, False, 3)
     if name not in MOVE and HERE[0] in DARK + ('SM64BitfsStage',):                              # (indoors the level itself throws no shadow, or rooms under a roof are dark and others are not)
         b = By.from_binary(w.files['InitExecutor.byml']); b['Drawer'] = Arr([q for q in b['Drawer'] if 'シャドウ' not in str(q['CategoryName'])]); w.files['InitExecutor.byml'] = By.to_binary(b, False, 3)
+    if name in MOVE and clip == 40000: clip = 0          # (Odyssey asks whether it is in the picture where the piece is parked, far under the level: water, rooms and the like went away as the camera turned)
     w.files['InitClipping.byml'] = By.to_binary(Hash({'Radius': F32(clip), 'NearClipDistance': F32(300.)} if clip else {'Invalidate': True}), False, 3); (O / f'{name}.szs').write_bytes(oead.yaz0.compress(w.write()[1]))
 def groups(P):
     solid, glass = [p for p in P if not p['glass']], [p for p in P if p['glass']]
@@ -811,7 +812,7 @@ def cameras(st, yaw):
     for id, p in st.view: C.append(T('完全固定', {'ObjId': id}, AngleH=F32(0.), AngleV=F32(18.), Distance=F32(1700.), LookAtPos=vec(*p), IsInvalidChangeSubjective=True))
     return By.to_binary(Hash({'DefaultTickets': Arr([T('制限付きフォロー', {'Suffix': 'Default'}, DistanceCurveName='中距離')]), 'StartTickets': Arr([start({'Suffix': 'Start'}, yaw)]), 'Tickets': Arr(C + st.tickets)}), False, 3)
 def write(st, pos, yaw):
-    st.lists.get('ObjectList', []).sort(key=lambda o: not str(o.get('ModelName') or o['UnitConfigName']).startswith('SM64Falls'))          # (Odyssey draws see-through things in the order of this list: running lava first, or it covers its bubbles)
+    st.lists.get('ObjectList', []).sort(key=lambda o: not str(o.get('ModelName') or o['UnitConfigName']).startswith(('SM64Falls', 'SM64Water')))          # (Odyssey draws see-through things in the order of this list: running lava and water first, or they cover bubbles and the fences before them)
     out = OUT / 'StageData'; out.mkdir(parents=True, exist_ok=True); w = oead.SarcWriter.from_sarc(szs(ROM / f'StageData/{BASE}Map.szs')); by = By.from_binary(w.files[f'{BASE}Map.byml']); del w.files[f'{BASE}Map.byml']
     look = LOOK.get(st.name, 'PeachWorldHomeStage'); sky = By.from_binary(szs(ROM / f'StageData/{look}Map.szs').get_file(f'{look}Map.byml').data)[0]; st.lists['SkyList'] = [st.placed(o) for o in (sky['SkyList'] if 'SkyList' in sky else []) if not str(o['UnitConfigName']).startswith('Distant') or 'Sun' in str(o['UnitConfigName']) or 'Capture' in str(o['UnitConfigName']) or st.name in HILLS and 'PeachCastleMountain' in str(o['UnitConfigName'])]
     for o in st.lists['SkyList']:

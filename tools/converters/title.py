@@ -111,7 +111,7 @@ def gauge(b):
 def atlas():
     """for the counter of lives and the star select (starpics.py), first 256x128 of it: Mario's face from the player's ROM on the left, on the right the box behind the talks (white; the layout colours it)"""
     sys.path.insert(0, str(ROOT / 'tools/sm64_extract')); from model import SRC
-    f = starpics.picture(SRC / 'textures/segment2/segment2.05A00.rgba16.png').resize((112, 112), Image.BICUBIC); im = Image.new('RGBA', (256, 128)); im.paste(f, (8, 8)); im.paste((255, 255, 255, 255), (130, 2, 254, 126)); from PIL import ImageDraw; a = Image.new('L', (224, 224)); ImageDraw.Draw(a).polygon([(48, 28), (184, 112), (48, 196)], fill=255); b = Image.new('RGBA', (28, 28), (255, 255, 255, 0)); b.putalpha(a.resize((28, 28), Image.LANCZOS)); im.paste(b, (227, 99)); return starpics.sheet(im)
+    f = starpics.picture(SRC / 'textures/segment2/segment2.05A00.rgba16.png').resize((112, 112), Image.BICUBIC); im = Image.new('RGBA', (256, 128)); im.paste(f, (8, 8)); im.paste((255, 255, 255, 255), (130, 2, 254, 126)); from PIL import ImageDraw; a = Image.new('L', (224, 224)); ImageDraw.Draw(a).polygon([(48, 28), (184, 112), (48, 196)], fill=255); b = Image.new('RGBA', (28, 28), (255, 255, 255, 0)); b.putalpha(a.resize((28, 28), Image.LANCZOS)); im.paste(b, (227, 99)); a = Image.new('L', (224, 224)); ImageDraw.Draw(a).polygon([(8, 8), (216, 112), (8, 216)], fill=255); b = Image.new('RGBA', (28, 28), (255, 255, 255, 0)); b.putalpha(a.resize((28, 28), Image.LANCZOS)); im.paste(b, (227, 1)); return starpics.sheet(im)
 SELECT_TEXT = [f'TxtSelN{i}' for i in range(6)] + ['TxtSelAct', 'TxtSelCourse', 'TxtSelNo']
 def select(pane, pic, text, n0, white):
     """Mario 64's star select as a page of its own (hook.h, page_now, fills and moves it): white, the stars, each one's number, the star's name, the course's sign and name. Places as in the original, three times as large"""
@@ -123,15 +123,20 @@ def select(pane, pic, text, n0, white):
     O += [pic(f'PicSelH{i}', n0, 0, 0, 96, 96, starpics.uv(A['gold'] + i)) for i in range(starpics.GOLD)]          # (the star for a hundred coins, small beside the score, once he has it)
     O += [txt('TxtSelAct', 0, 78, 1200, 60, 38, black), pic('PicSelSign', n0, 0, -110, 190, 190, starpics.uv(A['sign'], 5)), txt('TxtSelNo', 0, -122, 120, 70, 52, (255, 255, 255, 255)), txt('TxtSelCourse', 0, -262, 1200, 50, 32, black)]
     return [pane('Select', 0, 0, 30, 40, 0), b'pas1' + struct.pack('<I', 8)] + O + [b'pae1' + struct.pack('<I', 8)]
-SET_ROWS = 14; SET_TEXT = [f'TxtSet{k}{i}' for i in range(SET_ROWS) for k in 'LR'] + ['TxtSetTitle', 'TxtSetHelp']
+def aim(pane, pic, n0):
+    """the cross in the cannon (render_hud_cannon_reticle; hook.h, aim_now, shows it): four triangles of 8 by 16 points around the middle, dark grey (8: Odyssey counts light evenly, on the screen it is the 50 of the original), three times as large"""
+    SW, SH = starpics.SIZE; uv = (228 / SW, 2 / SH, 254 / SW, 28 / SH); O = []          # (atlas(): the triangle in the white box's upper corner)
+    for i, (x, y, turn) in enumerate(((-48, 0, 0), (48, 0, 180), (0, -48, 90), (0, 48, -90))): q = bytearray(pic(f'PicAim{i}', n0 + 1, x, y, 24, 48, uv, 180, turn)); q[0x54:0x64] = bytes((8, 8, 8, 255)) * 4; O.append(bytes(q))
+    return [pane('Aim', 0, 0, 30, 40, 0), b'pas1' + struct.pack('<I', 8)] + O + [b'pae1' + struct.pack('<I', 8)]
+SET_ROWS = 10; SET_TEXT = [f'TxtSet{k}{i}' for i in range(SET_ROWS) for k in 'LR'] + ['TxtSetTitle', 'TxtSetHelp']
 def settings(pane, pic, text, n0, white):
     """the player's choices as a page inside the game (hook.h, set_now, fills it; director.c, setting, moves in it): a dark board, a bar behind the chosen line, on every line what it is about and what is chosen"""
     def txt(n, x, y, wd, ht, size, col, side):
         s = bytearray(text); s[8] |= 1; s[12:36] = n.encode().ljust(24, b'\0'); struct.pack_into('<10f', s, 0x2c, x, y, 0, 0, 0, 0, 1, 1, wd, ht); struct.pack_into('<2H', s, 0x58, n0 + 3, 2); s[0x5c] = side; s[0x5d] = (2, 1)[side]; s[0x68:0x70] = bytes(col) * 2; k = size / struct.unpack_from('<f', s, 0x70)[0]; w, h = struct.unpack_from('<2f', s, 0x70); struct.pack_into('<2f', s, 0x70, w * k, h * k); return bytes(s)
-    W = (255, 255, 255, 255); gold = (255, 214, 70, 255); O = [pic('PicSetBack', n0 + 2, 0, 0, 940, 680, white, 235), pic('PicSetBar', n0 + 1, 0, 0, 900, 36, white, 60), txt('TxtSetTitle', 0, 306, 800, 50, 34, gold, 0)]
-    for i in range(SET_ROWS): O += [txt(f'TxtSetL{i}', -230, 256 - 38 * i, 420, 36, 24, W, 1), txt(f'TxtSetR{i}', 220, 256 - 38 * i, 460, 36, 24, W, 0)]
+    W = (255, 255, 255, 255); gold = (255, 214, 70, 255); O = [pic('PicSetBack', n0 + 2, 0, 0, 1200, 700, white, 235), pic('PicSetBar', n0 + 1, 0, 0, 1170, 50, white, 60), txt('TxtSetTitle', 0, 312, 1000, 56, 40, gold, 0)]
+    for i in range(SET_ROWS): O += [txt(f'TxtSetL{i}', -300, 248 - 52 * i, 550, 50, 33, W, 1), txt(f'TxtSetR{i}', 288, 248 - 52 * i, 540, 50, 33, W, 0)]
     SW, SH = starpics.SIZE; A = [pic(n, n0 + 1, 0, 0, 26, 26, (228 / SW, 100 / SH, 254 / SW, 126 / SH)) for n in ('PicSetLess', 'PicSetMore')]          # (atlas(): a small arrow in the white box's corner; the font has none)
-    return [pane('Set', 0, 0, 30, 40, 0), b'pas1' + struct.pack('<I', 8)] + O + A + [txt('TxtSetHelp', 0, -308, 900, 34, 20, (190, 200, 230, 255), 0), b'pae1' + struct.pack('<I', 8)]
+    return [pane('Set', 0, 0, 30, 40, 0), b'pas1' + struct.pack('<I', 8)] + O + A + [txt('TxtSetHelp', 0, -304, 1160, 42, 28, (190, 200, 230, 255), 0), b'pae1' + struct.pack('<I', 8)]
 def talk(o):
     """CounterCollectCoin, Odyssey's counter of a kingdom's own coins, becomes the counter of Mario's lives and holds the box in which Mario 64's people talk (hook.h fills it)"""
     t = bytes(sarc(bytes(sarc((ROM / 'TalkMessage.szs').read_bytes()).get_file('layout.lyarc').data)).get_file('blyt/TalkMessage.bflyt').data); T = {(k, bytes(t[q + 12:q + 36]).split(b'\0')[0]): bytes(t[q:q + z]) for k, q, z in blocks(t)}; tm = next(bytes(t[q:q + z]) for k, q, z in blocks(t) if k == b'mat1')
@@ -144,7 +149,7 @@ def talk(o):
     B_ = [(k, bytes(b[q:q + z])) for k, q, z in blocks(b)]; first = next(s for k, s in B_ if k == b'pan1' and s[12:36].split(b'\0')[0] == b'Capture00'); pic0 = next(s for k, s in B_ if k == b'pic1'); skip = 0
     M = mats(next(s for k, s in B_ if k == b'mat1')); n0 = len(M); line = next(m for m in M if bytes(m[:28]).split(b'\0')[0] == b'WinLineLT'); words = mats(tm)[struct.unpack_from('<H', T[b'txt1', b'TxtMessage'], 0x58)[0]]
     face = called(line, 'PicMario'); white = called(line, 'PicWhite'); dark = called(line, 'PicTalk'); dark[36:40] = bytes((10, 12, 30, 0)); dark[40:44] = bytes((10, 12, 30, 255)); M += [face, white, dark, called(words, 'TxtTalk')]          # (black and white: what the picture's black and white become)
-    SW, SH = starpics.SIZE; W = (160 / SW, 32 / SH, 224 / SW, 96 / SH); page = select(pane, pic, T[b'txt1', b'TxtMessage'], n0, W) + settings(pane, pic, T[b'txt1', b'TxtMessage'], n0, W); deep = 0
+    SW, SH = starpics.SIZE; W = (160 / SW, 32 / SH, 224 / SW, 96 / SH); page = aim(pane, pic, n0) + select(pane, pic, T[b'txt1', b'TxtMessage'], n0, W) + settings(pane, pic, T[b'txt1', b'TxtMessage'], n0, W); deep = 0
     for k, s in B_:
         nm = s[12:36].split(b'\0')[0]
         if k == b'mat1': h = bytearray(b'mat1' + bytes(4) + struct.pack('<HH', len(M), 0) + bytes(4 * len(M))); [(struct.pack_into('<I', h, 12 + 4 * i, len(h)), h.extend(m)) for i, m in enumerate(M)]; s = bytes(h)

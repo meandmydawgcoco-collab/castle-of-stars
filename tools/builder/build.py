@@ -1,6 +1,6 @@
 """build.py <work folder> <Mario 64 ROM> <the port's folder> [--romfs <unpacked Odyssey>] [--source <zip or folder>] [--cc <gcc>] [--from <step>]
 From a player's own two games to a playable Castle of Stars. The work folder is laid out like our own project (tools, external, build, music)."""
-import argparse, hashlib, json, os, shutil, subprocess, sys, time, urllib.request, zipfile
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -15,9 +15,14 @@ def main():
     W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
     o.rom = str(Path(o.rom).resolve()); cc = [str(Path(o.cc).resolve())] if o.cc else [str(W / 'compiler/bin/gcc.exe')]; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).resolve().parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
     log = open(W / 'build-log.txt', 'a', encoding='utf8') if W.is_dir() else None
-    def run(*c, cwd=W, quiet=0):
-        r = subprocess.run([str(x) for x in c], cwd=cwd, env=env, capture_output=True, creationflags=0x4000 | 0x08000000)          # (below normal: the PC stays usable; no black windows)
-        t = (r.stdout + r.stderr).decode('utf8', 'replace'); log.write('\n$ ' + ' '.join(map(str, c)).replace(str(Path.home()), '~') + f'\n{t[-20000:]}'); log.flush()
+    def mark(part, what=''): say(f'@ {min(1, max(0, part)):.4f} {what}')          # how much of this step is done, for the window's bar
+    def run(*c, cwd=W, quiet=0, live=None):          # live: is given every line the program says, as it says it
+        r = subprocess.Popen([str(x) for x in c], cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=0x4000 | 0x08000000); L = []          # (below normal: the PC stays usable; no black windows)
+        for l in r.stdout:
+            l = l.decode('utf8', 'replace')
+            if live: live(l.rstrip())
+            if not l.startswith('@ '): L.append(l)
+        r.wait(); t = ''.join(L); log.write('\n$ ' + ' '.join(map(str, c)).replace(str(Path.home()), '~') + f'\n{t[-20000:]}'); log.flush()
         if r.returncode and not quiet: raise Stop(f'The step "{step}" did not work. The file build-log.txt in {W} says why. Last lines:\n' + '\n'.join(t.strip().splitlines()[-6:]))
         return t
     # --- is everything there? ---
@@ -55,8 +60,13 @@ def main():
         d = next((tree.parent / 'x').iterdir()); d.rename(tree); (tree.parent / 'x').rmdir()
         if not s: z.unlink()
     T = W / 'tools'
+    def count(a, b, what):          # '@ 3 40' from a program: so far within the piece a..b of this step
+        def f(l):
+            m = l.split()
+            if len(m) == 3 and m[0] == '@' and m[1].isdigit() and m[2].isdigit() and int(m[2]): mark(a + (b - a) * int(m[1]) / int(m[2]), what.format(m[1], m[2]))
+        return f
     def core():
-        run(py, T / 'builder/prep.py', tree, o.rom, *cc); run(py, T / 'builder/core.py', tree, *cc); c = W / 'external/core'; c.mkdir(parents=True, exist_ok=True); shutil.copy(tree / 'sm64core.dll', c); shutil.copy(tree / 'names.h', c)
+        run(py, T / 'builder/prep.py', tree, o.rom, *cc); mark(.5); run(py, T / 'builder/core.py', tree, *cc, live=count(.5, 1, 'file {} of {}')); c = W / 'external/core'; c.mkdir(parents=True, exist_ok=True); shutil.copy(tree / 'sm64core.dll', c); shutil.copy(tree / 'names.h', c)
     def music():
         F = '-O2 -w -fno-strict-aliasing -fwrapv -std=gnu11 -Iinclude -Ibuild/us_pc -Ibuild/us_pc/include -Isrc -I. -DVERSION_US -D_LANGUAGE_C -DNON_MATCHING -DAVOID_UB -DUSE_SYSTEM_MALLOC -DF3DEX_GBI_2E'.split()
         for f in ('render64.c', 'stubs64.c'): shutil.copy(T / 'builder' / f, tree)
@@ -65,7 +75,7 @@ def main():
         for f in S: O.append('a/' + f.replace('/', '_') + '.o'); run(*cc, *F, '-c', f, '-o', O[-1], cwd=tree)
         O.append('a/stubs64.o'); run(*cc, *F, '-DHEAP=DOUBLE_SIZE_ON_64_BIT(0x31200)', '-c', 'stubs64.c', '-o', O[-1], cwd=tree); run(*cc, '-static', *O, '-o', 'render64.exe', '-lm', cwd=tree)
         raw = W / 'music/raw'; raw.mkdir(parents=True, exist_ok=True)
-        with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 2))) as P: list(P.map(lambda i: run(tree / 'render64.exe', f'{i:02X}', 420, raw / f'{i:02X}.raw', cwd=tree), range(1, 35)))
+        with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 2))) as P: [mark(.1 + .7 * (n + 1) / 34, f'song {n + 1} of 34') for n, _ in enumerate(P.map(lambda i: run(tree / 'render64.exe', f'{i:02X}', 420, raw / f'{i:02X}.raw', cwd=tree), range(1, 35)))]
         run(py, T / 'play/loops.py'); shutil.rmtree(raw)
     def units():
         if not o.romfs: R.unpack(smo, lambda k: k.startswith(('StageData/', 'LayoutData/', 'SystemData/', 'EventData/', 'LocalizedData/')) or k in NEED)
@@ -74,16 +84,22 @@ def main():
     def models():
         def one(c):
             for s in ('collision', 'model', 'objects'): run(py, X / f'{s}.py', c)
-        with ThreadPoolExecutor(4) as P: list(P.map(one, COURSES))
+        with ThreadPoolExecutor(4) as P: [mark(.8 * (n + 1) / len(COURSES), f'level {n + 1} of {len(COURSES)}') for n, _ in enumerate(P.map(one, COURSES))]
         (W / 'external/extracted/sm64/things').mkdir(parents=True, exist_ok=True)
-        for c in COURSES: run(py, X / 'things.py', c)
+        for n, c in enumerate(COURSES): run(py, X / 'things.py', c); mark(.8 + .15 * (n + 1) / len(COURSES), 'the things in them')
         run(py, X / 'join.py'); run(py, X / 'join_wdw.py'); run(py, X / 'join_ttm.py')
         run(py, X / 'puppets.py'); d = W / 'external/extracted/sm64/sky'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(tree / 'textures/skyboxes', d, ignore=lambda p, n: [x for x in n if not x.endswith('.png')])
     def survey():
-        run(py, T / 'original/survey.py'); run(py, T / 'original/audit.py', '--more'); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'castle2', 'castle3', 'courtyard', 'grounds', 'hmc', 'cotmc', 'lll', 'lll2', 'ssl', 'ssl2', 'ssl3', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'sl2', 'ttm', 'ttm2', 'thi', 'thi2', 'thi3', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3'}
+        run(py, T / 'original/survey.py', live=count(0, .4, 'level {} of {}')); run(py, T / 'original/audit.py', '--more', live=count(.4, .9, 'mission {} of {}')); P = json.loads((W / 'external/pieces.json').read_text()); need = {'bob', 'wf', 'jrb', 'jrb2', 'ccm', 'ccm2', 'bitdw', 'pss', 'bowser_1', 'castle1', 'castle2', 'castle3', 'courtyard', 'grounds', 'hmc', 'cotmc', 'lll', 'lll2', 'ssl', 'ssl2', 'ssl3', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'sl2', 'ttm', 'ttm2', 'thi', 'thi2', 'thi3', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3'}
         if need - set(P): raise Stop('Mario 64\'s levels could not all be read: ' + ', '.join(sorted(need - set(P))))
         run(py, X / 'drawn.py'); run(py, X / 'mario.py')
-    def world(): shutil.rmtree(W / 'build/world', ignore_errors=True); run(py, T / 'converters/world.py')
+    def world(): shutil.rmtree(W / 'build/world', ignore_errors=True); run(py, T / 'converters/world.py', live=levels())
+    def levels():
+        n = []
+        def f(l):          # (world.py says one line for each level it is through with: its name and what is in it)
+            m = re.match(r'(\w+Stage) \{', l)
+            if m: n.append(m[1]); mark(.95 * len(n) / 41, f'level {len(n)} of 41')
+        return f
     def textures(): run(py, T / 'converters/textures.py', o.pack)
     def install():
         run(*cc, '-O2', '-w', '-shared', '-static', T / 'play/director.c', T / 'play/winmm.def', '-o', W / 'build/winmm.dll', '-lpsapi', '-lmfplat', '-lmfreadwrite', '-lmfuuid', '-lole32', '-luser32')
@@ -105,8 +121,12 @@ def main():
         if o.pack: shutil.copytree(W / 'build/pack/romfs', G / 'mods/.SM64-Render96/romfs')          # (switched off; the setting Textures turns it on)
         run(py, T / 'builder/start.py', T / 'play/start'); shutil.copy(T / 'play/start/File1.bin', G / 'mario64-start.bin')
         run(*cc, '-O2', '-w', '-static', '-municode', '-mwindows', T / 'play/play.c', '-o', W / 'Play Castle of Stars.exe'); shutil.copy(W / 'Play Castle of Stars.exe', W / 'Choices.exe')
-    S = [('tools', 'Getting ready', tools), ('source', "Fetching Mario 64's code from GitHub", source), ('core', 'Reading your ROM and building Mario 64', core), ('units', 'Reading your Odyssey files', units), ('models', 'Taking the levels out of the ROM', models), ('survey', "Walking through Mario 64's levels", survey), ('music', 'Playing the music in', music), ('world', 'Building the levels for Odyssey', world), ('install', 'Putting it into the game', install)]
-    if o.pack: S.insert(-1, ('textures', 'Building the levels with your Render96 textures', textures))
+    def warm():
+        """The first minutes stuttered: some thousand shaders were made while the player walked, and all again after a start that was not ended properly, as the port keeps them only then. So the game is started
+        once here, unseen and silent, stands in the castle's garden until no more are made, and is closed as a player closes it. What can go wrong leaves the game as good as it was"""
+        import warm as w; say('      ' + w.run(W, T, mark))
+    S = [('tools', 'Getting ready', tools), ('source', "Fetching Mario 64's code from GitHub", source), ('core', 'Reading your ROM and building Mario 64', core), ('units', 'Reading your Odyssey files', units), ('models', 'Taking the levels out of the ROM', models), ('survey', "Walking through Mario 64's levels", survey), ('music', 'Playing the music in', music), ('world', 'Building the levels for Odyssey', world), ('install', 'Putting it into the game', install), ('warm', 'Warming up the game (it runs unseen for a moment)', warm)]
+    if o.pack: S.insert(-2, ('textures', 'Building the levels with your Render96 textures', textures))
     names = [s[0] for s in S]; i0 = names.index(o.begin) if o.begin else 0; t0 = time.time()
     for i, (n, text, f) in enumerate(S[i0:], i0 + 1): step = text; t = time.time(); say(f'[{i}/{len(S)}] {text} ...'); f(); say(f'      done, {time.time() - t:.0f} s')
     say(f'Finished in {(time.time() - t0) / 60:.1f} minutes.')
