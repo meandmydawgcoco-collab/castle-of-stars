@@ -8,6 +8,7 @@ COMMIT = '48da5c491c8abfb2f5192b59278c1c269411e533'; SOURCE = f'https://github.c
 NEED = set((HERE / 'needs.txt').read_text().split())          # what is read of Odyssey's ObjectData, EffectData and so on
 COURSES = ['castle_grounds', 'castle_inside', 'castle_courtyard', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1', 'hmc', 'cotmc', 'lll', 'ssl', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'ttm', 'thi', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3']
 PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
+ODYSSEY = 'b424be150a8e7d78'          # (the build id of Odyssey 1.4.1's own program: the only one our hooks fit)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
 def home(port):
@@ -53,6 +54,18 @@ def main():
         except Exception: raise Stop(f'{big} could not be read. Let Super Odyssey PC Recomp unpack your game again.')
     gone = [f for f in (HERE / 'odyssey.txt').read_text().split() if not ((smo / f).exists() if o.romfs else f in R.files)]          # (all that the levels are built from, asked for before anything is begun)
     if gone: raise Stop(f'This Super Mario Odyssey is not complete, or another version than 1.4.1 (update included). {len(gone)} of the files needed are missing: ' + ', '.join(gone[:6]) + (' and more.' if len(gone) > 6 else '.'))
+    # Odyssey 1.0.0 has nearly all the same file names, and the port runs it too: so its version is read from the program itself, and from the menu, which got its last lines with an update
+    OLD = 'Castle of Stars needs Super Mario Odyssey 1.4.1, the game with its last update. '
+    exe = data / 'extracted/exefs/main'
+    if not o.romfs and exe.is_file():
+        with open(exe, 'rb') as f: head = f.read(0x60)
+        if head[:4] == b'NSO0' and head[0x40:0x48].hex() != ODYSSEY: raise Stop(OLD + f'The one set up in {data} is another version (most likely 1.0.0, without the update). Set up Super Odyssey PC Recomp again with your own copy of the game and its 1.4.1 update, start it until you see the title, then build again.')
+    import oead
+    try:
+        m = oead.Sarc(oead.yaz0.decompress((smo / 'LayoutData/Menu.szs').read_bytes() if o.romfs else R.read('LayoutData/Menu.szs'))); m = bytes(m.get_file('layout.lyarc').data); m = oead.Sarc(oead.yaz0.decompress(m) if m[:4] == b'Yaz0' else m)
+        new = all(b'ParList06' in bytes(m.get_file(f'anim/Menu_{n}.bflan').data) for n in ('SelectTitle', 'SelectPause'))
+    except Exception: new = False
+    if not new: raise Stop(OLD + "The game's files (romfs) set up here are from an older version, or damaged. Set up Super Odyssey PC Recomp again with your own copy of the game and its 1.4.1 update, start it until you see the title, then build again.")
     W.mkdir(parents=True, exist_ok=True); log = log or open(W / 'build-log.txt', 'a', encoding='utf8')
     room = 6 if o.romfs or os.stat(W).st_dev == os.stat(data).st_dev or (W / 'port/extracted/romfs.bin').exists() else 13          # (on another drive Odyssey's files have to be copied)
     if shutil.disk_usage(W).free < room << 30: raise Stop(f'Too little room: the build needs {room} GB free on the drive of {W}')
@@ -87,7 +100,11 @@ def main():
         with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 2))) as P: [mark(.1 + .7 * (n + 1) / 34, f'song {n + 1} of 34') for n, _ in enumerate(P.map(lambda i: run(tree / 'render64.exe', f'{i:02X}', 420, raw / f'{i:02X}.raw', cwd=tree), range(1, 35)))]
         run(py, T / 'play/loops.py'); shutil.rmtree(raw)
     def units():
-        if not o.romfs: R.unpack(smo, lambda k: k.startswith(('StageData/', 'LayoutData/', 'SystemData/', 'EventData/', 'LocalizedData/')) or k in NEED)
+        if not o.romfs:          # (another Odyssey than last time, for example with the update now: none of the old one's files may stay)
+            t = os.stat(big); mine = f'{t.st_size} {t.st_mtime_ns}'; seen = smo / '.from'
+            if smo.is_dir() and not (seen.is_file() and seen.read_text() == mine): shutil.rmtree(smo)
+            smo.mkdir(parents=True, exist_ok=True); seen.write_text(mine)
+            R.unpack(smo, lambda k: k.startswith(('StageData/', 'LayoutData/', 'SystemData/', 'EventData/', 'LocalizedData/')) or k in NEED)
         (W / 'external').mkdir(exist_ok=True); run(py, T / 'builder/units.py', smo, W / 'external/units.json')
     X = T / 'sm64_extract'
     def models():
