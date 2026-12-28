@@ -315,8 +315,13 @@ CORE void core_scale(float *s) { for (int i = 0; i < 3; i++) s[i] = gMarioState 
 CORE int core_arg(void) { return gMarioState ? gMarioState->actionArg : 0; }          /* (which of the three blows) */
 CORE void core_here(void) { OW.due = OW.wait = 0; }          /* the same level again after a star: no way out of a painting is due */
 f32 core_steer = 1; CORE void core_slides(float s) { core_steer = s; }          /* how much the stick turns a slide: 1 as in the original */
+CORE int core_ramp(float x, float y, float z, float dx, float dz) {          /* rough ground so steep that only this Mario walks up it (Bowser in the Sky: 76 degrees): just ahead in this direction, or, without one, under him */
+    int far = dx || dz; if (!gMarioState || !gMarioState->area || !gCurrentArea) return 0; if ((gCurrentArea->terrainType & TERRAIN_MASK) == TERRAIN_SLIDE) return 0;
+    for (int d = far ? 25 : 0; d <= (far ? 75 : 0); d += 25) { struct Surface *f = 0; f32 h = find_floor(x + dx * d, y + d * 4.5f + 80, z + dz * d, &f); if (!f || f->normal.y > .68f || h < y - 80 || !(f->type == SURFACE_NOT_SLIPPERY || f->type == SURFACE_HARD_NOT_SLIPPERY || f->type == SURFACE_SWITCH)) continue; if (!far || dx * f->normal.x + dz * f->normal.z < -.3f * sqrtf(f->normal.x * f->normal.x + f->normal.z * f->normal.z)) return 1; }
+    return 0; }
 CORE void core_slide(int belly, float vx, float vz) {          /* the other game's Mario begins to slide: from here on by this code */
     struct MarioState *m = gMarioState; if (!m) return; f32 v = sqrtf(vx * vx + vz * vz); m->floorHeight = find_floor(m->pos[0], m->pos[1] + 100, m->pos[2], &m->floor); if (!m->floor) return; if (m->pos[1] < m->floorHeight + 100) m->pos[1] = m->floorHeight;
+    if (belly == 2) { m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, ACT_WALKING, 0); mario_set_forward_vel(m, v < 8 ? 8 : v > 32 ? 32 : v); return; }          /* (up a steep ramp) */
     if (v > 1) m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, belly ? ACT_DIVE_SLIDE : ACT_BUTT_SLIDE, 0); mario_set_forward_vel(m, v); m->slideYaw = m->faceAngle[1]; m->slideVelX = vx; m->slideVelZ = vz; m->vel[0] = vx; m->vel[1] = 0; m->vel[2] = vz; }
 CORE void core_heal(void) { if (gMarioState && gMarioState->health > 0xFF) gMarioState->health = 0x880; }          /* (for tests) */
 CORE void core_won(void) { if (gMarioState) set_mario_action(gMarioState, ACT_JUMBO_STAR_CUTSCENE, 0); }          /* (for tests: as if he had the great star) */

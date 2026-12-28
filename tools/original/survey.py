@@ -6,6 +6,8 @@ LEVELS = {'bob': (9, 1, 'bob'), 'wf': (24, 1, 'wf'), 'jrb': (12, 1, 'jrb'), 'jrb
 # what Odyssey's own parts do already
 # NATIVE: what the level is built with, or Odyssey has its own of. Only what world.py really builds may stand here: the ships of Jolly Roger Bay stood here and nobody missed them
 NATIVE = set('''bhvMario bhvStaticObject bhvGiantPole bhvStar bhvHiddenRedCoinStar bhvHiddenStar bhvBowserCourseRedCoinStar bhvCcmTouchedStarSpawn bhvWarpPipe bhvWarp bhvRockSolid bhvPillarBase bhvCastleFlagWaving bhvCameraLakitu bhvIntroLakitu bhvBowserTailAnchor bhvBowserBodyAnchor bhvHiddenAt120Stars bhvActSelector bhvActSelectorStarType bhvSmallWaterWave bhvIdleWaterWave bhvBubbleMaybe bhvWaterMist bhvWaterMist2 bhvWaveTrail bhvBubbleSplash bhvFerrisWheel bhvDDDWarp bhvSparkle bhvSparkleSpawn'''.split())
+# the bridge that comes when the big bully is beaten, the only way to that star: (piece, how many, whose, layer, its ground)
+LATE = {'lll': [('lll_seg7_dl_07019160', 9, 'bhvTumblingBridgePlatform', 1, 'lll_seg7_collision_0701D21C 1.00')]}
 def run(k):
     import coretest as T
     lev, area, _ = LEVELS[k]; T.D.core_start(b'.'); best = collections.Counter(); who = collections.defaultdict(set); solid = collections.Counter(); layer = {}
@@ -93,6 +95,8 @@ if __name__ == '__main__':
       print('@', n_, len(J), flush=True)          # (for the builder's bar)
       try: R.append(j.get())
       except Exception as e: print(k, 'FAILED', str(e)[:80])
+    for k, b, w, l, z in R:          # (what is only there after a victory, so nothing here ever sees it)
+        for dl, n, beh, lay, sh in LATE.get(k, ()): b[dl] = max(b.get(dl, 0), n); w[dl] = sorted({*w.get(dl, ()), beh}); l.setdefault(dl, lay); z[sh] = max(z.get(sh, 0), n)
     out = {k: {'level': LEVELS[k], 'max': b, 'who': w, 'layer': l, 'solid': z} for k, b, w, l, z in R}; J_ = ROOT / 'external/pieces.json'; out = {**(json.loads(J_.read_text()) if sys.argv[1:] else {}), **out}; J_.write_text(json.dumps(out, indent=1))
     for k, b, w, l, z in R:
         by = collections.Counter()
