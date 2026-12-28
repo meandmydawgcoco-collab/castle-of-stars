@@ -8,16 +8,35 @@ COMMIT = '48da5c491c8abfb2f5192b59278c1c269411e533'; SOURCE = f'https://github.c
 NEED = set((HERE / 'needs.txt').read_text().split())          # what is read of Odyssey's ObjectData, EffectData and so on
 COURSES = ['castle_grounds', 'castle_inside', 'castle_courtyard', 'bob', 'wf', 'jrb', 'ccm', 'pss', 'bitdw', 'bowser_1', 'hmc', 'cotmc', 'lll', 'ssl', 'ddd', 'bitfs', 'bowser_2', 'vcutm', 'totwc', 'bbh', 'sl', 'wdw', 'ttm', 'thi', 'ttc', 'rr', 'sa', 'wmotr', 'bits', 'bowser_3']
 PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
+CODE = '77db7d7cd24b4905'          # (the mark of the game code that 1.6.0 compiles from Odyssey's program: only such a one is loaded by it)
 ODYSSEY = 'b424be150a8e7d78'          # (the build id of Odyssey 1.4.1's own program: the only one our hooks fit)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
+def edition(d):
+    """which Odyssey lies unpacked in the folder d: its program's build id, '' if that can't be told, None if there is none"""
+    if not (d / 'extracted/romfs.bin').is_file(): return None
+    try:
+        with open(d / 'extracted/exefs/main', 'rb') as f: h = f.read(0x60)
+        return h[0x40:0x48].hex() if h[:4] == b'NSO0' else ''
+    except OSError: return ''
+def beside(port):
+    """the folders next to this one, as RecompLauncher puts every port in its library: Odyssey may have been unpacked by another edition of the port (PowerfulMoon is one), and it is the same game"""
+    try: return sorted(d for d in port.parent.iterdir() if d.is_dir() and d != port)
+    except OSError: return []
 def home(port):
-    """where Super Odyssey PC Recomp keeps the unpacked game: beside the program, in the folder chosen in its installer (data-folder.txt), or in RecompLauncher's data folder (recompdata), when that one set it up"""
-    P = [port]
-    try: P.append(Path((port / 'data-folder.txt').read_text(encoding='utf8', errors='replace').splitlines()[0].strip()))
-    except (OSError, IndexError): pass
-    P += [port / 'recompdata', Path(os.environ.get('LOCALAPPDATA') or port) / 'super-odyssey-pc-recomp']
-    return next((d.resolve() for d in P if (d / 'extracted/romfs.bin').is_file()), None)
+    """where the unpacked game is: beside the program, in the folder chosen in its installer (data-folder.txt), in RecompLauncher's data folder (recompdata), when that one set it up, or with another edition of the port in the same library. 1.4.1 goes before any other"""
+    P = []
+    for d in [port] + beside(port):
+        P.append(d)
+        try: P.append(Path((d / 'data-folder.txt').read_text(encoding='utf8', errors='replace').splitlines()[0].strip()))
+        except (OSError, IndexError): pass
+        P.append(d / 'recompdata')
+        if d == port: P.append(Path(os.environ.get('LOCALAPPDATA') or port) / 'super-odyssey-pc-recomp')
+    F = [(d, e) for d in P for e in [edition(d)] if e is not None]
+    return next((d.resolve() for d, e in F if e == ODYSSEY), F[0][0].resolve() if F else None)
+def foreign(port, data):
+    """does the unpacked game belong to another edition of the port?"""
+    return any(Path(data).is_relative_to(d.resolve()) for d in beside(port))
 def main():
     a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); o = a.parse_args()
     W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
@@ -44,11 +63,20 @@ def main():
         except (OSError, zipfile.BadZipFile): good = 0
         if good < 500: raise Stop(f'This is not the Render96 HD texture pack as a ZIP file: {o.pack}. Choose the ZIP from its GitHub page as it is, or leave that line empty.')
     if not (port / 'SuperOdysseyRecomp.exe').is_file() and (port.parent / 'SuperOdysseyRecomp.exe').is_file(): port = port.parent          # (its data folder was chosen instead)
+    right = lambda d: (d / 'SuperOdysseyRecomp.exe').is_file() and hashlib.sha256((d / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() == PORT
+    if not right(port):          # (another edition of the port was chosen, or its folder of data: the one we need may stand beside it)
+        other = next((d for d in beside(port) if right(d)), None)
+        if other: say(f'{port.name} is not the edition we need, {other.name} beside it is: that one is used.'); port = other
     if not (port / 'SuperOdysseyRecomp.exe').is_file(): raise Stop(f'SuperOdysseyRecomp.exe was not found in {port}. Set up Super Odyssey PC Recomp 1.6.0 first and start it once.')
-    if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop('This is another version of Super Odyssey PC Recomp. Castle of Stars needs exactly 1.6.0 for now (the Windows release).')
+    if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop(f'The program in {port} is another version of Super Odyssey PC Recomp, or another edition of it (PowerfulMoon, for example). Castle of Stars needs exactly Super Odyssey PC Recomp 1.6.0 (the Windows release by Simon3Sarkis). Install that one too, and choose its folder here. Your unpacked game does not have to be set up twice if both are in the same library folder.')
     data = home(port) or port; big = data / 'extracted/romfs.bin'
     if not o.romfs:
-        if not big.is_file(): raise Stop(f'Your Odyssey is not unpacked yet: no romfs.bin was found in {port / "extracted"} or {port / "recompdata" / "extracted"}. Start Super Odyssey PC Recomp once (in RecompLauncher: press Play on it), let it take in your own copy of the game, and play until you see the title.')
+        if not big.is_file(): raise Stop(f'Your Odyssey is not unpacked yet: no romfs.bin was found in {port / "extracted"}, in {port / "recompdata" / "extracted"}, or with another port in {port.parent}. Start Super Odyssey PC Recomp once (in RecompLauncher: press Play on it), let it take in your own copy of the game, and play until you see the title.')
+        if data not in (port, port / 'recompdata'): say(f'Your Odyssey was found in {data}.')
+        if foreign(port, data):
+            try: mark_ = (data / 'extracted/odyssey_game.dll.id').read_text(errors='replace').strip()
+            except OSError: mark_ = ''
+            if mark_[:16] != CODE: raise Stop(f'Your Odyssey was found in {data}, but its game code was made by a version of the port that does not go together with Super Odyssey PC Recomp 1.6.0. Start Super Odyssey PC Recomp 1.6.0 itself once (in RecompLauncher: press Play on it), let it take in your own copy of the game, and play until you see the title.')
         from romfs import Romfs
         try: R = Romfs(big)
         except Exception: raise Stop(f'{big} could not be read. Let Super Odyssey PC Recomp unpack your game again.')
@@ -142,7 +170,7 @@ def main():
         if G.resolve() != port:
             top = lambda d, n: [x for x in n if Path(d).resolve() == port and x in ('mods', 'build', 'external', 'winmm.dll', 'sm64core.dll', 'mario64-options.txt', 'sm64_save_file.bin', 'recompdata', 'data-folder.txt', *(('extracted', 'cache') if data != port else ())) or x.startswith('save')]
             shutil.copytree(port, G, ignore=top, copy_function=give, dirs_exist_ok=True)
-            for n in ('extracted', 'cache') if data != port else ():
+            for n in () if data == port else ('extracted',) if foreign(port, data) else ('extracted', 'cache'):          # (the shaders that another edition kept are its own)
                 if (data / n).is_dir(): shutil.copytree(data / n, G / n, copy_function=give, dirs_exist_ok=True)
         m = G / 'mods/SM64InOdyssey'; shutil.rmtree(m, ignore_errors=True); shutil.copytree(W / 'build/world/romfs', m / 'romfs'); shutil.copy(W / 'build/winmm.dll', G); shutil.copy(W / 'external/core/sm64core.dll', G)
         for n in ('SM64-Render96', '.SM64-Render96'): shutil.rmtree(G / 'mods' / n, ignore_errors=True)
