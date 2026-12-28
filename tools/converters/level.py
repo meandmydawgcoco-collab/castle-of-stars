@@ -9,6 +9,10 @@ sys.path.insert(0, str(Path(__file__).parent)); import smomodel, kcl, limits
 from smomodel import ROOT, OLD
 SRC = ROOT / 'external/repos/render96ex'; GLASSY = ('LAYER_ALPHA', 'LAYER_TRANSPARENT', 'LAYER_TRANSPARENT_DECAL', 'LAYER_TRANSPARENT_INTER')
 PACK = os.environ.get('SM64_PACK'); MOST = int(os.environ.get('SM64_PACK_SIZE', 256))          # the player's own Render96 texture pack (its ZIP), and how large a picture may be
+def roomier(course, area, V):          # Odyssey's Mario is wider than the original: where he has to pass down a pole through a hole, its rim lies a bit further out for him (not seen, and not for Mario 64's moves)
+    for c, a, x, z, r, by in (('wf', 1, -2495, -255, 80, 45),):
+        if (course, area) == (c, a): V = [[v[0] + (by if v[0] > x else -by), v[1], v[2] + (by if v[2] > z else -by)] if abs(v[0] - x) < r and abs(v[2] - z) < r and 1600 < v[1] < 1800 else v for v in V]
+    return V
 @lru_cache(None)
 def pack():
     z = zipfile.ZipFile(PACK); return z, {n.split('/gfx/', 1)[1]: n for n in z.namelist() if '/gfx/' in n and n.lower().endswith('.png')}
@@ -118,7 +122,7 @@ def parts_of(mats, moves=False):
 def main(course, area):
     O = ROOT / f'build/{course}{area}/romfs'; (O / 'ObjectData').mkdir(parents=True, exist_ok=True)
     P = list(parts(course, area)); solid, glass = [p for p in P if not p['glass']], [p for p in P if p['glass']]; names = []
-    d = json.loads((ROOT / f'external/extracted/sm64/{course}/area_{of(course, area)}_collision.json').read_text()); V = np.array(d['vertices'], float)
+    d = json.loads((ROOT / f'external/extracted/sm64/{course}/area_{of(course, area)}_collision.json').read_text()); d['vertices'] = roomier(course, area, d['vertices']); V = np.array(d['vertices'], float)
     kinds = [LIMIT]; at = []; tri = []
     for t in d['triangles']:
         k = surface(t['surface'], course, V[t['v']], (course, area) in SLIDES)

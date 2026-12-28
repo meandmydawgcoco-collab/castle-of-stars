@@ -12,6 +12,20 @@ CODE = '77db7d7cd24b4905'          # (the mark of the game code that 1.6.0 compi
 ODYSSEY = 'b424be150a8e7d78'          # (the build id of Odyssey 1.4.1's own program: the only one our hooks fit)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
+PORTZIP = 'https://github.com/Simon3Sarkis/super-odyssey-pc-recomp/releases/download/v1.6.0/Super.Odyssey.PC.Recomp-1.6.0-windows.zip'; PORTSUM = '3c99a55ad7d0ae635b38172e1127b5437c8809ec25bc77bcacf658003c93ebb0'
+def fetch(kept, mark):
+    """the port's own Windows release, from its author's page, when the player has none and says yes; only taken when it is exactly that file"""
+    if shutil.disk_usage(kept.parent).free < 3 << 30: raise Stop(f'Too little room for Super Odyssey PC Recomp on the drive of {kept.parent}: 3 GB have to be free.')
+    z = kept.parent / 'port.zip'; new = kept.with_name(kept.name + '.new'); what = 'Fetching Super Odyssey PC Recomp 1.6.0 from its GitHub page'
+    try: urllib.request.urlretrieve(os.environ.get('CASTLE_PORT_ZIP') or PORTZIP, z, lambda n, size, all_: n % 64 or mark(.95 * n * size / max(1, all_), what))
+    except OSError as x: z.unlink(missing_ok=True); raise Stop(f'Super Odyssey PC Recomp could not be fetched ({x}). Is the PC online? You can also install version 1.6.0 yourself and choose its folder.')
+    h = hashlib.sha256()
+    with open(z, 'rb') as f:
+        while b := f.read(1 << 20): h.update(b)
+    if h.hexdigest() != PORTSUM: z.unlink(); raise Stop('The download of Super Odyssey PC Recomp is not the file it should be (cut off, or changed). Please press Build again.')
+    shutil.rmtree(new, ignore_errors=True)
+    with zipfile.ZipFile(z) as f: f.extractall(new)
+    mark(1, what); z.unlink(); shutil.rmtree(kept, ignore_errors=True); next(new.iterdir()).rename(kept); new.rmdir()
 def edition(d):
     """which Odyssey lies unpacked in the folder d: its program's build id, '' if that can't be told, None if there is none"""
     if not (d / 'extracted/romfs.bin').is_file(): return None
@@ -82,8 +96,8 @@ def unpack(port, W, game=None, old=None):
         raise Stop('Your Odyssey could not be unpacked. Super Odyssey PC Recomp says: ' + ' '.join(t[-2:]))
     return U.resolve()
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); a.add_argument('--game', default=''); o = a.parse_args()
-    W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
+    a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); a.add_argument('--game', default=''); a.add_argument('--fetch-port', action='store_true'); o = a.parse_args()
+    W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; kept = W / 'super-odyssey-pc-recomp'; port = Path(o.port).resolve() if o.port else kept; tree = W / 'external/repos/render96ex'; py = sys.executable
     o.rom = str(Path(o.rom).resolve()); cc = [str(Path(o.cc).resolve())] if o.cc else [str(W / 'compiler/bin/gcc.exe')]; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).resolve().parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
     log = open(W / 'build-log.txt', 'a', encoding='utf8') if W.is_dir() else None
     def mark(part, what=''): say(f'@ {min(1, max(0, part)):.4f} {what}')          # how much of this step is done, for the window's bar
@@ -108,21 +122,25 @@ def main():
         if good < 500: raise Stop(f'This is not the Render96 HD texture pack as a ZIP file: {o.pack}. Choose the ZIP from its GitHub page as it is, or leave that line empty.')
     if not (port / 'SuperOdysseyRecomp.exe').is_file() and (port.parent / 'SuperOdysseyRecomp.exe').is_file(): port = port.parent          # (its data folder was chosen instead)
     right = lambda d: (d / 'SuperOdysseyRecomp.exe').is_file() and hashlib.sha256((d / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() == PORT
+    look = port          # (where the player's games are, also when the program comes from elsewhere)
     if not right(port):          # (another edition of the port was chosen, or its folder of data: the one we need may stand beside it)
         other = next((d for d in beside(port) if right(d)), None)
         if other: say(f'{port.name} is not the edition we need, {other.name} beside it is: that one is used.'); port = other
+        elif right(kept): port = kept
+        elif o.fetch_port: fetch(kept, mark); port = kept
+        else: raise Stop('NO PORT: Castle of Stars runs on Super Odyssey PC Recomp 1.6.0, the Windows release by Simon3Sarkis, and it was not found' + (f' (in {look} is another version or another edition of it, like PowerfulMoon)' if (look / 'SuperOdysseyRecomp.exe').is_file() else f' in {look} or beside it' if o.port else '') + '. ')
     if not (port / 'SuperOdysseyRecomp.exe').is_file(): raise Stop(f'SuperOdysseyRecomp.exe was not found in {port}. Set up Super Odyssey PC Recomp 1.6.0 first and start it once.')
     if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop(f'The program in {port} is another version of Super Odyssey PC Recomp, or another edition of it (PowerfulMoon, for example). Castle of Stars needs exactly Super Odyssey PC Recomp 1.6.0 (the Windows release by Simon3Sarkis). Install that one too, and choose its folder here. Your unpacked game does not have to be set up twice if both are in the same library folder.')
     data = port
     if not o.romfs:
         OLDER = 'Castle of Stars needs Super Mario Odyssey 1.4.1, the game with its last update. '
-        data = home(port, W); chosen = dump(o.game) if o.game else None
+        data = home(look, W); chosen = dump(o.game) if o.game else None
         if o.game and (data is None or edition(data) != ODYSSEY):
             if chosen is None: raise Stop(f'NO ODYSSEY: There is no unpacked game in {o.game}. It has to be the folder that holds the two folders exefs and romfs.')
             if version(chosen / 'exefs/main') != ODYSSEY: raise Stop('NO ODYSSEY: ' + OLDER + f'The one in {chosen} is another version (most likely 1.0.0, without the update).')
             if shutil.disk_usage(W.parent).free < 20 << 30: raise Stop(f'Too little room: unpacking your Odyssey and building need 20 GB free on the drive of {W}')
             data = chosen.parent.resolve() if chosen.name == 'extracted' and (chosen / 'romfs.bin').is_file() else unpack(port, W, game=chosen)
-        if data is None: raise Stop(f'NO ODYSSEY: Your unpacked Super Mario Odyssey was not found by itself (looked in {port}, in its data folder and in everything else in {port.parent}).')
+        if data is None: raise Stop(f'NO ODYSSEY: Your unpacked Super Mario Odyssey was not found by itself (looked in {look}, in its data folder and in everything else in {look.parent}).')
         big = data / 'extracted/romfs.bin'
         if data not in (port, port / 'recompdata'): say(f'Your Odyssey was found in {data}.')
         if edition(data) == ODYSSEY and not own(port, data):          # (its game code has to be the one that 1.6.0 makes)

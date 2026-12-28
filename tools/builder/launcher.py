@@ -35,6 +35,7 @@ def main():
         i = min(max(step, 1), len(w)) - 1; print(f'progress {min(.999, (sum(w[:i]) + w[i] * part) / sum(w)):.3f} {name}' + (f', {what}' if what else ''))
     if p.wait():
         t = '\n'.join(last).split('STOPPED: ', 1)[-1].strip()
+        if t.startswith('NO PORT: '): print('wrong-input port ' + ' '.join(t[9:].split()) + ' Install version 1.6.0 of it (PowerfulMoon can stay) and choose its folder here.'); return 1
         if t.startswith('NO ODYSSEY: '): print('wrong-input odyssey ' + ' '.join(t[12:].split()) + ' Choose the folder with your own Super Mario Odyssey 1.4.1 here: the one that holds exefs and romfs.'); return 1
         if step == 0:          # (nothing was begun: one of the files is not the right one)
             k = 'pack' if 'texture pack' in t else 'game' if 'ROM' in t or 'version of Super Mario 64' in t else 'port' if 'Odyssey' in t else ''
