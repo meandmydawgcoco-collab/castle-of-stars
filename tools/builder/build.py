@@ -10,6 +10,13 @@ COURSES = ['castle_grounds', 'castle_inside', 'castle_courtyard', 'bob', 'wf', '
 PORT = '846e0bad8a4838806d8c897451c839874e102dfed337ad8e03e52cfe75ecff13'          # (1.6.0's own program: we reach into it at fixed places)
 class Stop(Exception): pass
 def say(s): print(str(s).encode(sys.stdout.encoding or 'ascii', 'replace').decode(sys.stdout.encoding or 'ascii'), flush=True)          # (odd letters in a path must not hide the message)
+def home(port):
+    """where Super Odyssey PC Recomp keeps the unpacked game: beside the program, in the folder chosen in its installer (data-folder.txt), or in RecompLauncher's data folder (recompdata), when that one set it up"""
+    P = [port]
+    try: P.append(Path((port / 'data-folder.txt').read_text(encoding='utf8', errors='replace').splitlines()[0].strip()))
+    except (OSError, IndexError): pass
+    P += [port / 'recompdata', Path(os.environ.get('LOCALAPPDATA') or port) / 'super-odyssey-pc-recomp']
+    return next((d.resolve() for d in P if (d / 'extracted/romfs.bin').is_file()), None)
 def main():
     a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); o = a.parse_args()
     W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; port = Path(o.port).resolve(); tree = W / 'external/repos/render96ex'; py = sys.executable
@@ -35,18 +42,20 @@ def main():
         try: good = sum('/gfx/' in n and n.lower().endswith('.png') for n in zipfile.ZipFile(o.pack).namelist())
         except (OSError, zipfile.BadZipFile): good = 0
         if good < 500: raise Stop(f'This is not the Render96 HD texture pack as a ZIP file: {o.pack}. Choose the ZIP from its GitHub page as it is, or leave that line empty.')
+    if not (port / 'SuperOdysseyRecomp.exe').is_file() and (port.parent / 'SuperOdysseyRecomp.exe').is_file(): port = port.parent          # (its data folder was chosen instead)
     if not (port / 'SuperOdysseyRecomp.exe').is_file(): raise Stop(f'SuperOdysseyRecomp.exe was not found in {port}. Set up Super Odyssey PC Recomp 1.6.0 first and start it once.')
     if hashlib.sha256((port / 'SuperOdysseyRecomp.exe').read_bytes()).hexdigest() != PORT: raise Stop('This is another version of Super Odyssey PC Recomp. Castle of Stars needs exactly 1.6.0 for now (the Windows release).')
-    big = port / 'extracted/romfs.bin'
+    data = home(port) or port; big = data / 'extracted/romfs.bin'
     if not o.romfs:
-        if not big.is_file(): raise Stop(f'Your Odyssey is not unpacked yet: {big} is missing. Start Super Odyssey PC Recomp once, let it take in your own copy of the game, and play until you see the title.')
+        if not big.is_file(): raise Stop(f'Your Odyssey is not unpacked yet: no romfs.bin was found in {port / "extracted"} or {port / "recompdata" / "extracted"}. Start Super Odyssey PC Recomp once (in RecompLauncher: press Play on it), let it take in your own copy of the game, and play until you see the title.')
         from romfs import Romfs
         try: R = Romfs(big)
         except Exception: raise Stop(f'{big} could not be read. Let Super Odyssey PC Recomp unpack your game again.')
     gone = [f for f in (HERE / 'odyssey.txt').read_text().split() if not ((smo / f).exists() if o.romfs else f in R.files)]          # (all that the levels are built from, asked for before anything is begun)
     if gone: raise Stop(f'This Super Mario Odyssey is not complete, or another version than 1.4.1 (update included). {len(gone)} of the files needed are missing: ' + ', '.join(gone[:6]) + (' and more.' if len(gone) > 6 else '.'))
     W.mkdir(parents=True, exist_ok=True); log = log or open(W / 'build-log.txt', 'a', encoding='utf8')
-    if shutil.disk_usage(W).free < 6 << 30: raise Stop('Too little room: the build needs 6 GB free on the drive of ' + str(W))
+    room = 6 if o.romfs or os.stat(W).st_dev == os.stat(data).st_dev or (W / 'port/extracted/romfs.bin').exists() else 13          # (on another drive Odyssey's files have to be copied)
+    if shutil.disk_usage(W).free < room << 30: raise Stop(f'Too little room: the build needs {room} GB free on the drive of {W}')
     if not Path(cc[0]).is_file(): raise Stop('The compiler is missing: ' + cc[0] + '. Unpack the download again.')
     def tools():
         if HERE.parent != W / 'tools': shutil.copytree(HERE.parent, W / 'tools', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
@@ -114,8 +123,10 @@ def main():
                 except OSError: pass
             return shutil.copy2(a, b)
         if G.resolve() != port:
-            top = lambda d, n: [x for x in n if Path(d).resolve() == port and x in ('mods', 'build', 'external', 'winmm.dll', 'sm64core.dll', 'mario64-options.txt', 'sm64_save_file.bin') or x.startswith('save')]
+            top = lambda d, n: [x for x in n if Path(d).resolve() == port and x in ('mods', 'build', 'external', 'winmm.dll', 'sm64core.dll', 'mario64-options.txt', 'sm64_save_file.bin', 'recompdata', 'data-folder.txt', *(('extracted', 'cache') if data != port else ())) or x.startswith('save')]
             shutil.copytree(port, G, ignore=top, copy_function=give, dirs_exist_ok=True)
+            for n in ('extracted', 'cache') if data != port else ():
+                if (data / n).is_dir(): shutil.copytree(data / n, G / n, copy_function=give, dirs_exist_ok=True)
         m = G / 'mods/SM64InOdyssey'; shutil.rmtree(m, ignore_errors=True); shutil.copytree(W / 'build/world/romfs', m / 'romfs'); shutil.copy(W / 'build/winmm.dll', G); shutil.copy(W / 'external/core/sm64core.dll', G)
         for n in ('SM64-Render96', '.SM64-Render96'): shutil.rmtree(G / 'mods' / n, ignore_errors=True)
         if o.pack: shutil.copytree(W / 'build/pack/romfs', G / 'mods/.SM64-Render96/romfs')          # (switched off; the setting Textures turns it on)

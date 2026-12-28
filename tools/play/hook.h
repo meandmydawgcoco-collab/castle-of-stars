@@ -191,8 +191,15 @@ static void faint_now(uint64_t *c) {
     memcpy(c, keep, sizeof keep); memcpy(c + 64, vec, sizeof vec); }
 static volatile LONG punch_want; static volatile int keeps; static volatile uint64_t keeps_until;          /* 1: something to lift is before him, 2: somebody talks to him */
 static volatile uint64_t pound_till;          /* a ground pound has just landed: until then Y is a roll (options.h, pound) */
+/* a star is being shown: Mario 64 stops Mario where he is, in the air too. Odyssey's would fall on unseen: his place is kept in every picture, and his speed is given back after it */
+static int r64_ok(uint64_t at); static volatile int hold_on; static volatile uint64_t hold_till;
+static void hold_now(void) {
+    static struct { uint64_t of; float p[3], v[3]; int air; } H; uint64_t f = *(volatile uint64_t *)(B + FRAME), me = r64(B + MARIO), pose = me ? r64(me + 0x50) : 0; int on = hold_on && f < hold_till && pose && r64_ok(pose); float *q = (float *)(pose + 8), *v = (float *)(pose + 0x3C);
+    if (!on) { if (H.of && H.of == pose && r64_ok(pose)) { if (H.air) memcpy(v, H.v, 12); if (LOG) fprintf(LOG, "goes on after the star was shown, from %.0f %.0f %.0f with speed %.1f %.1f %.1f%s\n", q[0], q[1], q[2], H.v[0], H.v[1], H.v[2], H.air ? ", in the air" : ""); } H.of = 0; return; }
+    if (H.of != pose) { H.of = pose; memcpy(H.p, q, 12); memcpy(H.v, v, 12); H.air = fabsf(v[1]) > 4; }
+    if (H.p[1] - q[1] > 1.5f) H.air = 1; if (H.air) memset(v, 0, 12); memcpy(q, H.p, 12); }
 static void pad_ours(uint64_t *c) {
-    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); metal_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), aim_now(c), set_now(c), dance_text(c), end_now(c), fade_now(c), anim_now(c), anim_more(c); still_now(c); eight_now(); } }
+    uint8_t *s = (uint8_t *)c[0]; uint32_t id = *(uint32_t *)c[1]; pad_was(c); if (id) return; { static uint64_t last; uint64_t f = *(volatile uint64_t *)(B + FRAME); if (f != last) { last = f; int on = lives(); goes_on = on; hide_now(c, on); metal_now(c, on); if (on) faint_now(c), talk_now(c), page_now(c), aim_now(c), set_now(c), dance_text(c), end_now(c), fade_now(c), anim_now(c), anim_more(c); still_now(c); hold_now(); eight_now(); } }
     int *ax = (int *)(s + 16); uint64_t *b = (uint64_t *)(s + 8);
     { static int warm = -1, walk; if (warm < 0) warm = getenv("CASTLE_WARM") != 0; if (warm) { uint64_t f = *(volatile uint64_t *)(B + FRAME); if (!lives_ours) { if (f > 800 && f % 120 < 8) *b |= 1; } else if (goes_on && f % 30 == 0) walk = GetFileAttributesA(getenv("CASTLE_WARM")) != INVALID_FILE_ATTRIBUTES; if (goes_on && !walk) { float l = hypotf(view_raw[3] - view_raw[0], view_raw[5] - view_raw[2]); if (l > 1 && view_raw[1] - view_raw[4] > .04f * l) ax[3] = 16000; }          /* (up, that the sky is in the pictures) */ if (walk && goes_on) { ax[0] = f % 400 < 200 ? 13000 : -13000; ax[1] = f % 800 < 400 ? 16000 : -16000; } } }          /* (the Setup's last step, warm.py: nobody is there to press A, and he looks around once the file it names is there, after the pictures) */
     PADNOW.b = *b; PADNOW.lx = ax[0]; PADNOW.ly = ax[1]; PADNOW.rx = ax[2]; PADNOW.ry = ax[3];
