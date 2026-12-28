@@ -13,8 +13,16 @@
     {
       "id": "port",
       "label": "Your Super Odyssey PC Recomp 1.6.0 folder",
-      "help": "The folder with SuperOdysseyRecomp.exe, set up with your own Super Mario Odyssey 1.4.1 and started at least once. It stays as it is.",
+      "help": "The folder with SuperOdysseyRecomp.exe, installed next to the edition you play Odyssey with, if that is another one. It stays as it is.",
       "role": "other",
+      "formats": [{ "type": "folder" }]
+    },
+    {
+      "id": "odyssey",
+      "label": "Your extracted Super Mario Odyssey 1.4.1 (only if the setup asks for it)",
+      "help": "The folder that holds exefs and romfs, the same one you gave Super Odyssey PC Recomp or PowerfulMoon. Leave it empty if you already play Odyssey with one of them: the setup looks for it first.",
+      "role": "other",
+      "optional": true,
       "formats": [{ "type": "folder" }]
     },
     {
@@ -28,7 +36,7 @@
   ],
   "prepare": {
     "program": ["Castle of Stars.exe"],
-    "args": ["--prepare", "--game={input:game}", "--port={input:port}", "--pack={input:pack}"],
+    "args": ["--prepare", "--game={input:game}", "--port={input:port}", "--odyssey={input:odyssey}", "--pack={input:pack}"],
     "label": "Building the game from your own two games (15 to 45 minutes, needs 6 GB free)",
     "done": ["{data}/built.txt"],
     "options": [
