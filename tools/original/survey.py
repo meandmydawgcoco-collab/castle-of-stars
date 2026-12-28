@@ -83,6 +83,8 @@ def run(k):
             if T.D.core_ending() != 1: break
     if k == 'ssl3': import eyerokfight; T.D.core_go(lev, area, 1); print('the hands:', eyerokfight.fight(T, note))
     if k in ('castle1', 'castle2', 'castle3'): import doors; print('doors:', doors.all_({'castle1': 8, 'castle2': 70}.get(k, 30), note, int(k[-1])))          # (opening, the star that unlocks them, closing)
+    for d in best:
+        if d.startswith('water_wave'): best[d] = max(best[d], 6)          # (a wake is many waves at once, each at its own picture)
     return k, dict(best), {d: sorted(v) for d, v in who.items()}, layer, dict(solid)
 if __name__ == '__main__':
     with mp.Pool(6, maxtasksperchild=1) as P:

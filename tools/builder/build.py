@@ -43,8 +43,8 @@ def main():
         from romfs import Romfs
         try: R = Romfs(big)
         except Exception: raise Stop(f'{big} could not be read. Let Super Odyssey PC Recomp unpack your game again.')
-    for f in ('StageData/PeachWorldHomeStageMap.szs', 'StageData/PeachWorldCostumeStageMap.szs', 'LayoutData/TalkMessage.szs', 'SystemData/WorldList.szs'):
-        if not ((smo / f).exists() if o.romfs else f in R.files): raise Stop(f'This Super Mario Odyssey is not complete, or another version than 1.4.1: {f} is missing.')
+    gone = [f for f in (HERE / 'odyssey.txt').read_text().split() if not ((smo / f).exists() if o.romfs else f in R.files)]          # (all that the levels are built from, asked for before anything is begun)
+    if gone: raise Stop(f'This Super Mario Odyssey is not complete, or another version than 1.4.1 (update included). {len(gone)} of the files needed are missing: ' + ', '.join(gone[:6]) + (' and more.' if len(gone) > 6 else '.'))
     W.mkdir(parents=True, exist_ok=True); log = log or open(W / 'build-log.txt', 'a', encoding='utf8')
     if shutil.disk_usage(W).free < 6 << 30: raise Stop('Too little room: the build needs 6 GB free on the drive of ' + str(W))
     if not Path(cc[0]).is_file(): raise Stop('The compiler is missing: ' + cc[0] + '. Unpack the download again.')
