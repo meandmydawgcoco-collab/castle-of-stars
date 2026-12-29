@@ -328,7 +328,7 @@ def pool(st, course, area):
             tri, at, kinds = coll(p['triangles'], course, np.array(p['vertices'], float) * p['scale']); n = name21(f"SM64S{code(('solid', q))}{q}"); MOVE.add(n); e = np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float)
             save(n, [{'glass': False, 'image': Image.new('RGBA', (4, 4), (255,) * 4), 'wrap': ('clamp', 'clamp'), 'pos': e, 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}], tri, at, kinds, 70000); made['solid', q] = n
         for i in range(p['n'] + 1): L.append(f"solid {q} " + '%g %g %g' % park(st, made['solid', q]))
-    for q, h, few in {'ddd': (('rod800', 800, 9),), 'bob': (('rod700', 700, 1),), 'thi': (('rod700', 700, 1),)}.get(k, ()):          # (core.c, poles: the ones that slide about in the dock, Koopa's flag)
+    for q, h, few in {'ddd': (('rod800', 800, 9),), 'bob': (('rod700', 700, 1),), 'thi': (('rod700', 700, 1),), 'bitfs': (('rod710', 710, 4),)}.get(k, ()):          # (core.c, poles: the ones that slide about in the dock, Koopa's flag, those that Bowser in the Fire Sea's cages carry up and down)
         for i in range(few + 1): L.append(f'solid {q} 1.00 ' + '%g %g %g' % park(st, rod(h, 1)))
     most = sum((len(l.split()) - (2 if l.startswith(('part', 'solid')) else 3)) // 3 for l in L if l.startswith(('part', 'solid', 'coin3', 'tree'))); print('   moving parts', st.name, most)
     POOL.append(f"stage {st.name} {d['level'][0]} {d['level'][1]}"); POOL.extend(L); print('   pieces', sum(l.startswith('part') for l in L), 'solids', sum(l.startswith('solid') for l in L), 'parts', PARKED[0])
@@ -732,7 +732,7 @@ def ways(st, course, area, d, col, V):
     for o in d['objects']:
         if o['beh'] == 'bhvExitPodiumWarp': x, y, z = o['pos']; go((x - 101, y - 10, z - 101), (x + 102, y + 150, z + 102), ['ttm', 1, 20]); continue          # (down in the hole on the stand at the slide's end)
         if o['beh'] in ('bhvDoorWarp', 'bhvWarp', 'bhvWarpPipe') and o['from'] in ('special', 'script'):
-            n = (o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']; w = d['warps'].get(str(n)); r = 115 if o['beh'] == 'bhvDoorWarp' else max(((o['param'] >> 24) & 255) * 10 if o['from'] == 'script' else 60, 60); x, y, z = o['pos']
+            n = (o['param'] >> 16) & 255 if o['from'] == 'script' else o['param']; w = d['warps'].get(str(n)); r = 100 if o['beh'] == 'bhvDoorWarp' else max(((o['param'] >> 24) & 255) * 10 if o['from'] == 'script' else 60, 60); x, y, z = o['pos']
             if o['beh'] == 'bhvDoorWarp' and CORE_ and course in ('castle_inside', 'castle_grounds', 'castle_courtyard'):          # (Mario 64's own door: told to be shut, unlocked, opened; once he is through, director.c puts him into a zone far above)
                 if w and (LEVEL.get(w[0], w[0]), w[1]) in STAGE: go((16000 + 5000 * n - 2000, 25000, -2000), (16000 + 5000 * n + 2000, 29000, 2000), w); POOL.append(f'stage {st.name} 0 0'); POOL.append(f'door {n}')
                 else: print('   closed:', course, w)
