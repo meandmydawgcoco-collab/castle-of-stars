@@ -24,7 +24,7 @@ static void hide_now(uint64_t *c, int on) {
     memcpy(c, keep, sizeof keep); }
 /* With Odyssey's moves he has eight too, counted here: Mario 64's creatures take what they take there (hit8, set by the director), coins give one back, Odyssey's own dangers take three.
  * A hit is Odyssey's own: the mark an enemy of its leaves on him, and the game does the rest (the reaction, the flashing). Its three are kept full until the last of ours is gone. */
-static volatile LONG eight = 8, hit8, heal8, gas8, bounce, dead8;          /* (dead8: none left; the director takes the life) */
+static volatile LONG eight = 8, hit8, heal8, gas8, bounce, dead8, borne8;          /* (borne8: Mario 64 moves him just now, on a shell or in the air, and counts his harm itself: Odyssey's lava under the shell burnt him all the same) */          /* (dead8: none left; the director takes the life) */
  static volatile uint64_t hp_at;
 static void eight_now(void) {
     static uint64_t who; static int real_was, mine, give; uint64_t m = *(uint64_t *)(B + MARIO), h = hp_at, tr, kp; if (opt(O_MOVES) == 0) { hit8 = heal8 = gas8 = 0; eight = 8; who = 0;
@@ -35,7 +35,7 @@ static void eight_now(void) {
     LONG up_ = InterlockedExchange(&bounce, 0); if (up_ && m && !IsBadReadPtr((void *)(m + 0x50), 8)) { uint64_t pose = *(uint64_t *)(m + 0x50); if (pose && !IsBadReadPtr((void *)pose, 0x48)) *(float *)(pose + 0x40) = up_ * .61f; }
     if (!h || !m || IsBadReadPtr((void *)(m + 0x198), 8) || IsBadReadPtr((void *)h, 0x14) || !(tr = *(uint64_t *)(m + 0x140)) || !(kp = *(uint64_t *)(m + 0x198)) || IsBadReadPtr((void *)tr, 4) || IsBadReadPtr((void *)kp, 0x18)) return;
     int *real = (int *)(h + 12), full = ((uint8_t *)h)[8] ? 6 : 3; if (who != m || (!real_was && *real)) { if (who != m && *real >= full && eight <= 0) eight = 8; if (!real_was) eight = 8; who = m; real_was = *real; mine = give = 0; }
-    if (*real < real_was) { if (mine) mine = 0; else eight -= 3 * (real_was - *real); give = 0; if (LOG) fprintf(LOG, "hurt: Odyssey's %d -> %d, ours %ld\n", real_was, *real, eight); } else if (*real > real_was) eight += 3 * (*real - real_was);
+    if (*real < real_was) { if (mine) mine = 0; else if (!borne8) eight -= 3 * (real_was - *real); give = 0; if (LOG && !borne8) fprintf(LOG, "hurt: Odyssey's %d -> %d, ours %ld\n", real_was, *real, eight); } else if (*real > real_was) eight += 3 * (*real - real_was);
     LONG up = InterlockedExchange(&heal8, 0), d = InterlockedExchange(&hit8, 0); if (up && eight > 0) { if (LOG && eight < 8) fprintf(LOG, "healed: %ld -> %ld\n", eight, eight + up > 8 ? 8 : eight + up); eight += up; } if (d && *(int *)(kp + 0x14) <= 0 && eight > 0 && !give) { eight -= d; give = 6; mine = 1; } if (eight > 8) eight = 8;
     { LONG g = InterlockedExchange(&gas8, 0); if (g && eight > 0) { eight -= g; if (LOG) fprintf(LOG, "gas or cold: %ld left\n", eight); } }          /* (no blow: he does not flinch, only the last one ends it) */
     if (*real > 0) { *real = full; if (eight <= 0 && !dead8) { dead8 = 1; if (LOG) fprintf(LOG, "no health left\n"); }          /* (not Odyssey's own death: that began the level anew, with all his lives) */ }
