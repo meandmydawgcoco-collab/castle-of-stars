@@ -155,13 +155,28 @@ def canvas(st, pos, yaw, size, im, to):
 def groups(P):
     solid, glass = [p for p in P if not p['glass']], [p for p in P if p['glass']]
     return [solid[i * 10:i * 10 + 10] + glass[i:i + 1] for i in range(max(-(-len(solid) // 10), len(glass), 1))]
+def deeper(T, least=48.):
+    """thin sloped floors: Odyssey feels a face up to 40 from behind, so on a slab 20 thick the underside stopped every jump after one step (Bowser in the Fire Sea). Their undersides go down until they are far enough away; only what bumps against them from below ever notices"""
+    if not len(T): return T
+    T = np.array(T, float); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); l = np.linalg.norm(n, axis=1); ny = n[:, 1] / np.where(l > 0, l, 1); up = np.where((ny > .5) & (ny < .985))[0]
+    if not len(up): return T
+    A = T[up]; a, b, c = A[:, 0], A[:, 1], A[:, 2]; det = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (c[:, 0] - a[:, 0]) * (b[:, 2] - a[:, 2]); det = np.where(abs(det) < 1e-6, 1e-6, det); out = T.copy()
+    for j in np.where(ny < -.5)[0]:
+        q = T[j]; gap = least
+        for w in ((1/3, 1/3, 1/3), (.8, .1, .1), (.1, .8, .1), (.1, .1, .8), (.45, .45, .1), (.45, .1, .45), (.1, .45, .45)):
+            p = w[0] * q[0] + w[1] * q[1] + w[2] * q[2]; dx, dz = p[0] - a[:, 0], p[2] - a[:, 2]
+            u = (dx * (c[:, 2] - a[:, 2]) - (c[:, 0] - a[:, 0]) * dz) / det; v = ((b[:, 0] - a[:, 0]) * dz - dx * (b[:, 2] - a[:, 2])) / det; h = a[:, 1] + u * (b[:, 1] - a[:, 1]) + v * (c[:, 1] - a[:, 1]) - p[1]
+            h = h[(u > -.001) & (v > -.001) & (u + v < 1.001) & (h > 1)]
+            if len(h): gap = min(gap, h.min())
+        if gap < least: out[j, :, 1] -= least - gap
+    return out
 def coll(tris, course, V=None, area=False):
     kinds, at, out = [LIMIT], [], []
     for t in tris:
         k = surface(t['surface'], course, V[t['v']], area)
         if k is None: continue
         k in kinds or kinds.append(k); at.append(kinds.index(k)); out.append(V[t['v']])
-    return np.array(out), at, kinds
+    return deeper(np.array(out)), at, kinds
 def thing(geo, course, solid=None, up=0):
     """an object's model as Odyssey parts, once; solid: None its own collision, 'model' its look, 'pole' a pole to climb"""
     key = (geo, solid)
@@ -266,6 +281,7 @@ def thick(g):
         R += [a - z, b - z, b + z, a - z, b + z, a + z]; ru += [q] * 6
     pos = np.concatenate([face, np.array(R)]); col = np.tile(C[0], (len(pos), 1)); col[len(face):, :3] *= .72; n = len(pos)
     return dict(g, pos=pos, uv=np.concatenate([fu, np.array(ru)]), col=col, nor=np.tile([0., 1., 0.], (n, 1)))
+TALL = {'squishable_platform': range(40, 100, 2), 'purple_switch': (13,), 'capswitch_collision_05003448': (20,)}          # (the staircase in the Fire Sea that stretches; switches trodden down)
 def pool(st, course, area):
     k = PIECES.get((course, area)); f = SM / f'pieces/{k}.json'
     if not k or not f.exists(): return
@@ -328,6 +344,11 @@ def pool(st, course, area):
             tri, at, kinds = coll(p['triangles'], course, np.array(p['vertices'], float) * p['scale']); n = name21(f"SM64S{code(('solid', q))}{q}"); MOVE.add(n); e = np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float)
             save(n, [{'glass': False, 'image': Image.new('RGBA', (4, 4), (255,) * 4), 'wrap': ('clamp', 'clamp'), 'pos': e, 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}], tri, at, kinds, 70000); made['solid', q] = n
         for i in range(p['n'] + 1): L.append(f"solid {q} " + '%g %g %g' % park(st, made['solid', q]))
+        for t in next((v for w, v in TALL.items() if w in q), ()):          # (squashed only from above: Odyssey knows solid things of one size in all directions, so one more of each height; "~40": 40 of 100 high)
+            if ('solid', q, t) not in made:
+                tri, at, kinds = coll(p['triangles'], course, np.array(p['vertices'], float) * p['scale'] * np.array([1, t / 100, 1])); n = name21(f"SM64S{code(('squashed', q, t))}{q}"); MOVE.add(n); e = np.array([[0, 0, 0], [.01, 0, 0], [0, 0, .01]], float)
+                save(n, [{'glass': False, 'image': Image.new('RGBA', (4, 4), (255,) * 4), 'wrap': ('clamp', 'clamp'), 'pos': e, 'nor': np.tile([0., 1., 0.], (3, 1)), 'col': np.full((3, 4), 255.), 'uv': np.zeros((3, 2)), 'name': 'none'}], tri, at, kinds, 70000); made['solid', q, t] = n
+            a_, b_ = q.rsplit(' ', 1); [L.append(f"solid {a_}~{t} {b_} " + '%g %g %g' % park(st, made['solid', q, t])) for i in range(1 if 'squish' in q else p['n'] + 1)]
     for q, h, few in {'ddd': (('rod800', 800, 9),), 'bob': (('rod700', 700, 1),), 'thi': (('rod700', 700, 1),), 'bitfs': (('rod710', 710, 4),)}.get(k, ()):          # (core.c, poles: the ones that slide about in the dock, Koopa's flag, those that Bowser in the Fire Sea's cages carry up and down)
         for i in range(few + 1): L.append(f'solid {q} 1.00 ' + '%g %g %g' % park(st, rod(h, 1)))
     most = sum((len(l.split()) - (2 if l.startswith(('part', 'solid')) else 3)) // 3 for l in L if l.startswith(('part', 'solid', 'coin3', 'tree'))); print('   moving parts', st.name, most)

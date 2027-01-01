@@ -21,7 +21,7 @@
     X(TALK, "talk", "Speech", "On screen|Skipped", 0, 0, 0) \
     X(TITLE, "title", "Star name at the start", "Shown|Not shown", 0, 0, 0) \
     X(SELECT, "select", "Star select", "Choose a star (Mario 64)|Straight to the next star", 0, 0, 1) \
-    X(STAY, "stay", "A star was taken", "Back to the castle (Mario 64)|Same level again, for the next star", 0, 0, 0) \
+    X(STAY, "stay", "A star was taken", "Back to the castle (Mario 64)|Same level from its start, for the next star|Straight on from where he stands", 0, 0, 2) \
     X(PAGE, "page", "After a star", "Score page (Mario 64)|Straight on", 0, 0, 1) \
     X(DANCE, "dance", "Star pickup", "Mario 64|Odyssey", 0, 0, 1) \
     X(CAPPY, "cappy", "Cappy's remarks", "None (Mario 64)|Shown (Odyssey)", 0, 0, 1) \
@@ -50,7 +50,7 @@ static wchar_t opt_file[MAX_PATH];
 static int opt_count(int o) { int n = 1; for (const char *p = OPT[o].choices; *p; p++) n += *p == '|'; return n; }
 static void opt_set(const char *k, int v) { for (int i = 0; i < O_COUNT; i++) if (!strcmp(k, OPT[i].key) && v >= 0 && v < opt_count(i)) OPT[i].v = v; }
 static void opt_other(void) { const wchar_t *e = _wgetenv(L"CASTLE_OPTIONS"); if (e && *e) wcsncpy(opt_file, e, MAX_PATH - 1); }          /* (the Setup's warm-up has its own: the player's stay untouched whatever happens to it) */
-static void opt_load(void) { FILE *f = _wfopen(opt_file, L"r"); char k[40]; int v; if (f) { int told = 0; while (fscanf(f, "%39s %d", k, &v) == 2) opt_set(k, v), told |= !strcmp(k, "dive"); fclose(f); if (!told) OPT[O_DIVE].v = OPT[O_MOVES].v; }          /* (a file from before there was a dive: whose moves he has decides) */
+static void opt_load(void) { FILE *f = _wfopen(opt_file, L"r"); char k[40]; int v; if (f) { int told = 0, on_ = 0; while (fscanf(f, "%39s %d", k, &v) == 2) opt_set(k, v), told |= !strcmp(k, "dive"), on_ |= !strcmp(k, "onward"); fclose(f); if (!on_ && OPT[O_MOVES].v && !OPT[O_STAY].v) OPT[O_STAY].v = 2;          /* (Odyssey's way is to stay, since 0.3.15: a file from before says 0 only because it was the one way) */ if (!told) OPT[O_DIVE].v = OPT[O_MOVES].v; }          /* (a file from before there was a dive: whose moves he has decides) */
     const char *e = getenv("SM64_OPT"); if (e) { char b[400]; snprintf(b, 400, "%s", e); for (char *p = strtok(b, ","); p; p = strtok(0, ",")) if (sscanf(p, "%39[^=]=%d", k, &v) == 2) opt_set(k, v); } }
 /* the pictures of the player's own Render96 pack are a second mod folder that goes before ours; with a dot in front of its name the port passes it by. Called before the game looks for mods */
 static void opt_textures(HINSTANCE me) {
@@ -60,4 +60,4 @@ static void opt_textures(HINSTANCE me) {
     if (opt(O_TEXTURES) && !is_on && is_off) MoveFileW(off, on); else if (!opt(O_TEXTURES) && is_on && !is_off) MoveFileW(on, off); }
 /* the file changed while playing: the new choices count at once */
 static void opt_look(void) { static FILETIME was; static int first = 1; WIN32_FILE_ATTRIBUTE_DATA a; if (!GetFileAttributesExW(opt_file, GetFileExInfoStandard, &a)) return; if (!first && CompareFileTime(&a.ftLastWriteTime, &was)) opt_load(); first = 0; was = a.ftLastWriteTime; }
-static void opt_save(void) { FILE *f = _wfopen(opt_file, L"w"); if (f) { for (int i = 0; i < O_COUNT; i++) fprintf(f, "%s %d\n", OPT[i].key, OPT[i].v); fclose(f); } }
+static void opt_save(void) { FILE *f = _wfopen(opt_file, L"w"); if (f) { for (int i = 0; i < O_COUNT; i++) fprintf(f, "%s %d\n", OPT[i].key, OPT[i].v); fprintf(f, "onward 1\n"); fclose(f); } }
