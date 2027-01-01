@@ -97,6 +97,11 @@ if __name__ == '__main__':
       except Exception as e: print(k, 'FAILED', str(e)[:80])
     for k, b, w, l, z in R:          # (what is only there after a victory, so nothing here ever sees it)
         for dl, n, beh, lay, sh in LATE.get(k, ()): b[dl] = max(b.get(dl, 0), n); w[dl] = sorted({*w.get(dl, ()), beh}); l.setdefault(dl, lay); z[sh] = max(z.get(sh, 0), n)
+    # least.txt: the most of each piece ever seen in our own walks and star runs (names and numbers only). One walk sees less, and then something has no copy left in the game
+    LEAST = json.loads((ROOT / 'tools/original/least.txt').read_text())
+    for k, b, w, l, z in R:
+        for d, (n, who_, lay) in LEAST.get(k, {}).get('max', {}).items(): b[d] = max(b.get(d, 0), n); w[d] = sorted({*w.get(d, ()), *who_}); l.setdefault(d, lay)
+        for d, n in LEAST.get(k, {}).get('solid', {}).items(): z[d] = max(z.get(d, 0), n)
     out = {k: {'level': LEVELS[k], 'max': b, 'who': w, 'layer': l, 'solid': z} for k, b, w, l, z in R}; J_ = ROOT / 'external/pieces.json'; out = {**(json.loads(J_.read_text()) if sys.argv[1:] else {}), **out}; J_.write_text(json.dumps(out, indent=1))
     for k, b, w, l, z in R:
         by = collections.Counter()
