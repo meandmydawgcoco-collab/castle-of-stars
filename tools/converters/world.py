@@ -476,18 +476,23 @@ def words():
     """the star names and Odyssey's own lines put Mario 64's way (English)"""
     by = {}
     for n, k, p, t in STARS: by.setdefault(n, {})[f'ScenarioName_{k}'] = t
-    for lang in ('USen', 'EUen'):
+    GOT = {'de': 'STERN ERHALTEN!', 'fr': 'VOUS AVEZ UNE ÉTOILE !', 'es': '¡HAS CONSEGUIDO UNA ESTRELLA!', 'it': 'HAI PRESO UNA STELLA!', 'nl': 'JE HEBT EEN STER!', 'ru': 'ВЫ ПОЛУЧИЛИ ЗВЕЗДУ!', 'ja': 'スターをてにいれた！', 'ko': '스타를 얻었다!'}
+    OUTOF = {'de': 'Kurs verlassen', 'es': 'Salir del nivel', 'fr': 'Quitter le niveau', 'it': 'Esci dal livello', 'nl': 'Level verlaten', 'ru': 'Покинуть уровень', 'ja': 'コースからでる', 'ko': '코스에서 나가기', 'CNzh': '退出关卡', 'TWzh': '離開關卡'}          # (the same as in hook.h WORDS)
+    SET = {'de': 'Einstellungen', 'fr': 'options', 'es': 'Ajustes', 'it': 'Opzioni', 'nl': 'Instellingen', 'ru': 'Настройки', 'ja': 'せってい', 'ko': '설정', 'zh': '设置'}
+    # (every language there is, not the English ones alone: the game takes the one Windows has, and without words for our stages it crashed before the title)
+    for lang in sorted(p.parent.parent.name for p in (ROM / 'LocalizedData').glob('*/MessageData/StageMessage.szs')):
         q = OUT / f'LocalizedData/{lang}/MessageData'; q.mkdir(parents=True, exist_ok=True); w = oead.SarcWriter.from_sarc(szs(ROM / f'LocalizedData/{lang}/MessageData/StageMessage.szs')); h, S = msbt.read(bytes(w.files['PeachWorldHomeStage.msbt']))
         for n in STAGE.values(): w.files[f'{n}.msbt'] = msbt.write(h, S, by.get(n, {}))
         (q / 'StageMessage.szs').write_bytes(oead.yaz0.compress(w.write()[1])); w = oead.SarcWriter.from_sarc(szs(ROM / f'LocalizedData/{lang}/MessageData/LayoutMessage.szs'))
-        for f in ('ResultNormal', 'ResultMainGet', 'ResultGrandGet'): h, S = msbt.read(bytes(w.files[f + '.msbt'])); w.files[f + '.msbt'] = msbt.write(h, S, {f + '_Get': 'YOU GOT A STAR!'})
+        for f in ('ResultNormal', 'ResultMainGet', 'ResultGrandGet'): h, S = msbt.read(bytes(w.files[f + '.msbt'])); w.files[f + '.msbt'] = msbt.write(h, S, {f + '_Get': GOT.get(lang[2:], 'YOU GOT A STAR!')})
+        h, S = msbt.read(bytes(w.files['Menu.msbt'])); w.files['Menu.msbt'] = msbt.write(h, S, {'Menu_VR': OUTOF.get(lang) or OUTOF.get(lang[2:], 'Exit Course')})          # (that line is our Exit Course, hook.h; the game keeps only as much room as its own words have)
         (q / 'LayoutMessage.szs').write_bytes(oead.yaz0.compress(w.write()[1]))
         for z in ('SystemMessage', 'StageMessage', 'LayoutMessage'):                                # (the same length, so nothing else moves)
             f = q / f'{z}.szs'; w = oead.SarcWriter.from_sarc(szs(f if f.exists() else ROM / f.relative_to(OUT)))
             for n in list(w.files):
                 d = bytes(w.files[n])
                 for a, b in (('Power Moon', 'Power Star'), ('POWER MOON', 'POWER STAR')): d = d.replace(a.encode('utf-16le'), b.encode('utf-16le'))
-                if n == 'PlayGuideMenu.msbt': h, S = msbt.read(d); k = 'PlayGuideMenu_Guide'; v = msbt.texts(S)[msbt.labels(S)[k]].decode('utf-16le', 'surrogatepass')[:-1]; assert v.endswith(' Map'); d = msbt.write(h, S, {k: v[:-3] + 'Settings'})          # (what the minus button opens: hook.h)
+                if n == 'PlayGuideMenu.msbt': h, S = msbt.read(d); k = 'PlayGuideMenu_Guide'; v = msbt.texts(S)[msbt.labels(S)[k]].decode('utf-16le', 'surrogatepass')[:-1]; d = msbt.write(h, S, {k: v[:v.rindex(' ') + 1] + SET.get(lang[2:], 'Settings')})          # (what the minus button opens: hook.h)
                 w.files[n] = d
             f.write_bytes(oead.yaz0.compress(w.write()[1]))
 def project():

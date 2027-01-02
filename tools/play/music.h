@@ -9,30 +9,51 @@
 #include <mmsystem.h>
 #include <mmdeviceapi.h>
 #include <audioclient.h>
-typedef struct { char id[4]; char file[2][160]; long a[2], b[2]; short *pcm[2]; long n[2]; int rate[2]; volatile int state[2]; } Song;
+#include "flac.h"
+typedef struct { char id[4]; char file[2][160]; long a[2], b[2]; short *pcm[2]; long n[2]; int rate[2]; volatile int state[2]; wchar_t own[MAX_PATH]; } Song;
 typedef struct { Song *s; int kind; double at; float vol, to; } Voice;
 static Song songs[64]; static int nsongs; static wchar_t MDIR[MAX_PATH]; static Voice voice[4]; static CRITICAL_SECTION ML; static int kind, volume = 70, mready; static char wanted[4]; static volatile float duck = 1;
 static void *real_(const char *n);
+/* Windows' own decoder, looked for only when it is needed: the "N" editions of Windows have none, and linked to it the game did not even start there. SM64_NOMF: as if it were missing */
+static HRESULT (WINAPI *mf_start)(ULONG, DWORD), (WINAPI *mf_type)(IMFMediaType **), (WINAPI *mf_reader)(LPCWSTR, IMFAttributes *, IMFSourceReader **);
+static BOOL CALLBACK mf_find(INIT_ONCE *o, void *p, void **q) { HMODULE a = getenv("SM64_NOMF") ? 0 : LoadLibraryW(L"mfplat.dll"), b = a ? LoadLibraryW(L"mfreadwrite.dll") : 0;
+    if (b) mf_start = (void *)GetProcAddress(a, "MFStartup"), mf_type = (void *)GetProcAddress(a, "MFCreateMediaType"), mf_reader = (void *)GetProcAddress(b, "MFCreateSourceReaderFromURL"); if (!mf_start || !mf_type) mf_reader = 0; if (LOG) fprintf(LOG, "music: %s\n", mf_reader ? "Windows' decoder" : "no decoder in Windows, WAV and FLAC only"); return TRUE; }
+static int mf_there(void) { static INIT_ONCE once = INIT_ONCE_STATIC_INIT; InitOnceExecuteOnce(&once, mf_find, 0, 0); return mf_reader != 0; }
 static DWORD WINAPI decode(void *p) {                               /* a whole tune into memory, 16 bit stereo */
     Song *s = songs + ((intptr_t)p >> 1); int k = (intptr_t)p & 1; wchar_t f[MAX_PATH]; IMFSourceReader *r = 0; IMFMediaType *t = 0; UINT32 rate = 0; long cap = 1 << 22, n = 0; short *d = malloc(cap * 4);
-    swprintf(f, MAX_PATH, L"%ls\\%hs", MDIR, s->file[k]); CoInitializeEx(0, COINIT_MULTITHREADED); MFStartup(MF_VERSION, MFSTARTUP_LITE);
-    if (d && SUCCEEDED(MFCreateSourceReaderFromURL(f, 0, &r)) && SUCCEEDED(MFCreateMediaType(&t))) {
+    if (k && *s->own) wcscpy(f, s->own); else swprintf(f, MAX_PATH, L"%ls\\%hs", MDIR, s->file[k]); CoInitializeEx(0, COINIT_MULTITHREADED); int there = mf_there(); if (there) mf_start(MF_VERSION, MFSTARTUP_LITE);
+    if (there && d && SUCCEEDED(mf_reader(f, 0, &r)) && SUCCEEDED(mf_type(&t))) {
         IMFMediaType_SetGUID(t, &MF_MT_MAJOR_TYPE, &MFMediaType_Audio); IMFMediaType_SetGUID(t, &MF_MT_SUBTYPE, &MFAudioFormat_PCM); IMFMediaType_SetUINT32(t, &MF_MT_AUDIO_BITS_PER_SAMPLE, 16); IMFMediaType_SetUINT32(t, &MF_MT_AUDIO_NUM_CHANNELS, 2);
         if (SUCCEEDED(IMFSourceReader_SetCurrentMediaType(r, MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, t))) {
             IMFMediaType_Release(t); t = 0; if (SUCCEEDED(IMFSourceReader_GetCurrentMediaType(r, MF_SOURCE_READER_FIRST_AUDIO_STREAM, &t))) IMFMediaType_GetUINT32(t, &MF_MT_AUDIO_SAMPLES_PER_SECOND, &rate);
-            for (;;) { DWORD fl; IMFSample *q = 0; IMFMediaBuffer *b; BYTE *x; DWORD l; if (FAILED(IMFSourceReader_ReadSample(r, MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, 0, &fl, 0, &q)) || (fl & MF_SOURCE_READERF_ENDOFSTREAM)) break; if (!q) continue;
+            for (;;) { DWORD fl; IMFSample *q = 0; IMFMediaBuffer *b; BYTE *x; DWORD l; fl = 0; if (FAILED(IMFSourceReader_ReadSample(r, MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, 0, &fl, 0, &q)) || (fl & MF_SOURCE_READERF_ENDOFSTREAM) || n > 48000 * 900) { if (q) IMFSample_Release(q); break; } if (!q) continue;          /* (a quarter of an hour at most: it all lies in memory) */
                 if (SUCCEEDED(IMFSample_ConvertToContiguousBuffer(q, &b))) { IMFMediaBuffer_Lock(b, &x, 0, &l); if (n + (long)l / 4 > cap) { cap *= 2; short *e = realloc(d, cap * 4); if (!e) break; d = e; } memcpy(d + n * 2, x, l); n += l / 4; IMFMediaBuffer_Unlock(b); IMFMediaBuffer_Release(b); }
                 IMFSample_Release(q); }
         }
     }
     if (t) IMFMediaType_Release(t); if (r) IMFSourceReader_Release(r);
+    if (!there && !n) { short *e = flac_read(f, &n, &rate, 48000 * 900); if (!e) e = wav_read(f, &n, &rate, 48000 * 900); if (e) free(d), d = e; }
     if (n && rate) { s->pcm[k] = d; s->n[k] = n; s->rate[k] = rate; if (s->b[k] > n) s->b[k] = n; s->state[k] = 2; } else { free(d); s->state[k] = 3; }
     if (LOG) fprintf(LOG, "%d song %s (%d) %ld at %u\n", ticks, s->id, k, n, rate), fflush(LOG);
     return 0;
 }
+/* the player's own music: the folder "My music" beside the game's "port". A file whose name begins with a tune's number (03 ..., 03-..., 03.mp3) plays in place of that tune, from its beginning to its end and round again.
+ * Looked through at the start and whenever the switch is set to it, so new files count without a new start */
+static const char *const TUNES[] = { "A star is taken", "Title", "Main theme (Bob-omb Battlefield, Whomps Fortress, Tall Mountain, Tiny-Huge)", "Inside the castle", "Water (Jolly Roger Bay, Dire Dire Docks)", "Hot (Lava Land, Shifting Sand Land)", "Bowser", "Snow (Cool Cool Mountain, Snowmans Land)", "Slide (also Tick Tock Clock, Rainbow Ride)", "Haunted house", "Piranha Plant lullaby", "Underground (Hazy Maze Cave, Wet-Dry World)", "Star select", "Wing and vanish cap", "Metal cap", "Bowser speaks", "The way to Bowser", "High score", "Merry-go-round", "Race fanfare", "A star appears", "Boss", "Key taken", "Endless stairs", "Last Bowser", "Credits", "Puzzle solved", "Toad speaks", "Peach speaks", "Opening", "Last victory", "Ending", "File select", "Lakitu speaks" };
+static void own_folder(wchar_t *d) { wcscpy(d, MDIR); wchar_t *e = wcsrchr(d, L'\\'); wcscpy(e ? e + 1 : d, L"My music"); }
+static void own_guide(void) {
+    wchar_t d[MAX_PATH], p[MAX_PATH]; own_folder(d); CreateDirectoryW(d, 0); swprintf(p, MAX_PATH, L"%ls\\READ ME.txt", d); if (GetFileAttributesW(p) != INVALID_FILE_ATTRIBUTES) return; FILE *f = _wfopen(p, L"w"); if (!f) return;
+    fputs("Your own music for Castle of Stars\n\n1. Put your music files in this folder (mp3, m4a, wma, flac or wav).\n2. Begin each file's name with the number of the tune it is for, for example \"03 My song.mp3\".\n3. In the game: Settings (minus / View button), \"Music\", \"Your own\". F7 switches too, F6 and Shift+F6 change the volume.\n\nA tune you have no file for keeps the original. Your files stay on your PC.\n\n", f);
+    for (int i = 0; i < 34; i++) fprintf(f, "%02X  %s\n", i + 1, TUNES[i]); fclose(f); }
+static void own_look(void) {
+    static const wchar_t *const KINDS[] = { L".mp3", L".m4a", L".wma", L".flac", L".wav", L".aac" }; wchar_t d[MAX_PATH], p[MAX_PATH]; own_folder(d); if (wcslen(d) > MAX_PATH - 130) return; WIN32_FIND_DATAW w; int found = 0;
+    for (int i = 0; i < nsongs; i++) { if (songs[i].state[1]) continue; *songs[i].own = 0; swprintf(p, MAX_PATH, L"%ls\\%hs*", d, songs[i].id); HANDLE h = FindFirstFileW(p, &w); if (h == INVALID_HANDLE_VALUE) continue;
+        do { wchar_t c = w.cFileName[2], *e = wcsrchr(w.cFileName, L'.'); int good = 0; if (!e || iswalnum(c) || w.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || wcslen(w.cFileName) > 120) continue;          /* (not "0345 ...") */
+            for (int k = 0; k < 6; k++) good |= !_wcsicmp(e, KINDS[k]); if (good) { swprintf(songs[i].own, MAX_PATH, L"%ls\\%ls", d, w.cFileName); found++; break; } } while (FindNextFileW(h, &w)); FindClose(h); }
+    if (LOG) fprintf(LOG, "%d own music: %d files\n", ticks, found), fflush(LOG); }
 static Song *song(const char *id) { for (int i = 0; i < nsongs; i++) if (!strcmp(songs[i].id, id)) return &songs[i]; return 0; }
 static int ready(Song *s, int *k) {                                 /* the version to play now; a tune without a remaster keeps the original */
-    if (*k && !strcmp(s->file[1], "-")) *k = 0;
+    if (*k && !*s->own && !strcmp(s->file[1], "-")) *k = 0;
     if (!s->state[*k]) { s->state[*k] = 1; CloseHandle(CreateThread(0, 0, decode, (void *)(intptr_t)((s - songs) << 1 | *k), 0, 0)); }
     if (s->state[*k] == 3 && *k) { *k = 0; return ready(s, k); }
     return s->state[*k] == 2; }
@@ -93,7 +114,7 @@ static void keep(int write) { wchar_t p[MAX_PATH]; swprintf(p, MAX_PATH, L"%ls\\
 static void music_start(const wchar_t *dir) {
     wcscpy(MDIR, dir); wchar_t p[MAX_PATH]; swprintf(p, MAX_PATH, L"%ls\\songs.txt", dir); FILE *f = _wfopen(p, L"r"); if (!f) return; Song *s = songs;
     while (nsongs < 64 && fscanf(f, "%3s \"%159[^\"]\" %ld %ld \"%159[^\"]\" %ld %ld", s->id, s->file[0], &s->a[0], &s->b[0], s->file[1], &s->a[1], &s->b[1]) == 7) nsongs++, s++;
-    fclose(f); if (!nsongs) return; keep(0); if (getenv("SM64_REMASTER")) kind = atoi(getenv("SM64_REMASTER")); InitializeCriticalSection(&ML); mready = 1; CloseHandle(CreateThread(0, 0, sound, 0, 0, 0)); }
+    fclose(f); if (!nsongs) return; keep(0); kind = opt(O_MUSIC); own_guide(); own_look(); InitializeCriticalSection(&ML); mready = 1; CloseHandle(CreateThread(0, 0, sound, 0, 0, 0)); }
 /* a level's tune, as its script sets it */
 static const char *const WHERE[][2] = { { "SM64CastleStage", "04" }, { "SM64SslStage", "06" }, { "SM64DddStage", "05" }, { "SM64BitfsStage", "11" }, { "SM64Bowser2Stage", "07" }, { "SM64VcutmStage", "09" }, { "SM64TotwcStage", "09" }, { "SM64BbhStage", "0A" }, { "SM64SlStage", "08" }, { "SM64WdwStage", "0C" }, { "SM64TtmStage", "03" }, { "SM64ThiStage", "03" }, { "SM64ThiTinyStage", "03" }, { "SM64ThiCaveStage", "0C" }, { "SM64TtcStage", "09" }, { "SM64RrStage", "09" }, { "SM64WmotrStage", "09" }, { "SM64SaStage", "05" }, { "SM64BitsStage", "11" }, { "SM64Bowser3Stage", "19" }, { "SM64TtmSlideStage", "09" }, { "SM64SlIglooStage", "0C" }, { "SM64SslPyramidStage", "0C" }, { "SM64SslEyerokStage", "0C" }, { "SM64BasementStage", "04" }, { "SM64UpstairsStage", "04" }, { "SM64BobStage", "03" }, { "SM64WfStage", "03" }, { "SM64JrbStage", "05" }, { "SM64JrbShipStage", "05" }, { "SM64CcmStage", "08" }, { "SM64CcmSlideStage", "09" }, { "SM64PssStage", "09" }, { "SM64HmcStage", "0C" }, { "SM64CotmcStage", "0C" }, { "SM64LllStage", "06" }, { "SM64LllVolcanoStage", "06" }, { "SM64BitdwStage", "11" }, { "SM64Bowser1Stage", "07" } };
 static int pad(void) {                                              /* MINUS and the right stick, through the game's own SDL */
@@ -104,7 +125,8 @@ static void preload(const char *id) { Song *s = song(id); int k = kind; if (s) r
 static void music(const char *stage, int his) {                              /* now and then, from the director */
     if (!mready) return; static int was; DWORD pid = 0; GetWindowThreadProcessId(GetForegroundWindow(), &pid); int mine = pid == GetCurrentProcessId(), now = (mine && GetAsyncKeyState(VK_F7) < 0) | (mine && GetAsyncKeyState(VK_F6) < 0) << 1 | pad();
     const char *flip = getenv("SM64_FLIP"); if (flip && ticks == atoi(flip)) now = 1, ticks++;
-    if ((now & 1) && !(was & 1)) { kind ^= 1; keep(1); if (LOG) fprintf(LOG, "%d music: %s\n", ticks, kind ? "remastered" : "original"), fflush(LOG); }
+    if ((now & 1) && !(was & 1)) { OPT[O_MUSIC].v = !opt(O_MUSIC); opt_save(); }
+    if (kind != opt(O_MUSIC)) { kind = opt(O_MUSIC); if (kind) { for (int i = 0; i < nsongs; i++) if (songs[i].state[1] == 3) songs[i].state[1] = 0; own_look(); } if (LOG) fprintf(LOG, "%d music: %s\n", ticks, kind ? "remastered" : "original"), fflush(LOG); }
     if ((now & 2) && !(was & 2)) { volume += GetAsyncKeyState(VK_SHIFT) < 0 ? -10 : 10; volume = volume > 100 ? 100 : volume < 0 ? 0 : volume; keep(1); }
     was = now; const char *t = over_tune; for (unsigned i = 0; !t && i < sizeof WHERE / sizeof *WHERE; i++) if (!strcmp(stage, WHERE[i][0])) t = WHERE[i][1];
     static char id[4]; if (t && his && !over_tune) { snprintf(id, 4, "%02X", his); if (song(id)) t = id; }          /* (what Mario 64 plays now: Koopa's race, a boss, a cap; the list is for when it plays nothing) */

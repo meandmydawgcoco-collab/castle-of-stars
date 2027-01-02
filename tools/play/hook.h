@@ -99,7 +99,7 @@ static void set_now(uint64_t *c) {
         for (int i = 0; i < 2 * SET_ROWS + 2; i++) { const char *s = i < 2 * SET_ROWS ? (i & 1 ? p->r : p->l)[i / 2] : i & 1 ? p->help : p->title; char *o = i < 2 * SET_ROWS ? (i & 1 ? was.r : was.l)[i / 2] : i & 1 ? was.help : was.title; if (was.on && !strcmp(s, o)) continue; strcpy(o, s);
             if (i < 2 * SET_ROWS) snprintf(n, 32, "TxtSet%c%d", i & 1 ? 'R' : 'L', i / 2); else strcpy(n, i & 1 ? "TxtSetHelp" : "TxtSetTitle"); int k = 0; memset(w, 0, sizeof w); for (; s[k] && k < 63; k++) w[k] = (unsigned char)s[k]; SAY_(n, w, k) }
         { uint64_t back = pane_of(c, call, root_, "PicSetBack"), head = pane_of(c, call, root_, "TxtSetTitle"); pane_put(back, 1, 0, p->big == 2 ? 186 : 0, p->big == 2 ? 1 : p->big ? 2.2f : 1, p->big == 2 ? .5f : p->big ? 1.9f : 1); if (back) *(uint8_t *)(back + 0x59) = p->big == 1 ? 255 : p->big ? 205 : 235; pane_put(head, 1, 0, p->big == 1 ? 20 : 312, p->big == 1 ? 2.6f : 1, p->big == 1 ? 2.6f : 1); }          /* (big: one line over the whole picture) */
-        was.on = 1; pane_put(bar, !p->big, 0, ROW_Y(p->at), 1, 1); for (int i = 0; i < 2; i++) pane_put(arrow[i], p->arrows, i ? 570 : 5, ROW_Y(p->at), i ? 1.3f : -1.3f, 1.3f); }
+        was.on = 1; pane_put(bar, !p->big && p->at >= 0, 0, ROW_Y(p->at), 1, 1); for (int i = 0; i < 2; i++) pane_put(arrow[i], p->arrows, i ? 570 : 5, ROW_Y(p->at), i ? 1.3f : -1.3f, 1.3f); }
     if (box) { pane_put(box, p->on, 0, 0, 1, 1); if (rule) { uint8_t *f = (uint8_t *)(rule + 0x58); *f = p->on ? *f & ~1 : *f | 1; } if (says) { uint8_t *f = (uint8_t *)(says + 0x58); *f = !p->on && talk_open ? *f | 1 : *f & ~1; } for (int i = 0; i < hud_n; i++) { uint8_t *f = (uint8_t *)(hud_root[i] + 0x58); *f = p->on ? *f & ~1 : *f | 1; } }
     ver = v; memcpy(c, keep, sizeof keep); }
 /* Mario 64's own dance for a star: his picture has no words on it. All of the scene's displays go, Odyssey's "you got" among them, and are back if he stays in the level */
@@ -284,6 +284,7 @@ static int hp_ours(uint64_t *c, int which) {
          * Both within the look in use, or the other one flashes by; the goal first: held at 8 on the way to 17 it never ended, and he stood at his star for good */
         int lo = opt(O_HUD) ? 0 : 9, h = hp64 < 0 ? eight : hp64, goal = lo + (h < 0 ? 0 : h > 8 ? 8 : h), now_ = (int)c[27]; if (now_ < lo || now_ > lo + 8) now_ = goal;
         *(int *)(c[19] + 0x58) = goal; *(int *)(c[19] + 0x54) = now_; c[27] = (uint32_t)now_; c[20] = (uint32_t)goal; }
+    if (from == 0x1e7b9c) { int lo = opt(O_HUD) ? 0 : 9, h = hp64 < 0 ? eight : hp64; if (h >= 8) { c[0] = lo + 8; return 1; } }          /* (the scene of a star: filled up to what? Told 17 with all eight there it let the ring fly to Mario and count nothing for three seconds) */
     if (!shows) return 0; if (hp64 < 0 && !which) { c[0] = (eight < 0 ? 0 : eight) + (opt(O_HUD) ? 0 : 9); return 1; }          /* (Odyssey's moves: eight_now) */
     c[0] = which ? 17 : hp64 + (opt(O_HUD) ? 0 : 9); return 1; }          /* (the layout has both looks on one line: 0 to 8 the ring, 9 to 17 the power meter; title.py gauge()) */
 static void hp_now(uint64_t *c) { if (!hp_ours(c, 0)) hp_was[0](c); }
@@ -475,7 +476,10 @@ static void (*list_was)(uint64_t *); static const int LINES[12] = { 0, 1, 2, 6, 
 /* A course has one line more, right under Continue as in Mario 64: Exit Course, on the part that was for the VR goggles. Odyssey would begin those when it is chosen: as soon as A was pressed on it, it is Continue to Odyssey, and out_ for us */
 static volatile int can_exit; static int exit_line; static uint64_t menu_at;
 static void exit_row(uint64_t *c, uint64_t me) {
-    static const unsigned short T[] = { 'E','x','i','t',' ','C','o','u','r','s','e',0 }; static const float Y[2][4] = { { 5000, 0, -44, -88 }, { 0, -44, -88, -132 } }; static const int P[4] = { 6, 3, 4, 5 }; static char name[4][12]; static float v[4][2]; static uint64_t was;
+    /* (in the language the menu itself is in: the word Odyssey has for its first line tells which) */
+    static const wchar_t *const WORDS[][2] = { { L"Continue", L"Exit Course" }, { L"Fortsetzen", L"Kurs verlassen" }, { L"Continuar", L"Salir del nivel" }, { L"Continuer", L"Quitter le niveau" }, { L"Continua", L"Esci dal livello" }, { L"Verdergaan", L"Level verlaten" }, { L"\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c", L"\u041f\u043e\u043a\u0438\u043d\u0443\u0442\u044c \u0443\u0440\u043e\u0432\u0435\u043d\u044c" }, { L"\u3064\u3065\u3051\u308b", L"\u30b3\u30fc\u30b9\u304b\u3089\u3067\u308b" }, { L"\uacc4\uc18d\ud558\uae30", L"\ucf54\uc2a4\uc5d0\uc11c \ub098\uac00\uae30" }, { L"\u7ee7\u7eed", L"\u9000\u51fa\u5173\u5361" }, { L"\u7e7c\u7e8c", L"\u96e2\u958b\u95dc\u5361" } }; static const wchar_t *T; if (!T) T = WORDS[0][1];
+    if (!(int)c[1] && c[2] && !IsBadReadPtr((void *)c[2], 24)) { T = WORDS[0][1]; for (int i = 0; i < 11; i++) if (!wcscmp((const wchar_t *)c[2], WORDS[i][0])) { T = WORDS[i][1]; break; } }
+    static const float Y[2][4] = { { 5000, 0, -44, -88 }, { 0, -44, -88, -132 } }; static const int P[4] = { 6, 3, 4, 5 }; static char name[4][12]; static float v[4][2]; static uint64_t was;
     uint64_t lay = *(uint64_t *)(me + 0x10), part = (*(uint64_t **)(me + 0x28))[6], k = *(uint64_t *)(me + 8), nerve = k && !IsBadReadPtr((void *)k, 32) ? *(uint64_t *)(k + 8) : 0; if (!lay || !part) return;
     void (*call)(uint64_t *, uint64_t) = (void *)(B + GUESTCALL); uint64_t keep[31]; memcpy(keep, c, sizeof keep);
     for (int i = 0; i < 4; i++) { snprintf(name[i], 12, "ParList0%d", P[i]); v[i][0] = 0; v[i][1] = Y[exit_line][i]; c[0] = lay + 8; c[1] = (uint64_t)name[i]; c[2] = (uint64_t)v[i]; call(c, 0x7000000000ull + 0x630cf0); }

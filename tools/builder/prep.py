@@ -29,7 +29,7 @@ def run(*a, **k):
     if r.returncode: raise RuntimeError(' '.join(map(str, a))[:300] + '\n' + (r.stderr or b'').decode('utf8', 'replace')[-1500:])
     return r.stdout
 def main(tree, rompath, cc):
-    R = rom(rompath); T = Path(tree).resolve(); os.chdir(T); B = Path('build/us_pc'); X = Path('tools'); jobs = ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4) - 2))); tmp = Path(tempfile.mkdtemp(prefix='castle')); env = dict(os.environ, PYTHONUTF8='1')
+    R = rom(rompath); T = Path(os.path.abspath(tree)); os.chdir(T); B = Path('build/us_pc'); X = Path('tools'); jobs = ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4) - 2))); tmp = Path(tempfile.mkdtemp(prefix='castle')); env = dict(os.environ, PYTHONUTF8='1')
     say = lambda s: print(s, flush=True); py = sys.executable
     say('small tools'); list(jobs.map(lambda k: run(*cc, '-O2', '-s', '-w', '-std=gnu99', '-Iinclude', '-Itools', *TOOLS[k][1], *[X / f for f in TOOLS[k][0]], '-o', X / (k + '.exe'), '-lm'), TOOLS))
     say('pictures and sounds from the ROM'); M = json.loads(re.sub(r'/\*.*?\*/|^\s*//.*$', '', Path('assets.json').read_text(), flags=re.S | re.M)); M.pop('@comment', None); todo = defaultdict(list)

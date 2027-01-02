@@ -3,7 +3,8 @@ import os, re, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; HOME = Path(os.environ.get('CASTLE_HOME') or HERE.parents[1]); FILE = HOME / 'port/mario64-options.txt'
 WHAT = {'sky': 'The original painted skies, or Odyssey\'s.', 'trees': 'Flat trees that turn to you, or full ones.', 'coins': 'Flat spinning coins, or full ones.',
-        'moves': 'How Mario runs, jumps and fights.', 'body': 'With Odyssey\'s moves, Mario 64 takes over for talks, cannons, punches and carrying, in his old body. Or Odyssey\'s Mario is seen all the time.', 'costume': 'With Odyssey\'s moves. He changes at the next door or level.', 'slides': 'Odyssey\'s Mario hardly slides on them, and loses the race against the penguin.', 'swim': 'How swimming looks. Works with either game\'s moves.',
+        'moves': 'How Mario runs, jumps and fights.', 'body': 'With Odyssey\'s moves, Mario 64 takes over for talks, cannons, punches and carrying, in his old body. Or Odyssey\'s Mario is seen all the time.', 'costume': 'With Odyssey\'s moves. He changes at the next door or level.', 'slides': 'Odyssey\'s Mario hardly slides on them, and loses the race against the penguin.', 'float': 'What Odyssey\'s Mario does in the water when you let go of everything.', 'swim': 'How swimming looks. Works with either game\'s moves.',
+        'music': 'Your files go into the folder "My music", beside the folder "port". The READ ME in it says which name belongs to which tune.',
         'hud': 'The power meter with eight pieces, or Odyssey\'s ring. Eight health either way.', 'talk': 'What signs and characters say.', 'textures': 'The original pictures, or those of your Render96 pack.',
         'belly': "Slopes and dives with Odyssey's moves: he slides on his belly as in Mario 64.", 'steer': 'How much the stick does while he slides.', 'far': 'Mario 64 hides coins and enemies that are far away.', 'stay': 'Out of the painting, the level again from its start, or straight on for the next star from where he stands. Exit Course is in the pause menu.', 'dance': 'The little scene when he takes a star.', 'throw': "With Odyssey's moves: Y throws Cappy.", 'hold': 'Longer makes it easier to jump off him in midair.', 'pound': 'Time to press Y for a roll before Cappy is thrown.', 'dive': 'How he goes into a painting.', 'guide': 'A golden arrow over his head points to the star, the red coins or the coins.', 'air': 'How he runs out of breath.', 'cap': "With Odyssey's moves: any cap with any outfit.", 'shadows': 'A round spot under everybody, or real shadows.', 'sound': 'Whose sounds Mario and the world make.', 'camera': "Lakitu's camera as in 1996, or one you turn freely.", 'title': 'The name of the star when a level begins.', 'select': 'The page with the stars before a level.', 'page': 'Course, coins and "saved" after a star.', 'cappy': "Cappy's tips in the corner."}
 SHOTS = HOME / 'previews'          # (taken by warm.py in the player's own game: base.png is Mario 64's way, sky.png the same place with only the sky changed)
@@ -69,7 +70,7 @@ class Window:
             if s.done: s.hot.state(['!disabled'])
             else: s.t.after(300, look)
         threading.Thread(target=work, daemon=True).start(); look()
-    def preset(s, i): [s.v[k].set(p[i]) for k, _, _, p in s.T if k not in ('costume', 'cap')]; s.save()
+    def preset(s, i): [s.v[k].set(p[i]) for k, _, _, p in s.T if k not in ('costume', 'cap', 'music')]; s.save()
     def save(s): write({k: v.get() for k, v in s.v.items()})
     def go(s):
         s.save()

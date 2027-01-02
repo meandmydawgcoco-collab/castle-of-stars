@@ -6,7 +6,7 @@ H = Path(__file__).resolve().parent; O = H.parent / 'original'
 F = '-c -w -O2 -g0 -fno-strict-aliasing -fwrapv -std=gnu11 -DVERSION_US -D_LANGUAGE_C -DNON_MATCHING -DAVOID_UB -DF3DEX_GBI_2E -DEXT_OPTIONS_MENU -DRAPI_GL=1 -DWAPI_SDL2=1 -DAAPI_SDL2=1 -DCAPI_SDL2=1 -Iinclude -Ibuild/us_pc -Ibuild/us_pc/include -Isrc -I.'.split()
 SKIP = re.compile('CheepCheep|FishCommon|PlaysSound|SomeGfx|Unused0E40|Unused243C')
 def main(tree, cc):
-    T = Path(tree).resolve(); os.chdir(T); run = lambda *a: subprocess.run([str(x) for x in a], capture_output=True)
+    T = Path(os.path.abspath(tree)); os.chdir(T); run = lambda *a: subprocess.run([str(x) for x in a], capture_output=True)
     for s in ('patch.py', 'pieces.py'):
         r = run(sys.executable, O / s, T)
         if r.returncode: raise SystemExit(r.stderr.decode('utf8', 'replace')[-1500:])

@@ -98,10 +98,12 @@ def unpack(port, W, game=None, old=None):
 def main():
     a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('rom'); a.add_argument('port'); a.add_argument('--romfs', default=''); a.add_argument('--source', default=''); a.add_argument('--cc', default=''); a.add_argument('--pack', default=''); a.add_argument('--from', dest='begin', default=''); a.add_argument('--game', default=''); a.add_argument('--fetch-port', action='store_true'); o = a.parse_args()
     W = Path(o.work).resolve(); smo = Path(o.romfs).resolve() if o.romfs else W / 'odyssey'; kept = W / 'super-odyssey-pc-recomp'; port = Path(o.port).resolve() if o.port else kept; tree = W / 'external/repos/render96ex'; py = sys.executable
-    o.rom = str(Path(o.rom).resolve()); cc = [str(Path(o.cc).resolve())] if o.cc else [str(W / 'compiler/bin/gcc.exe')]; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).resolve().parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
+    o.rom = str(Path(o.rom).resolve()); sys.path.insert(0, str(HERE)); from plain import plain; cc = [plain(Path(o.cc).resolve() if o.cc else W / 'compiler/bin/gcc.exe'), '-no-canonical-prefixes']; env = dict(os.environ, PYTHONUTF8='1', PYTHONNOUSERSITE='1', SMO_ROMFS=str(smo), PATH=str(Path(cc[0]).parent) + os.pathsep + os.environ.get('SystemRoot', r'C:\Windows') + r'\System32')
     log = open(W / 'build-log.txt', 'a', encoding='utf8') if W.is_dir() else None
     def mark(part, what=''): say(f'@ {min(1, max(0, part)):.4f} {what}')          # how much of this step is done, for the window's bar
+    if W.is_dir(): (W / 'tmp').mkdir(exist_ok=True); env['TEMP'] = env['TMP'] = plain(W / 'tmp')          # (the compiler's own short-lived files: not in the user's folder, whose name it may not be able to read)
     def run(*c, cwd=W, quiet=0, live=None):          # live: is given every line the program says, as it says it
+        if str(c[0]) != py: c = [plain(x) for x in c]
         r = subprocess.Popen([str(x) for x in c], cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=0x4000 | 0x08000000); L = []          # (below normal: the PC stays usable; no black windows)
         for l in r.stdout:
             l = l.decode('utf8', 'replace')
@@ -186,7 +188,7 @@ def main():
             if len(m) == 3 and m[0] == '@' and m[1].isdigit() and m[2].isdigit() and int(m[2]): mark(a + (b - a) * int(m[1]) / int(m[2]), what.format(m[1], m[2]))
         return f
     def core():
-        run(py, T / 'builder/prep.py', tree, o.rom, *cc); mark(.5); run(py, T / 'builder/core.py', tree, *cc, live=count(.5, 1, 'file {} of {}')); c = W / 'external/core'; c.mkdir(parents=True, exist_ok=True); shutil.copy(tree / 'sm64core.dll', c); shutil.copy(tree / 'names.h', c)
+        run(py, T / 'builder/prep.py', plain(tree), o.rom, *cc); mark(.5); run(py, T / 'builder/core.py', plain(tree), *cc, live=count(.5, 1, 'file {} of {}')); c = W / 'external/core'; c.mkdir(parents=True, exist_ok=True); shutil.copy(tree / 'sm64core.dll', c); shutil.copy(tree / 'names.h', c)
     def music():
         F = '-O2 -w -fno-strict-aliasing -fwrapv -std=gnu11 -Iinclude -Ibuild/us_pc -Ibuild/us_pc/include -Isrc -I. -DVERSION_US -D_LANGUAGE_C -DNON_MATCHING -DAVOID_UB -DUSE_SYSTEM_MALLOC -DF3DEX_GBI_2E'.split()
         for f in ('render64.c', 'stubs64.c'): shutil.copy(T / 'builder' / f, tree)
@@ -226,7 +228,7 @@ def main():
         return f
     def textures(): run(py, T / 'converters/textures.py', o.pack)
     def install():
-        run(*cc, '-O2', '-w', '-shared', '-static', T / 'play/director.c', T / 'play/winmm.def', '-o', W / 'build/winmm.dll', '-lpsapi', '-lmfplat', '-lmfreadwrite', '-lmfuuid', '-lole32', '-luser32')
+        run(*cc, '-O2', '-w', '-shared', '-static', T / 'play/director.c', T / 'play/winmm.def', '-o', W / 'build/winmm.dll', '-lpsapi', '-lmfuuid', '-lole32', '-luser32')
         G = W / 'port'          # (their own Odyssey stays as it is: the game gets a second one; the big files are only named twice, that takes no room)
         def give(a, b):
             a, b = Path(a), Path(b)
