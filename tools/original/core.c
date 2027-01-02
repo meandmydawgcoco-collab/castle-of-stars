@@ -120,7 +120,9 @@ void core_push(f32 dx, f32 dz) { f32 d = sqrtf(dx*dx + dz*dz); if (!core_follow 
 /* what the water does to a Mario who does nothing (get_buoyancy): up by 1.25 a step where the surface is near, down by 2 in the deep; 0: none of its business */
 CORE float core_afloat(void) { struct MarioState *m = gMarioState; f32 up; if (!core_follow || busy || !m->marioObj || !wets(m) || m->flags & MARIO_METAL_CAP) return 0; up = m->waterLevel - 80 - m->pos[1]; return up <= 0 ? 0 : up < 400 ? 1.25f : -2.f; }
 CORE int core_blow(float *v) { int on = core_follow && !busy && (blown[0] || blown[1] || blown[2]); for (int i = 0; i < 3; i++) v[i] = on ? blown[i] : 0; if (!on) blown[0] = blown[1] = blown[2] = 0; return on; }
-s32 core_far = 1; CORE void core_afar(int on) { core_far = on; }          /* on: what is far away is drawn all the same */
+s32 core_far = 1; CORE void core_afar(int on) {
+    if (on && !core_far) for (int i = 0; i < OBJECT_POOL_CAPACITY; i++) { struct Object *o = &gObjectPool[i]; if ((o->activeFlags & ACTIVE_FLAG_ACTIVE) && (o->activeFlags & ACTIVE_FLAG_FAR_AWAY) && (o->activeFlags & 0x2000)) o->header.gfx.node.flags |= GRAPH_RENDER_ACTIVE; o->activeFlags &= ~0x2000; }          /* (0x2000: hidden only for being far away; seen again at once) */
+    core_far = on; }          /* on: what is far away is drawn all the same */
 struct Object *core_foot;          /* the thing that he stands on with half a foot (Odyssey lets him, where Mario 64's would be off it) */
 s32 core_mario(struct MarioState *m) {                              /* the other game moves him: here he only meets things */
     struct Object *o = m->marioObj; if (!o) return 0; u32 was = m->action; f32 h;
@@ -336,6 +338,25 @@ CORE const char *core_dl(int i) { return i >= 0 && i < NPIECES ? DLS[i].n : i >=
 CORE int core_solid(int i, const short **d, const char **n) { struct Object *o = &gObjectPool[i]; if (n) { *n = "?"; for (unsigned k = 0; k < sizeof BHV / sizeof *BHV; k++) if (BHV[k].p == o->behavior) *n = BHV[k].n; } if (d) *d = o->collisionData; return o->activeFlags; }
 static u32 asked[64]; static int nasked; CORE int core_asked(u32 *o) { int n = nasked > 64 ? 64 : nasked; memcpy(o, asked, sizeof asked); nasked = 0; return n; }          /* (for tests: which sounds; +0x10000: kept quiet) */
 static int hush; CORE void core_hush(int on) { hush = on; }
+/* the other game's Mario does something: what Mario 64's would sound like (quiet when the other game's sounds are chosen: core_mute) */
+CORE void core_noise(int what) { struct MarioState *m = gMarioState; if (!m || !m->marioObj || !m->floor || !gCurrentArea) return; f32 *at = m->marioObj->header.gfx.cameraToObject; extern u32 gAudioRandom; int r = gAudioRandom % 15;
+    u32 was = m->flags; m->flags &= ~(MARIO_ACTION_SOUND_PLAYED | MARIO_MARIO_SOUND_PLAYED);
+    #define GROUND(s) play_sound((s) + mario_get_terrain_sound_addend(m), at)
+    switch (what) {
+        case 1: GROUND(SOUND_ACTION_TERRAIN_JUMP); play_sound(SOUND_MARIO_YAH_WAH_HOO + (r % 3 << 16), at); break;          /* a jump */
+        case 2: GROUND(SOUND_ACTION_TERRAIN_JUMP); play_sound(SOUND_MARIO_YAHOO_WAHA_YIPPEE + (r % 5 << 16), at); break;          /* the third one */
+        case 3: GROUND(SOUND_ACTION_TERRAIN_JUMP); play_sound(SOUND_MARIO_YAHOO, at); break;          /* a long one */
+        case 4: GROUND(SOUND_ACTION_TERRAIN_LANDING); break;
+        case 5: GROUND(SOUND_ACTION_TERRAIN_HEAVY_LANDING); break;
+        case 6: play_sound(SOUND_ACTION_THROW, at); break;          /* the turn before a ground pound */
+        case 7: play_sound(SOUND_ACTION_THROW, at); play_sound(SOUND_MARIO_HOOHOO, at); break;          /* a dive */
+        case 8: GROUND(SOUND_ACTION_TERRAIN_STEP); break;
+        case 9: play_sound(SOUND_ACTION_THROW, at); play_sound(SOUND_MARIO_PUNCH_YAH, at); break;          /* Cappy */
+        case 10: play_sound(SOUND_ACTION_SWIM, at); break;
+        case 11: play_sound(SOUND_MARIO_WHOA, at); break;          /* he has hold of a ledge */
+        case 12: play_sound(SOUND_MARIO_EEUH, at); break;          /* and climbs up */
+        case 13: play_sound(SOUND_ACTION_SPIN, at); break;          /* rolls */ }
+    m->flags = was; }
 s32 core_mute(u32 bits, f32 *pos) {                                /* the other game's sounds were chosen for Mario: his own steps, jumps and voice are not heard twice; jumping on something and hitting it are, nobody else would tell */
     u32 bank = bits >> SOUNDARGS_SHIFT_BANK, id = bits >> SOUNDARGS_SHIFT_SOUNDID & 0xFF; int no = hush && gMarioState && gMarioState->marioObj && pos == gMarioState->marioObj->header.gfx.cameraToObject && bank < 3 && !(bank == 0 && (id == 0x44 || id == 0x59)); asked[nasked++ & 63] = bits >> 16 | (no ? 0x10000 : 0); return no; }
 CORE int core_sound(const short **o) { *o = ab; return nab; }
@@ -350,10 +371,13 @@ CORE int core_ramp(float x, float y, float z, float dx, float dz) {          /* 
     int far = dx || dz; if (!gMarioState || !gMarioState->area || !gCurrentArea) return 0; if ((gCurrentArea->terrainType & TERRAIN_MASK) == TERRAIN_SLIDE) return 0;
     for (int d = far ? 25 : 0; d <= (far ? 75 : 0); d += 25) { struct Surface *f = 0; f32 h = find_floor(x + dx * d, y + d * 4.5f + 80, z + dz * d, &f); if (!f || f->object && (f->object->behavior == bhvTtmRollingLog || f->object->behavior == bhvLllRollingLog) || f->normal.y > .68f || h < y - 80 || !(f->type == SURFACE_NOT_SLIPPERY || f->type == SURFACE_HARD_NOT_SLIPPERY || f->type == SURFACE_SWITCH)) continue; if (!far || dx * f->normal.x + dz * f->normal.z < -.3f * sqrtf(f->normal.x * f->normal.x + f->normal.z * f->normal.z)) return 1; }
     return 0; }
+CORE int core_slope(float x, float y, float z, float dx, float dz) {          /* the original's own rule for the ground under him: 0 flat enough for both Marios, 1 steep, but here this one stands and walks, 2 he slides (dx, dz: where he wants to walk; up a slippery hill he first runs on) */
+    struct MarioState *m = gMarioState; struct Surface *f = 0, *was; f32 h; int r; if (!m || !m->area || !gCurrentArea) return 0; h = find_floor(x, y + 80, z, &f); if (!f || h < y - 80) return 0;
+    was = m->floor; m->floor = f; r = mario_floor_is_slippery(m); m->floor = was; if (r) return (dx || dz) && dx * f->normal.x + dz * f->normal.z < 0 ? 1 : 2; return f->normal.y < .91f; }
 CORE float core_above(float x, float y, float z) { struct Surface *f = 0; f32 h; if (!gMarioState || !gCurrentArea) return 0; h = find_floor(x, y + 100, z, &f); return f ? y - h : 20000; }          /* how high over the ground that is */
 CORE void core_slide(int belly, float vx, float vz) { glides = 1;          /* the other game's Mario begins to slide: from here on by this code */
     struct MarioState *m = gMarioState; if (!m) return; m->peakHeight = m->pos[1]; f32 v = sqrtf(vx * vx + vz * vz); m->floorHeight = find_floor(m->pos[0], m->pos[1] + 100, m->pos[2], &m->floor); if (!m->floor) return; if (m->pos[1] < m->floorHeight + 100) m->pos[1] = m->floorHeight;
-    if (belly == 2) { m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, ACT_WALKING, 0); mario_set_forward_vel(m, v < 8 ? 8 : v > 32 ? 32 : v); return; }          /* (up a steep ramp) */
+    if (belly == 2) { m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, ACT_WALKING, 0); mario_set_forward_vel(m, v < 8 ? 8 : v > 32 ? 32 : v); return; } if (belly == 3) { m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, ACT_IDLE, 0); return; }          /* (up a steep ramp) */
     if (v > 1) m->faceAngle[1] = atan2s(vz, vx); set_mario_action(m, belly ? ACT_DIVE_SLIDE : ACT_BUTT_SLIDE, 0); mario_set_forward_vel(m, v); m->slideYaw = m->faceAngle[1]; m->slideVelX = vx; m->slideVelZ = vz; m->vel[0] = vx; m->vel[1] = 0; m->vel[2] = vz; }
 CORE void core_heal(void) { if (gMarioState && gMarioState->health > 0xFF) gMarioState->health = 0x880; }          /* (for tests) */
 CORE void core_won(void) { if (gMarioState) set_mario_action(gMarioState, ACT_JUMBO_STAR_CUTSCENE, 0); }          /* (for tests: as if he had the great star) */

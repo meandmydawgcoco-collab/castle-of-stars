@@ -321,7 +321,7 @@ static void hook_make(void) {
 /* every remark of Cappy's is asked for at one place of Odyssey's (the holder of the scene, which remark -> whether it is shown): Mario 64 has none */
 #define CAPSAYS 0x20bea0
 static void (*cap_was)(uint64_t *);
-static void cap_ours(uint64_t *c) { if (opt(O_CAPPY)) cap_was(c); else c[0] = 0; }
+static void cap_ours(uint64_t *c) { static int n; int on = opt(O_CAPPY); if (LOG && n++ < 20) fprintf(LOG, "Cappy asks: %s\n", on ? "Odyssey's answer" : "none"); if (on) cap_was(c); else c[0] = 0; }
 static void hook_cappy(void) {
     static const uint8_t head[12] = { 0x55, 0x56, 0x57, 0x48, 0x83, 0xEC, 0x20, 0x48, 0x8D, 0x6C, 0x24, 0x20 }; uint8_t *f = GetModuleHandleW(L"odyssey_game.dll") ? compiled(CAPSAYS) : 0, *t; DWORD o;
     if (!f || memcmp(f, head, 12) || !(t = VirtualAlloc(0, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE))) { if (LOG) { fprintf(LOG, "Cappy: another version"); for (int i = 0; f && i < 16; i++) fprintf(LOG, " %02x", f[i]); fprintf(LOG, "\n"); } return; }

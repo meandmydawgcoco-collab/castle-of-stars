@@ -6,14 +6,14 @@
     X(COINS, "coins", "Coins", "2D (Mario 64)|3D", 0, 1, 1) \
     X(MOVES, "moves", "Mario's moves", "Mario 64|Odyssey", 0, 0, 1) \
     X(BODY, "body", "Mario's body", "Follows his moves|Always Odyssey's", 0, 0, 1) \
-    X(COSTUME, "costume", "Odyssey Mario's outfit", "Mario|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Boxer shorts|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Skeleton|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Hakama|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa", 0, 0, 0) \
-    X(CAP, "cap", "Odyssey Mario's cap", "Goes with the outfit|Mario|Captain|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|No hat|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa|8-bit", 0, 0, 0) \
+    X(COSTUME, "costume", "Odyssey Mario's outfit (from the next level)", "Mario|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Boxer shorts|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Skeleton|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Hakama|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa", 0, 0, 0) \
+    X(CAP, "cap", "Odyssey Mario's cap (from the next level)", "Goes with the outfit|Mario|Captain|Top hat and tails|Caveman|Poncho|Cowboy|Swimwear|Explorer|Scientist|Pilot|Builder|Golfer|Snow suit|Resort|Sailor|Chef|Painter|Samurai|Happi|Space suit|Mario 64|Shop uniform|Black suit|Mechanic|Fashionable suit|Pirate|Clown|Football|Classic colours|Luigi|Doctor|Waluigi|Diddy Kong|Wario|Bowser's wedding suit|Wedding dress|Wedding tuxedo|Gold Mario|Metal Mario|King|No hat|Musician|Sunshine|Knight|Satellaview|Baseball|Racer|Topper|Rango|Hariet|Spewart|Conductor|Zombie|Santa|8-bit", 0, 0, 0) \
     X(SLIDES, "slides", "Moves on the long slides", "Mario 64|As everywhere else", 0, 0, 0) \
     X(SWIM, "swim", "Swimming animation", "Mario 64|Odyssey", 0, 0, 1) \
     X(FLOAT, "float", "Under water, nothing pressed", "Floats (Mario 64)|Sinks (Odyssey)", 0, 0, 0) \
     X(AIR, "air", "Air under water", "Slowly, one piece at a time (Mario 64)|Odyssey", 0, 0, 1) \
     X(SHADOWS, "shadows", "Shadows", "Round spots (Mario 64)|Cast by the light (Odyssey)", 0, 1, 1) \
-    X(BELLY, "belly", "Sliding with Odyssey's moves", "Odyssey|Mario 64, with belly slides", 1, 1, 1) \
+    X(BELLY, "belly", "Slopes and sliding with Odyssey's moves", "Odyssey|Mario 64, with belly slides", 1, 1, 1) \
     X(STEER, "steer", "Steering while sliding", "Mario 64|Easier", 0, 1, 1) \
     X(FAR, "far", "Things far away", "Hidden (Mario 64)|Always seen", 1, 1, 1) \
     X(HUD, "hud", "Health display", "Mario 64|Odyssey", 0, 0, 1) \
